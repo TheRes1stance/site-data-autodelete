@@ -46,7 +46,7 @@
     "@types/react-dom": "^19.2.5",
     "@types/shortid": "2.2.0",
     "@types/webextension-polyfill": "^0.12.6",
-    "@vitejs/plugin-react": "^6.1.1",
+    "@vitejs/plugin-react": "^6.3.1",
     "archiver": "^8.0.0",
     "cross-env": "^10.1.0",
     "eslint": "^10.9.1",
