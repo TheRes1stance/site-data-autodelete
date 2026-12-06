@@ -1,5 +1,11 @@
 # Changelog
 
+## 4.4.1
+
+- Light theme only: removed the dark theme, the theme setting and the popup's theme button; native controls such as scrollbars stay light too.
+- The settings pages use the full window width. Settings groups sit in two columns on wide screens, and expression options flow into columns instead of one long list.
+- Long expressions such as local file paths wrap instead of scrolling sideways.
+
 ## 4.4.0
 
 - New icon: a web page breaking up into pixels. The toolbar icon now has 16, 32 and 48 px versions for every state (normal, greylist, not on a list, automatic cleaning off), so it is sharp in the toolbar.
@@ -14,7 +20,7 @@
 
 ## 4.2.2
 
-- Added a theme setting (System, Light, Dark) and a theme toggle in the popup header.
+- Added a theme setting (System, Light, Dark) and a theme toggle in the popup header (removed again in 4.4.1).
 - Neutral buttons throughout; the popup uses switches for automatic cleaning and notifications.
 
 ## 4.2.1

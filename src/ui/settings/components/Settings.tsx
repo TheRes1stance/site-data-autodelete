@@ -40,7 +40,6 @@ import IconButton from '../../common_components/IconButton';
 import SelectInput from '../../common_components/SelectInput';
 import { downloadObjectAsJSON } from '../../UILibs';
 import SettingsTooltip from './SettingsTooltip';
-import { THEME_PREFERENCES, themeLabelKey } from '../../theme';
 
 const styles = {
   buttonStyle: {
@@ -294,344 +293,327 @@ class Settings extends React.Component<SettingProps> {
           ''
         )}
 
-        <fieldset>
-          <legend>{browser.i18n.getMessage('settingGroupAutoClean')}</legend>
-          <div className="form-group">
-            <CheckboxSetting
-              text={browser.i18n.getMessage('activeModeText')}
-              inline={true}
-              settingObject={settings[SettingID.ACTIVE_MODE]}
-              updateSetting={(payload) => onUpdateSetting(payload)}
-            />
-            <SettingsTooltip helpKey="helpActiveMode" />
-          </div>
-          <div className="form-group">
-            <input
-              id="delayBeforeClean"
-              type="number"
-              className="form-control w-auto"
-              style={styles.inlineNumberInput}
-              onChange={(e) => {
-                const eValue = Number.parseInt(e.target.value, 10);
-                if (!Number.isNaN(eValue) && eValue >= 1 && eValue <= 2147483) {
-                  onUpdateSetting({
-                    name: SettingID.CLEAN_DELAY,
-                    value: eValue,
-                  });
-                }
-              }}
-              value={settings[SettingID.CLEAN_DELAY].value as number}
-              min="1"
-              max="2147483"
-              size={10}
-            />
-            <label htmlFor="delayBeforeClean">
-              {browser.i18n.getMessage('secondsText')}{' '}
-              {browser.i18n.getMessage('activeModeDelayText')}
-            </label>
-            <SettingsTooltip helpKey="helpCleanDelay" />
-          </div>
-          <div className="form-group">
-            <CheckboxSetting
-              text={browser.i18n.getMessage('cleanDiscardedText')}
-              settingObject={settings[SettingID.CLEAN_DISCARDED]}
-              inline={true}
-              updateSetting={(payload) => onUpdateSetting(payload)}
-            />
-            <SettingsTooltip helpKey="helpCleanDiscarded" />
-          </div>
-          <div className="form-group">
-            <CheckboxSetting
-              text={browser.i18n.getMessage('cleanupDomainChangeText')}
-              settingObject={settings[SettingID.CLEAN_DOMAIN_CHANGE]}
-              inline={true}
-              updateSetting={(payload) => onUpdateSetting(payload)}
-            />
-            <SettingsTooltip helpKey="helpDomainChange" />
-          </div>
-          <div className="form-group">
-            <CheckboxSetting
-              text={browser.i18n.getMessage(SettingID.ENABLE_GREYLIST)}
-              settingObject={settings[SettingID.ENABLE_GREYLIST]}
-              inline={true}
-              updateSetting={(payload) => onUpdateSetting(payload)}
-            />
-            <SettingsTooltip helpKey="helpGreylistRestart" />
-          </div>
-          <div className="form-group">
-            <CheckboxSetting
-              text={browser.i18n.getMessage('cookieCleanUpOnStartText')}
-              settingObject={settings[SettingID.CLEAN_OPEN_TABS_STARTUP]}
-              inline={true}
-              updateSetting={(payload) => onUpdateSetting(payload)}
-            />
-            <SettingsTooltip helpKey="helpOpenTabsStartup" />
-          </div>
-          <div className="form-group">
-            <CheckboxSetting
-              settingObject={settings[SettingID.CLEAN_EXPIRED]}
-              inline={true}
-              text={browser.i18n.getMessage('cleanExpiredCookiesText')}
-              updateSetting={(payload) => onUpdateSetting(payload)}
-            />
-            <SettingsTooltip helpKey="helpExpiredCookies" />
-          </div>
-        </fieldset>
-        <hr />
-        <fieldset>
-          <legend>{browser.i18n.getMessage('settingGroupExpression')}</legend>
-          <div className="alert alert-info">
-            {browser.i18n.getMessage('groupExpressionDefaultNotice', [
-              browser.i18n.getMessage('expressionListText'),
-            ])}{' '}
-            <SettingsTooltip helpKey="helpDefaultExpressions" />
-          </div>
-        </fieldset>
-        <hr />
-        {(isFirefoxNotAndroid(cache) || isChrome(cache)) && (
+        <div className="cad-settings-grid">
           <fieldset>
-            <legend>
-              {browser.i18n.getMessage('settingGroupOtherBrowsing')}
-            </legend>
+            <legend>{browser.i18n.getMessage('settingGroupAutoClean')}</legend>
             <div className="form-group">
               <CheckboxSetting
-                text={browser.i18n.getMessage('siteDataEmptyOnEnable')}
-                settingObject={settings[SettingID.SITEDATA_EMPTY_ON_ENABLE]}
+                text={browser.i18n.getMessage('activeModeText')}
+                inline={true}
+                settingObject={settings[SettingID.ACTIVE_MODE]}
+                updateSetting={(payload) => onUpdateSetting(payload)}
+              />
+              <SettingsTooltip helpKey="helpActiveMode" />
+            </div>
+            <div className="form-group">
+              <input
+                id="delayBeforeClean"
+                type="number"
+                className="form-control w-auto"
+                style={styles.inlineNumberInput}
+                onChange={(e) => {
+                  const eValue = Number.parseInt(e.target.value, 10);
+                  if (
+                    !Number.isNaN(eValue) &&
+                    eValue >= 1 &&
+                    eValue <= 2147483
+                  ) {
+                    onUpdateSetting({
+                      name: SettingID.CLEAN_DELAY,
+                      value: eValue,
+                    });
+                  }
+                }}
+                value={settings[SettingID.CLEAN_DELAY].value as number}
+                min="1"
+                max="2147483"
+                size={10}
+              />
+              <label htmlFor="delayBeforeClean">
+                {browser.i18n.getMessage('secondsText')}{' '}
+                {browser.i18n.getMessage('activeModeDelayText')}
+              </label>
+              <SettingsTooltip helpKey="helpCleanDelay" />
+            </div>
+            <div className="form-group">
+              <CheckboxSetting
+                text={browser.i18n.getMessage('cleanDiscardedText')}
+                settingObject={settings[SettingID.CLEAN_DISCARDED]}
                 inline={true}
                 updateSetting={(payload) => onUpdateSetting(payload)}
               />
-              <SettingsTooltip helpKey="helpSiteDataEmptyOnEnable" />
+              <SettingsTooltip helpKey="helpCleanDiscarded" />
             </div>
-            <div
-              className={`alert alert-${
-                settings[SettingID.SITEDATA_EMPTY_ON_ENABLE].value === true
-                  ? 'warning'
-                  : 'danger'
-              }`}
-            >
-              {browser.i18n.getMessage(
-                `browsingData${
+            <div className="form-group">
+              <CheckboxSetting
+                text={browser.i18n.getMessage('cleanupDomainChangeText')}
+                settingObject={settings[SettingID.CLEAN_DOMAIN_CHANGE]}
+                inline={true}
+                updateSetting={(payload) => onUpdateSetting(payload)}
+              />
+              <SettingsTooltip helpKey="helpDomainChange" />
+            </div>
+            <div className="form-group">
+              <CheckboxSetting
+                text={browser.i18n.getMessage(SettingID.ENABLE_GREYLIST)}
+                settingObject={settings[SettingID.ENABLE_GREYLIST]}
+                inline={true}
+                updateSetting={(payload) => onUpdateSetting(payload)}
+              />
+              <SettingsTooltip helpKey="helpGreylistRestart" />
+            </div>
+            <div className="form-group">
+              <CheckboxSetting
+                text={browser.i18n.getMessage('cookieCleanUpOnStartText')}
+                settingObject={settings[SettingID.CLEAN_OPEN_TABS_STARTUP]}
+                inline={true}
+                updateSetting={(payload) => onUpdateSetting(payload)}
+              />
+              <SettingsTooltip helpKey="helpOpenTabsStartup" />
+            </div>
+            <div className="form-group">
+              <CheckboxSetting
+                settingObject={settings[SettingID.CLEAN_EXPIRED]}
+                inline={true}
+                text={browser.i18n.getMessage('cleanExpiredCookiesText')}
+                updateSetting={(payload) => onUpdateSetting(payload)}
+              />
+              <SettingsTooltip helpKey="helpExpiredCookies" />
+            </div>
+          </fieldset>
+          <hr />
+          <fieldset>
+            <legend>{browser.i18n.getMessage('settingGroupExpression')}</legend>
+            <div className="alert alert-info">
+              {browser.i18n.getMessage('groupExpressionDefaultNotice', [
+                browser.i18n.getMessage('expressionListText'),
+              ])}{' '}
+              <SettingsTooltip helpKey="helpDefaultExpressions" />
+            </div>
+          </fieldset>
+          <hr />
+          {(isFirefoxNotAndroid(cache) || isChrome(cache)) && (
+            <fieldset>
+              <legend>
+                {browser.i18n.getMessage('settingGroupOtherBrowsing')}
+              </legend>
+              <div className="form-group">
+                <CheckboxSetting
+                  text={browser.i18n.getMessage('siteDataEmptyOnEnable')}
+                  settingObject={settings[SettingID.SITEDATA_EMPTY_ON_ENABLE]}
+                  inline={true}
+                  updateSetting={(payload) => onUpdateSetting(payload)}
+                />
+                <SettingsTooltip helpKey="helpSiteDataEmptyOnEnable" />
+              </div>
+              <div
+                className={`alert alert-${
                   settings[SettingID.SITEDATA_EMPTY_ON_ENABLE].value === true
-                    ? ''
-                    : 'NoEmpty'
-                }Warning`,
-              )}
-            </div>
-            {getSupportedSiteDataTypes(cache)
-              // Settings arrive from the background; skip any not loaded yet.
-              .filter((siteData) => settings[siteDataSettingID(siteData)])
-              .map((siteData) => (
-                <div className="form-group" key={siteData}>
+                    ? 'warning'
+                    : 'danger'
+                }`}
+              >
+                {browser.i18n.getMessage(
+                  `browsingData${
+                    settings[SettingID.SITEDATA_EMPTY_ON_ENABLE].value === true
+                      ? ''
+                      : 'NoEmpty'
+                  }Warning`,
+                )}
+              </div>
+              {getSupportedSiteDataTypes(cache)
+                // Settings arrive from the background; skip any not loaded yet.
+                .filter((siteData) => settings[siteDataSettingID(siteData)])
+                .map((siteData) => (
+                  <div className="form-group" key={siteData}>
+                    <CheckboxSetting
+                      text={browser.i18n.getMessage(
+                        `${siteDataToBrowser(siteData)}CleanupText`,
+                      )}
+                      settingObject={settings[siteDataSettingID(siteData)]}
+                      inline={true}
+                      updateSetting={(payload) => onUpdateSetting(payload)}
+                    />
+                    <SettingsTooltip helpKey={`helpSiteData${siteData}`} />
+                  </div>
+                ))}
+            </fieldset>
+          )}
+          {(isFirefoxNotAndroid(cache) || isChrome(cache)) && <hr />}
+          <fieldset>
+            <legend>{browser.i18n.getMessage('settingGroupExtension')}</legend>
+            {isFirefoxNotAndroid(cache) && (
+              <div className="form-group">
+                <div className="alert alert-warning">
+                  {browser.i18n.getMessage('containerSiteDataWarning')}
+                </div>
+                <CheckboxSetting
+                  text={browser.i18n.getMessage(
+                    'contextualIdentitiesEnabledText',
+                  )}
+                  settingObject={settings[SettingID.CONTEXTUAL_IDENTITIES]}
+                  inline={true}
+                  updateSetting={(payload) => onUpdateSetting(payload)}
+                />
+                <SettingsTooltip helpKey="helpContainers" />
+              </div>
+            )}
+            {isFirefoxNotAndroid(cache) &&
+              settings[SettingID.CONTEXTUAL_IDENTITIES].value && (
+                <div className="form-group">
                   <CheckboxSetting
                     text={browser.i18n.getMessage(
-                      `${siteDataToBrowser(siteData)}CleanupText`,
+                      'contextualIdentitiesAutoRemoveText',
                     )}
-                    settingObject={settings[siteDataSettingID(siteData)]}
+                    settingObject={
+                      settings[SettingID.CONTEXTUAL_IDENTITIES_AUTOREMOVE]
+                    }
                     inline={true}
                     updateSetting={(payload) => onUpdateSetting(payload)}
                   />
-                  <SettingsTooltip helpKey={`helpSiteData${siteData}`} />
+                  <SettingsTooltip helpKey="helpContainersAutoRemove" />
                 </div>
-              ))}
-          </fieldset>
-        )}
-        {(isFirefoxNotAndroid(cache) || isChrome(cache)) && <hr />}
-        <fieldset>
-          <legend>{browser.i18n.getMessage('settingGroupExtension')}</legend>
-          {isFirefoxNotAndroid(cache) && (
+              )}
             <div className="form-group">
-              <div className="alert alert-warning">
-                {browser.i18n.getMessage('containerSiteDataWarning')}
-              </div>
               <CheckboxSetting
-                text={browser.i18n.getMessage(
-                  'contextualIdentitiesEnabledText',
-                )}
-                settingObject={settings[SettingID.CONTEXTUAL_IDENTITIES]}
+                text={browser.i18n.getMessage('enableCleanupLogText')}
+                settingObject={settings[SettingID.STAT_LOGGING]}
                 inline={true}
                 updateSetting={(payload) => onUpdateSetting(payload)}
               />
-              <SettingsTooltip helpKey="helpContainers" />
-            </div>
-          )}
-          {isFirefoxNotAndroid(cache) &&
-            settings[SettingID.CONTEXTUAL_IDENTITIES].value && (
-              <div className="form-group">
-                <CheckboxSetting
-                  text={browser.i18n.getMessage(
-                    'contextualIdentitiesAutoRemoveText',
-                  )}
-                  settingObject={
-                    settings[SettingID.CONTEXTUAL_IDENTITIES_AUTOREMOVE]
-                  }
-                  inline={true}
-                  updateSetting={(payload) => onUpdateSetting(payload)}
-                />
-                <SettingsTooltip helpKey="helpContainersAutoRemove" />
-              </div>
-            )}
-          <div className="form-group">
-            <CheckboxSetting
-              text={browser.i18n.getMessage('enableCleanupLogText')}
-              settingObject={settings[SettingID.STAT_LOGGING]}
-              inline={true}
-              updateSetting={(payload) => onUpdateSetting(payload)}
-            />
-            <SettingsTooltip helpKey="helpStatLogging" />
-            {settings[SettingID.STAT_LOGGING].value && (
-              <div className="alert alert-warning">
-                {browser.i18n.getMessage('noPrivateLogging')}
-              </div>
-            )}
-          </div>
-          {(!isFirefox(cache) || isFirefoxNotAndroid(cache)) && (
-            <div className="form-group">
-              <CheckboxSetting
-                text={browser.i18n.getMessage('showNumberOfCookiesInIconText')}
-                settingObject={settings[SettingID.NUM_COOKIES_ICON]}
-                inline={true}
-                updateSetting={(payload) => onUpdateSetting(payload)}
-              />
-              <SettingsTooltip helpKey="helpCookieCountIcon" />
-            </div>
-          )}
-          {(!isFirefox(cache) || isFirefoxNotAndroid(cache)) &&
-            settings[SettingID.NUM_COOKIES_ICON].value === true && (
-              <div className="form-group">
-                <CheckboxSetting
-                  text={browser.i18n.getMessage(SettingID.KEEP_DEFAULT_ICON)}
-                  settingObject={settings[SettingID.KEEP_DEFAULT_ICON]}
-                  inline={true}
-                  updateSetting={(payload) => onUpdateSetting(payload)}
-                />
-                <SettingsTooltip helpKey="helpKeepDefaultIcon" />
-              </div>
-            )}
-          <div className="form-group">
-            <CheckboxSetting
-              text={browser.i18n.getMessage('notifyCookieCleanUpText')}
-              settingObject={settings[SettingID.NOTIFY_AUTO]}
-              inline={true}
-              updateSetting={(payload) => onUpdateSetting(payload)}
-            />
-            <SettingsTooltip helpKey="helpNotifyAuto" />
-          </div>
-          <div className="form-group">
-            <CheckboxSetting
-              inline={true}
-              settingObject={settings[SettingID.NOTIFY_MANUAL]}
-              text={browser.i18n.getMessage('manualNotificationsText')}
-              updateSetting={(payload) => onUpdateSetting(payload)}
-            />
-            <SettingsTooltip helpKey="helpNotifyManual" />
-          </div>
-          <div className="form-group">
-            <SelectInput
-              numSize={9}
-              numStart={1}
-              settingObject={settings[SettingID.NOTIFY_DURATION]}
-              text={`${browser.i18n.getMessage(
-                'secondsText',
-              )} ${browser.i18n.getMessage('notifyCookieCleanupDelayText')}`}
-              updateSetting={(payload) => {
-                onUpdateSetting(payload);
-              }}
-            />
-            <SettingsTooltip helpKey="helpNotifyDuration" />
-          </div>
-          <div className="form-group">
-            <select
-              id={SettingID.UI_THEME}
-              name={SettingID.UI_THEME}
-              className="selectOptions form-select w-auto"
-              value={
-                (settings[SettingID.UI_THEME]?.value as string) || 'system'
-              }
-              onChange={(e) =>
-                onUpdateSetting({
-                  name: SettingID.UI_THEME,
-                  value: e.target.value,
-                })
-              }
-            >
-              {THEME_PREFERENCES.map((theme) => (
-                <option key={theme} value={theme}>
-                  {browser.i18n.getMessage(themeLabelKey(theme))}
-                </option>
-              ))}
-            </select>
-            <label htmlFor={SettingID.UI_THEME}>
-              {browser.i18n.getMessage('themeText')}
-            </label>
-          </div>
-          <div className="form-group">
-            <SelectInput
-              numSize={14}
-              numStart={10}
-              settingObject={settings[SettingID.SIZE_POPUP]}
-              text={browser.i18n.getMessage('sizePopupText')}
-              updateSetting={(payload) => onUpdateSetting(payload)}
-            />
-            <SettingsTooltip helpKey="helpSizePopup" />
-          </div>
-          <div className="form-group">
-            <SelectInput
-              numSize={14}
-              numStart={10}
-              settingObject={settings[SettingID.SIZE_SETTING]}
-              text={browser.i18n.getMessage('sizeSettingText')}
-              updateSetting={(payload) => {
-                onUpdateSetting(payload);
-              }}
-            />
-            <SettingsTooltip helpKey="helpSizeSetting" />
-          </div>
-          {(isFirefoxNotAndroid(cache) || isChrome(cache)) && (
-            <div className="form-group">
-              <CheckboxSetting
-                text={browser.i18n.getMessage('enableContextMenus')}
-                settingObject={settings[SettingID.CONTEXT_MENUS]}
-                inline={true}
-                updateSetting={(payload) => onUpdateSetting(payload)}
-              />
-              <SettingsTooltip helpKey="helpContextMenus" />
-            </div>
-          )}
-          {(isFirefoxNotAndroid(cache) || isChrome(cache)) && (
-            <div className="form-group">
-              <CheckboxSetting
-                text={browser.i18n.getMessage(SettingID.DEBUG_MODE)}
-                settingObject={settings[SettingID.DEBUG_MODE]}
-                inline={true}
-                updateSetting={(payload) => onUpdateSetting(payload)}
-              />
-              <SettingsTooltip helpKey="helpDebugMode" />
-              {settings[SettingID.DEBUG_MODE].value && (
-                <div className="alert alert-info">
-                  <p>{browser.i18n.getMessage('openDebugMode')}</p>
-                  <pre>
-                    <b>
-                      {(isFirefox(cache) &&
-                        'about:devtools-toolbox?type=extension&id=') ||
-                        (isChrome(cache) && `chrome://extensions/?id=`)}
-                      {encodeURIComponent(browser.runtime.id)}
-                    </b>
-                  </pre>
-                  {isChrome(cache) && (
-                    <p>{browser.i18n.getMessage('chromeDebugMode')}</p>
-                  )}
-                  <p>
-                    {browser.i18n.getMessage('consoleDebugMode')}.{' '}
-                    {browser.i18n.getMessage('filterDebugMode')}
-                  </p>
-                  <p>
-                    <b>CAD_</b>
-                  </p>
+              <SettingsTooltip helpKey="helpStatLogging" />
+              {settings[SettingID.STAT_LOGGING].value && (
+                <div className="alert alert-warning">
+                  {browser.i18n.getMessage('noPrivateLogging')}
                 </div>
               )}
             </div>
-          )}
-        </fieldset>
+            {(!isFirefox(cache) || isFirefoxNotAndroid(cache)) && (
+              <div className="form-group">
+                <CheckboxSetting
+                  text={browser.i18n.getMessage(
+                    'showNumberOfCookiesInIconText',
+                  )}
+                  settingObject={settings[SettingID.NUM_COOKIES_ICON]}
+                  inline={true}
+                  updateSetting={(payload) => onUpdateSetting(payload)}
+                />
+                <SettingsTooltip helpKey="helpCookieCountIcon" />
+              </div>
+            )}
+            {(!isFirefox(cache) || isFirefoxNotAndroid(cache)) &&
+              settings[SettingID.NUM_COOKIES_ICON].value === true && (
+                <div className="form-group">
+                  <CheckboxSetting
+                    text={browser.i18n.getMessage(SettingID.KEEP_DEFAULT_ICON)}
+                    settingObject={settings[SettingID.KEEP_DEFAULT_ICON]}
+                    inline={true}
+                    updateSetting={(payload) => onUpdateSetting(payload)}
+                  />
+                  <SettingsTooltip helpKey="helpKeepDefaultIcon" />
+                </div>
+              )}
+            <div className="form-group">
+              <CheckboxSetting
+                text={browser.i18n.getMessage('notifyCookieCleanUpText')}
+                settingObject={settings[SettingID.NOTIFY_AUTO]}
+                inline={true}
+                updateSetting={(payload) => onUpdateSetting(payload)}
+              />
+              <SettingsTooltip helpKey="helpNotifyAuto" />
+            </div>
+            <div className="form-group">
+              <CheckboxSetting
+                inline={true}
+                settingObject={settings[SettingID.NOTIFY_MANUAL]}
+                text={browser.i18n.getMessage('manualNotificationsText')}
+                updateSetting={(payload) => onUpdateSetting(payload)}
+              />
+              <SettingsTooltip helpKey="helpNotifyManual" />
+            </div>
+            <div className="form-group">
+              <SelectInput
+                numSize={9}
+                numStart={1}
+                settingObject={settings[SettingID.NOTIFY_DURATION]}
+                text={`${browser.i18n.getMessage(
+                  'secondsText',
+                )} ${browser.i18n.getMessage('notifyCookieCleanupDelayText')}`}
+                updateSetting={(payload) => {
+                  onUpdateSetting(payload);
+                }}
+              />
+              <SettingsTooltip helpKey="helpNotifyDuration" />
+            </div>
+            <div className="form-group">
+              <SelectInput
+                numSize={14}
+                numStart={10}
+                settingObject={settings[SettingID.SIZE_POPUP]}
+                text={browser.i18n.getMessage('sizePopupText')}
+                updateSetting={(payload) => onUpdateSetting(payload)}
+              />
+              <SettingsTooltip helpKey="helpSizePopup" />
+            </div>
+            <div className="form-group">
+              <SelectInput
+                numSize={14}
+                numStart={10}
+                settingObject={settings[SettingID.SIZE_SETTING]}
+                text={browser.i18n.getMessage('sizeSettingText')}
+                updateSetting={(payload) => {
+                  onUpdateSetting(payload);
+                }}
+              />
+              <SettingsTooltip helpKey="helpSizeSetting" />
+            </div>
+            {(isFirefoxNotAndroid(cache) || isChrome(cache)) && (
+              <div className="form-group">
+                <CheckboxSetting
+                  text={browser.i18n.getMessage('enableContextMenus')}
+                  settingObject={settings[SettingID.CONTEXT_MENUS]}
+                  inline={true}
+                  updateSetting={(payload) => onUpdateSetting(payload)}
+                />
+                <SettingsTooltip helpKey="helpContextMenus" />
+              </div>
+            )}
+            {(isFirefoxNotAndroid(cache) || isChrome(cache)) && (
+              <div className="form-group">
+                <CheckboxSetting
+                  text={browser.i18n.getMessage(SettingID.DEBUG_MODE)}
+                  settingObject={settings[SettingID.DEBUG_MODE]}
+                  inline={true}
+                  updateSetting={(payload) => onUpdateSetting(payload)}
+                />
+                <SettingsTooltip helpKey="helpDebugMode" />
+                {settings[SettingID.DEBUG_MODE].value && (
+                  <div className="alert alert-info">
+                    <p>{browser.i18n.getMessage('openDebugMode')}</p>
+                    <pre>
+                      <b>
+                        {(isFirefox(cache) &&
+                          'about:devtools-toolbox?type=extension&id=') ||
+                          (isChrome(cache) && `chrome://extensions/?id=`)}
+                        {encodeURIComponent(browser.runtime.id)}
+                      </b>
+                    </pre>
+                    {isChrome(cache) && (
+                      <p>{browser.i18n.getMessage('chromeDebugMode')}</p>
+                    )}
+                    <p>
+                      {browser.i18n.getMessage('consoleDebugMode')}.{' '}
+                      {browser.i18n.getMessage('filterDebugMode')}
+                    </p>
+                    <p>
+                      <b>CAD_</b>
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+          </fieldset>
+        </div>
         <br />
         <br />
       </div>

@@ -28,8 +28,28 @@ body {
 
 .layout > .container {
   margin: 0;
-  max-width: 60rem;
+  max-width: none;
   padding: 2.25rem 2.5rem 4rem;
+}
+
+// Settings groups sit in two columns on wide screens.
+.cad-settings-grid {
+  column-gap: 1.25rem;
+}
+
+@media (min-width: 1400px) {
+  .cad-settings-grid {
+    columns: 2;
+  }
+}
+
+.cad-settings-grid > fieldset {
+  break-inside: avoid;
+  display: block;
+}
+
+.cad-settings-grid > hr {
+  display: none;
 }
 
 .layout > .container h1 {

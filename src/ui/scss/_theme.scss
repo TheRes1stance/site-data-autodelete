@@ -1,7 +1,7 @@
 /**
  * Shared look for the popup and the settings page: a light, minimal,
  * Tailwind-like theme (zinc greys, indigo accent) on top of Bootstrap 5.
- * Follows the system light/dark preference.
+ * Light theme only.
  */
 
 // --- Palette ---------------------------------------------------------------
@@ -27,7 +27,7 @@ $light: $zinc-100;
 $dark: $zinc-900;
 
 // --- Base ------------------------------------------------------------------
-$color-mode-type: data;
+$enable-dark-mode: false;
 $enable-shadows: false;
 $enable-gradients: false;
 
@@ -52,17 +52,6 @@ $body-secondary-bg: $zinc-100;
 $body-tertiary-color: $zinc-400;
 $body-tertiary-bg: $zinc-50;
 $border-color: $zinc-200;
-
-$body-color-dark: $zinc-300;
-$body-bg-dark: $zinc-950;
-$body-emphasis-color-dark: $zinc-50;
-$body-secondary-color-dark: $zinc-400;
-$body-secondary-bg-dark: $zinc-800;
-$body-tertiary-color-dark: $zinc-500;
-$body-tertiary-bg-dark: $zinc-900;
-$border-color-dark: $zinc-800;
-$link-color-dark: #818cf8;
-$link-hover-color-dark: #a5b4fc;
 
 $link-decoration: none;
 $link-hover-decoration: underline;
@@ -92,8 +81,8 @@ $accordion-button-padding-x: 1rem;
 @import 'bootstrap/scss/bootstrap';
 
 // --- Global ----------------------------------------------------------------
-:root,
-[data-bs-theme='light'] {
+:root {
+  color-scheme: light;
   --cad-solid-bg: #{$zinc-900};
   --cad-solid-fg: #fff;
   --cad-solid-hover: #{$zinc-700};
@@ -101,55 +90,6 @@ $accordion-button-padding-x: 1rem;
   --cad-danger-soft: #fef2f2;
   --cad-ring: rgb(99 102 241 / 0.25);
   --cad-nav-active-bg: #{$zinc-200};
-}
-
-[data-bs-theme='dark'] {
-  --cad-solid-bg: #{$zinc-50};
-  --cad-solid-fg: #{$zinc-900};
-  --cad-solid-hover: #{$zinc-300};
-  --cad-danger: #f87171;
-  --cad-danger-soft: rgb(248 113 113 / 0.12);
-  --cad-ring: rgb(129 140 248 / 0.35);
-  --cad-nav-active-bg: #{$zinc-800};
-}
-
-// Avoid a white flash before the theme script runs.
-@media (prefers-color-scheme: dark) {
-  html:not([data-bs-theme]) {
-    background-color: $zinc-950;
-  }
-}
-body {
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-legend {
-  color: var(--bs-emphasis-color);
-  letter-spacing: -0.01em;
-}
-
-hr {
-  border-color: var(--bs-border-color);
-  opacity: 1;
-}
-
-label {
-  cursor: pointer;
-}
-
-.form-check-input {
-  cursor: pointer;
-}
-
-.alertPreWrap {
-  white-space: pre-wrap;
 }
 
 // --- Buttons ---------------------------------------------------------------
@@ -390,4 +330,29 @@ label {
   color: var(--bs-emphasis-color);
   font-family: var(--bs-font-monospace);
   font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+  padding: 0.25rem 0.3rem;
+}
+
+// Expression options flow into columns when the table is wide.
+.cad-expression-options {
+  column-gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+}
+
+.cad-expression-options > :not(.form-check) {
+  grid-column: 1 / -1;
+}
+
+.cad-col-actions {
+  width: 3.5rem;
+}
+
+.cad-col-expression {
+  width: 30%;
+}
+
+.cad-col-list {
+  width: 8rem;
 }

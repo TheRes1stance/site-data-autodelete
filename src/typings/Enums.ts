@@ -62,7 +62,6 @@ export const enum SettingID {
   SITEDATA_EMPTY_ON_ENABLE = 'siteDataEmptyOnEnable',
   SIZE_POPUP = 'sizePopup',
   SIZE_SETTING = 'sizeSetting',
-  UI_THEME = 'uiTheme',
   STAT_LOGGING = 'statLogging',
 }
 

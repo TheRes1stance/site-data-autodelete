@@ -73,7 +73,6 @@ const settingOrder = [
   SettingID.NOTIFY_DURATION,
   SettingID.SIZE_POPUP,
   SettingID.SIZE_SETTING,
-  SettingID.UI_THEME,
   SettingID.CONTEXT_MENUS,
   SettingID.DEBUG_MODE,
 ];

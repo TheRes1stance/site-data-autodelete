@@ -30,7 +30,6 @@ import IconButton from '../common_components/IconButton';
 import CleanCollapseGroup from './components/CleanCollapseGroup';
 import FilteredExpression from './components/FilteredExpression';
 import { animateFlash } from './popupLib';
-import { nextTheme, themeLabelKey } from '../theme';
 import type { CleanupProperties } from '../../typings/Cleanup';
 import type { Setting, Expression, CookieCountMsg } from '../../typings/Global';
 import type { Dispatch, State } from '../../redux/Store';
@@ -111,13 +110,6 @@ class App extends Component<PopupAppComponentProps, InitialState> {
   }
 
   public render() {
-    const theme = this.props.state.settings[SettingID.UI_THEME]?.value;
-    const themeIcon =
-      theme === 'light'
-        ? 'sun'
-        : theme === 'dark'
-          ? 'moon'
-          : 'circle-half-stroke';
     const { tab, storeId } = this.state;
     if (!tab) {
       return 'Loading';
@@ -187,19 +179,6 @@ class App extends Component<PopupAppComponentProps, InitialState> {
             </span>
           </div>
           <div className="d-flex gap-1">
-            <IconButton
-              iconName={themeIcon}
-              className="btn-ghost btn-sm btn-icon"
-              onClick={() =>
-                onUpdateSetting({
-                  name: SettingID.UI_THEME,
-                  value: nextTheme(theme),
-                })
-              }
-              title={`${browser.i18n.getMessage(
-                'themeText',
-              )}: ${browser.i18n.getMessage(themeLabelKey(theme))}`}
-            />
             <IconButton
               iconName="cog"
               className="btn-ghost btn-sm btn-icon"

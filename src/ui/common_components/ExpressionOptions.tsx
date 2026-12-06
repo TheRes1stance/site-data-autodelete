@@ -273,7 +273,7 @@ class ExpressionOptions extends React.Component<ExpressionOptionsProps> {
 
     const dropList = coerceBoolean(expression.cleanAllCookies);
     return (
-      <div>
+      <div className="cad-expression-options">
         {!expression.expression.startsWith('file:') &&
           getSupportedSiteDataTypes(state.cache).map((siteData) => (
             <React.Fragment key={siteData}>

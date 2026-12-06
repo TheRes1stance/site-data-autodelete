@@ -136,10 +136,6 @@ const initialState: MapToSettingObject = {
     name: SettingID.SIZE_SETTING,
     value: 16,
   },
-  [SettingID.UI_THEME]: {
-    name: SettingID.UI_THEME,
-    value: 'system',
-  },
   [SettingID.STAT_LOGGING]: {
     name: SettingID.STAT_LOGGING,
     value: true,

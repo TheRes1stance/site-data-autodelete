@@ -971,22 +971,6 @@
       }
     }
   },
-  "themeText": {
-    "message": "Тема",
-    "description": "Colour theme of the popup and settings. Found in CAD Settings."
-  },
-  "themeSystemText": {
-    "message": "Как в системе",
-    "description": "Theme follows the operating system."
-  },
-  "themeLightText": {
-    "message": "Светлая",
-    "description": "Light theme."
-  },
-  "themeDarkText": {
-    "message": "Тёмная",
-    "description": "Dark theme."
-  },
   "popupAutoCleanText": {
     "message": "Автоочистка",
     "description": "Label of the automatic cleaning switch in the popup."

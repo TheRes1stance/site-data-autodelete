@@ -142,10 +142,14 @@ class ExpressionTable extends Component<ExpressionTableProps, EmptyState> {
       >
         <thead>
           <tr>
-            <th scope="col" />
-            <th scope="col">{expressionColumnTitle}</th>
+            <th scope="col" className="cad-col-actions" />
+            <th scope="col" className="cad-col-expression">
+              {expressionColumnTitle}
+            </th>
             <th scope="col">{browser.i18n.getMessage('optionsText')}</th>
-            <th scope="col">{browser.i18n.getMessage('listTypeText')}</th>
+            <th scope="col" className="cad-col-list">
+              {browser.i18n.getMessage('listTypeText')}
+            </th>
           </tr>
         </thead>
         <tbody className="expressionTable">
@@ -216,22 +220,9 @@ class ExpressionTable extends Component<ExpressionTableProps, EmptyState> {
                 </td>
               ) : (
                 <td className="align-middle">
-                  <textarea
-                    name="expressionEditArea"
-                    className="form-control form-control-plaintext cad-expression"
-                    readOnly={true}
-                    rows={1}
-                    style={{
-                      margin: 0,
-                      overflowX: 'auto',
-                      scrollbarWidth: 'thin',
-                      paddingLeft: '5px',
-                      paddingRight: '5px',
-                      resize: 'none',
-                      whiteSpace: 'nowrap',
-                    }}
-                    defaultValue={expression.expression}
-                  />
+                  <div className="cad-expression" title={expression.expression}>
+                    {expression.expression}
+                  </div>
 
                   <IconButton
                     title={browser.i18n.getMessage('editExpressionText')}

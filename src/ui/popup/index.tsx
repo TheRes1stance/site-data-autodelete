@@ -18,16 +18,13 @@ import { applyMiddleware, Store } from 'webext-redux';
 import { isChrome } from '../../services/Libs';
 import ErrorBoundary from '../common_components/ErrorBoundary';
 import fontAwesomeImports from '../font-awesome-imports';
-import { applyTheme, initTheme } from '../theme';
 import App from './App';
-import { SettingID } from '../../typings/Enums';
 import { configureStore } from '@reduxjs/toolkit';
 import type { State } from '../../redux/Store';
 
 import 'bootstrap';
 import './scss/popup.scss';
 
-initTheme();
 fontAwesomeImports();
 
 let store: Store<State>;
@@ -44,9 +41,6 @@ configureStore({
 
 async function initApp() {
   await store.ready();
-  const themeOf = () => store.getState().settings[SettingID.UI_THEME]?.value;
-  applyTheme(themeOf());
-  store.subscribe(() => applyTheme(themeOf()));
 
   const mountNode = document.createElement('div');
   document.body.appendChild(mountNode);
