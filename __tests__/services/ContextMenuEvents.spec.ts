@@ -1,0 +1,667 @@
+/**
+ * Copyright (c) 2020-2022 Kenneth Tran and CAD Team (https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/graphs/contributors)
+ * Licensed under MIT (https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/blob/3.X.X-Branch/LICENSE)
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+import { when } from 'jest-when';
+import type { Store } from 'redux';
+
+import * as CleanupService from '../../src/services/CleanupService';
+import ContextMenuEvents from '../../src/services/ContextMenuEvents';
+import * as Lib from '../../src/services/Libs';
+import StoreUser from '../../src/services/StoreUser';
+import { SettingID, ListType } from '../../src/typings/Enums';
+
+import type * as browser from 'webextension-polyfill';
+import { configureWrapStore, State } from '../../src/redux/Store';
+import { addCache } from '../../src/redux/CacheSlice';
+import { resetSettings, updateSetting } from '../../src/redux/SettingsSlice';
+
+import { initialState } from '../__mock__/initialState';
+
+// Actions
+// Use namespace import to ensure generateSpies works correctly
+import * as SettingsSlice from '../../src/redux/SettingsSlice';
+import * as UIActions from '../../src/redux/UIActions';
+
+const spySettingsSlice = global.generateSpies(SettingsSlice);
+const spyUIActions = global.generateSpies(UIActions);
+
+const spyActions = {
+  ...spyUIActions,
+  ...spySettingsSlice,
+};
+
+const spyCleanupService = global.generateSpies(CleanupService);
+
+const spyLib = global.generateSpies(Lib);
+
+const store: Store<State> = configureWrapStore(initialState);
+StoreUser.init(store);
+
+class TestStore extends StoreUser {
+  public static addCache(payload: any) {
+    StoreUser.store.dispatch(addCache(payload));
+  }
+
+  public static changeSetting(
+    name: SettingID,
+    value: string | boolean | number,
+  ) {
+    StoreUser.store.dispatch(updateSetting({ name, value }));
+  }
+
+  public static resetSetting() {
+    StoreUser.store.dispatch(resetSettings());
+  }
+}
+
+class TestContextMenuEvents extends ContextMenuEvents {
+  public static spyAddNewExpression = jest.spyOn(
+    ContextMenuEvents,
+    'addNewExpression' as never,
+  );
+}
+
+const sampleTab: browser.Tabs.Tab = {
+  active: true,
+  cookieStoreId: 'firefox-default',
+  discarded: false,
+  hidden: false,
+  highlighted: false,
+  incognito: false,
+  index: 0,
+  isArticle: false,
+  isInReaderMode: false,
+  lastAccessed: 12345678,
+  pinned: false,
+  url: 'https://www.example.com',
+  windowId: 1,
+};
+
+const defaultOnClickData: browser.Menus.OnClickData = {
+  editable: false,
+  menuItemId: 'replaceMe',
+  modifiers: [],
+};
+
+const sampleClickLink: browser.Menus.OnClickData = {
+  ...defaultOnClickData,
+  linkUrl: 'https://link.cad',
+};
+
+const sampleClickPage: browser.Menus.OnClickData = {
+  ...defaultOnClickData,
+  pageUrl: 'https://page.cad',
+};
+
+const sampleClickText: browser.Menus.OnClickData = {
+  ...defaultOnClickData,
+  selectionText: 'selectedText',
+};
+
+const sampleClickTextMultiple: browser.Menus.OnClickData = {
+  ...defaultOnClickData,
+  selectionText: 'selectedText, MultipleText, ThirdText',
+};
+
+describe('ContextMenuEvents', () => {
+  beforeAll(() => {
+    when(global.browser.runtime.getManifest)
+      .calledWith()
+      .mockReturnValue({ version: '0.12.34' } as never);
+  });
+  afterEach(() => {
+    TestStore.resetSetting();
+  });
+
+  describe('menuInit', () => {
+    it('should do nothing if browser.contextMenus do not exist', () => {
+      // Override setup of browser.contextMenus
+      const jestContextMenus = global.browser.contextMenus;
+      (global.browser as any).contextMenus = undefined;
+      ContextMenuEvents.menuInit();
+      expect(spyLib.getSetting).not.toHaveBeenCalled();
+      // Restore browser.contextMenus for future tests
+      (global.browser as any).contextMenus = jestContextMenus;
+    });
+    it('should do nothing if contextMenus setting is disabled', () => {
+      TestStore.changeSetting(SettingID.CONTEXT_MENUS, false);
+      ContextMenuEvents.menuInit();
+      expect(global.browser.contextMenus.create).not.toHaveBeenCalled();
+    });
+    it('should create its menus when contextMenus setting is enabled', () => {
+      TestStore.changeSetting(SettingID.CONTEXT_MENUS, true);
+      ContextMenuEvents.menuInit();
+      expect(global.browser.contextMenus.create).toHaveBeenCalledTimes(35);
+      expect(
+        global.browser.contextMenus.onClicked.addListener,
+      ).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('menuClear', () => {
+    it('should work', async () => {
+      await ContextMenuEvents.menuClear();
+      expect(global.browser.contextMenus.removeAll).toHaveBeenCalledTimes(1);
+      expect(
+        global.browser.contextMenus.onClicked.removeListener,
+      ).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('updateMenuItemCheckbox', () => {
+    it('should do nothing if contextMenus setting is disabled', () => {
+      TestStore.changeSetting(SettingID.CONTEXT_MENUS, false);
+      ContextMenuEvents.updateMenuItemCheckbox('test', true);
+      expect(global.browser.contextMenus.update).not.toHaveBeenCalled();
+    });
+    it('should work', () => {
+      TestStore.changeSetting(SettingID.CONTEXT_MENUS, true);
+      when(global.browser.contextMenus.update)
+        .calledWith(expect.any(String), expect.any(Object))
+        .mockResolvedValue(true as never);
+      ContextMenuEvents.updateMenuItemCheckbox('test', true);
+      expect(global.browser.contextMenus.update).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  // While the above test does also call onCreatedOrUpdated, we need a fail catch
+  describe('onCreatedOrUpdated', () => {
+    it('should show error if failed', () => {
+      (global.browser.runtime as any).lastError = 'testError';
+      ContextMenuEvents.onCreatedOrUpdated();
+      // The if statements both perform cadLog, so we need to check for the error one.
+      expect(spyLib.cadLog.mock.calls[0][0].msg?.indexOf('testError')).not.toBe(
+        -1,
+      );
+      expect(spyLib.cadLog.mock.calls[0][0].type).toBe('error');
+      global.browser.runtime.lastError = undefined;
+    });
+  });
+
+  // This test block will also consume coverage for addNewExpression
+  describe('onContextMenuClicked - aka the big switch statement', () => {
+    beforeAll(() => {
+      when(global.browser.tabs.query)
+        .calledWith({
+          active: true,
+          windowType: 'normal',
+        })
+        .mockResolvedValue([sampleTab]);
+
+      when(global.browser.cookies.getAll).mockResolvedValue([]);
+
+      // Required otherwise NodeJS will complain about unhandledPromiseRejects
+      when(spyCleanupService.cleanCookiesOperation)
+        .calledWith(expect.any(Object), expect.any(Object))
+        .mockResolvedValue(undefined as never);
+    });
+    it('should show warning through cadLog if menuId given is unknown', () => {
+      ContextMenuEvents.onContextMenuClicked(defaultOnClickData, sampleTab);
+      expect(
+        spyLib.cadLog.mock.calls[1][0].msg?.indexOf('unknown menu id'),
+      ).not.toBe(-1);
+      expect(spyLib.cadLog.mock.calls[1][0].type).toBe('warn');
+    });
+    // Manual Clean Menu
+    it('Trigger Normal Clean', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: ContextMenuEvents.MenuID.CLEAN,
+        },
+        sampleTab,
+      );
+      expect(spyCleanupService.cleanCookiesOperation).toHaveBeenCalledWith(
+        expect.any(Object),
+        {
+          greyCleanup: false,
+          ignoreOpenTabs: false,
+        },
+      );
+    });
+    it('Trigger Clean, Include Open Tabs', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: ContextMenuEvents.MenuID.CLEAN_OPEN,
+        },
+        sampleTab,
+      );
+      expect(spyCleanupService.cleanCookiesOperation).toHaveBeenCalledWith(
+        expect.any(Object),
+        {
+          greyCleanup: false,
+          ignoreOpenTabs: true,
+        },
+      );
+    });
+    it('Trigger Clear All Site Data For This Domain', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: `${ContextMenuEvents.MenuID.MANUAL_CLEAN_SITEDATA}All`,
+        },
+        sampleTab,
+      );
+      expect(spyCleanupService.clearSiteDataForThisDomain).toHaveBeenCalledWith(
+        expect.objectContaining({
+          siteData: 'All',
+          hostname: expect.any(String),
+        }),
+      );
+    });
+    it('Clear Site Data For This Domain was clicked, but hostname was blank', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: `${ContextMenuEvents.MenuID.MANUAL_CLEAN_SITEDATA}All`,
+        },
+        { ...sampleTab, url: 'about:blank' },
+      );
+      expect(
+        spyCleanupService.clearSiteDataForThisDomain,
+      ).not.toHaveBeenCalled();
+    });
+    it('Trigger Clear Cache For This Domain', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: `${ContextMenuEvents.MenuID.MANUAL_CLEAN_SITEDATA}Cache`,
+        },
+        sampleTab,
+      );
+      expect(spyCleanupService.clearSiteDataForThisDomain).toHaveBeenCalledWith(
+        expect.objectContaining({
+          siteData: 'Cache',
+          hostname: expect.any(String),
+        }),
+      );
+    });
+    it('Trigger Clear Cookies For This Domain', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: `${ContextMenuEvents.MenuID.MANUAL_CLEAN_SITEDATA}Cookies`,
+        },
+        sampleTab,
+      );
+      expect(spyCleanupService.clearCookiesForThisDomain).toHaveBeenCalled();
+    });
+    it('Trigger Clear IndexedDB For This Domain', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: `${ContextMenuEvents.MenuID.MANUAL_CLEAN_SITEDATA}IndexedDB`,
+        },
+        sampleTab,
+      );
+      expect(spyCleanupService.clearSiteDataForThisDomain).toHaveBeenCalledWith(
+        expect.objectContaining({
+          siteData: 'IndexedDB',
+          hostname: expect.any(String),
+        }),
+      );
+    });
+    it('Trigger Clear LocalStorage For This Domain', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: `${ContextMenuEvents.MenuID.MANUAL_CLEAN_SITEDATA}LocalStorage`,
+        },
+        sampleTab,
+      );
+      expect(
+        spyCleanupService.clearLocalStorageForThisDomain,
+      ).toHaveBeenCalledTimes(1);
+    });
+    it('Trigger Clear Plugin Data For This Domain', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: `${ContextMenuEvents.MenuID.MANUAL_CLEAN_SITEDATA}PluginData`,
+        },
+        sampleTab,
+      );
+      expect(spyCleanupService.clearSiteDataForThisDomain).toHaveBeenCalledWith(
+        expect.objectContaining({
+          siteData: 'PluginData',
+          hostname: expect.any(String),
+        }),
+      );
+    });
+    it('Trigger Clear Service Workers For This Domain', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: `${ContextMenuEvents.MenuID.MANUAL_CLEAN_SITEDATA}ServiceWorkers`,
+        },
+        sampleTab,
+      );
+      expect(spyCleanupService.clearSiteDataForThisDomain).toHaveBeenCalledWith(
+        expect.objectContaining({
+          siteData: 'ServiceWorkers',
+          hostname: expect.any(String),
+        }),
+      );
+    });
+    it('Unknown Site Data Type was pass in.  Extreme case.', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: `${ContextMenuEvents.MenuID.MANUAL_CLEAN_SITEDATA}Test`,
+        },
+        sampleTab,
+      );
+      expect(
+        spyCleanupService.clearSiteDataForThisDomain,
+      ).not.toHaveBeenCalled();
+    });
+    // Add Expression via link
+    it('Trigger LINK_ADD_GREY_DOMAIN', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickLink,
+          menuItemId: ContextMenuEvents.MenuID.LINK_ADD_GREY_DOMAIN,
+        },
+        sampleTab,
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        'link.cad',
+        ListType.GREY,
+        'firefox-default',
+      );
+    });
+    it('Trigger LINK_ADD_WHITE_DOMAIN', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickLink,
+          menuItemId: ContextMenuEvents.MenuID.LINK_ADD_WHITE_DOMAIN,
+        },
+        sampleTab,
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        'link.cad',
+        ListType.WHITE,
+        'firefox-default',
+      );
+    });
+    it('Trigger LINK_ADD_GREY_SUBS', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickLink,
+          menuItemId: ContextMenuEvents.MenuID.LINK_ADD_GREY_SUBS,
+        },
+        sampleTab,
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        '*.link.cad',
+        ListType.GREY,
+        'firefox-default',
+      );
+    });
+    it('Trigger LINK_ADD_WHITE_SUBS', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickLink,
+          menuItemId: ContextMenuEvents.MenuID.LINK_ADD_WHITE_SUBS,
+        },
+        sampleTab,
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        '*.link.cad',
+        ListType.WHITE,
+        'firefox-default',
+      );
+    });
+    // Add Expression via Page
+    it('Trigger PAGE_ADD_GREY_DOMAIN', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickPage,
+          menuItemId: ContextMenuEvents.MenuID.PAGE_ADD_GREY_DOMAIN,
+        },
+        sampleTab,
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        'page.cad',
+        ListType.GREY,
+        'firefox-default',
+      );
+    });
+    it('Trigger PAGE_ADD_WHITE_DOMAIN', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickPage,
+          menuItemId: ContextMenuEvents.MenuID.PAGE_ADD_WHITE_DOMAIN,
+        },
+        sampleTab,
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        'page.cad',
+        ListType.WHITE,
+        'firefox-default',
+      );
+    });
+    it('Trigger PAGE_ADD_GREY_SUBS', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickPage,
+          menuItemId: ContextMenuEvents.MenuID.PAGE_ADD_GREY_SUBS,
+        },
+        sampleTab,
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        '*.page.cad',
+        ListType.GREY,
+        'firefox-default',
+      );
+    });
+    it('Trigger PAGE_ADD_WHITE_SUBS', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickPage,
+          menuItemId: ContextMenuEvents.MenuID.PAGE_ADD_WHITE_SUBS,
+        },
+        sampleTab,
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        '*.page.cad',
+        ListType.WHITE,
+        'firefox-default',
+      );
+    });
+    // Add Expression via Selected Text
+    it('Trigger SELECT_ADD_GREY_DOMAIN', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickText,
+          menuItemId: ContextMenuEvents.MenuID.SELECT_ADD_GREY_DOMAIN,
+        },
+        sampleTab,
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        'selectedText',
+        ListType.GREY,
+        'firefox-default',
+      );
+    });
+    it('Trigger SELECT_ADD_GREY_DOMAIN and contextualIdentities was enabled', () => {
+      TestStore.changeSetting(SettingID.CONTEXTUAL_IDENTITIES, true);
+      TestStore.addCache({
+        key: 'firefox-container-1',
+        value: 'Personal',
+      });
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickText,
+          menuItemId: ContextMenuEvents.MenuID.SELECT_ADD_GREY_DOMAIN,
+        },
+        { ...sampleTab, cookieStoreId: 'firefox-container-1' },
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        'selectedText',
+        ListType.GREY,
+        'firefox-container-1',
+      );
+    });
+    it('Trigger SELECT_ADD_GREY_DOMAIN and contextualIdentities was enabled with no matching container', () => {
+      TestStore.changeSetting(SettingID.CONTEXTUAL_IDENTITIES, true);
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickText,
+          menuItemId: ContextMenuEvents.MenuID.SELECT_ADD_GREY_DOMAIN,
+        },
+        { ...sampleTab, cookieStoreId: 'firefox-container-2' },
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        'selectedText',
+        ListType.GREY,
+        'firefox-container-2',
+      );
+    });
+    it('Trigger SELECT_ADD_WHITE_DOMAIN', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickText,
+          menuItemId: ContextMenuEvents.MenuID.SELECT_ADD_WHITE_DOMAIN,
+        },
+        sampleTab,
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        'selectedText',
+        ListType.WHITE,
+        'firefox-default',
+      );
+    });
+    it('Trigger SELECT_ADD_GREY_SUBS', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickText,
+          menuItemId: ContextMenuEvents.MenuID.SELECT_ADD_GREY_SUBS,
+        },
+        sampleTab,
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        '*.selectedText',
+        ListType.GREY,
+        'firefox-default',
+      );
+    });
+    it('Trigger SELECT_ADD_WHITE_SUBS', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickText,
+          menuItemId: ContextMenuEvents.MenuID.SELECT_ADD_WHITE_SUBS,
+        },
+        sampleTab,
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        '*.selectedText',
+        ListType.WHITE,
+        'firefox-default',
+      );
+    });
+    it('Trigger SELECT_ADD_WHITE_SUBS with multiple comma-separated values', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickTextMultiple,
+          menuItemId: ContextMenuEvents.MenuID.SELECT_ADD_WHITE_SUBS,
+        },
+        sampleTab,
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledTimes(
+        3,
+      );
+    });
+    it('Trigger SELECT_ADD_WHITE_SUBS with whitespaces only', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: ContextMenuEvents.MenuID.SELECT_ADD_WHITE_SUBS,
+          selectionText: '  ',
+        },
+        sampleTab,
+      );
+      expect(global.browser.i18n.getMessage).toHaveBeenCalledWith(
+        'addNewExpressionNotificationFailed',
+      );
+      expect(spyActions.addExpressionUI).not.toHaveBeenCalled();
+    });
+    it('Trigger SELECT_ADD_WHITE_SUBS with undefined cookieStoreId (Chrome)', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...sampleClickText,
+          menuItemId: ContextMenuEvents.MenuID.SELECT_ADD_WHITE_SUBS,
+        },
+        { ...sampleTab, cookieStoreId: undefined },
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        '*.selectedText',
+        ListType.WHITE,
+        '',
+      );
+    });
+    it('Trigger SELECT_ADD_WHITE_SUBS with undefined inputs to addNewExpression', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          selectionText: undefined,
+          menuItemId: ContextMenuEvents.MenuID.SELECT_ADD_WHITE_SUBS,
+        },
+        { ...sampleTab, cookieStoreId: undefined },
+      );
+      expect(TestContextMenuEvents.spyAddNewExpression).toHaveBeenCalledWith(
+        '*.',
+        ListType.WHITE,
+        '',
+      );
+    });
+    it('Trigger Toggle of ACTIVE_MODE', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: ContextMenuEvents.MenuID.ACTIVE_MODE,
+          checked: true,
+          wasChecked: false,
+        },
+        sampleTab,
+      );
+      expect(spyActions.updateSetting).toHaveBeenCalledWith({
+        name: SettingID.ACTIVE_MODE,
+        value: true,
+      });
+    });
+    it('Trigger ACTIVE_MODE and both checked and wasChecked was same value (no updateSetting call)', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: ContextMenuEvents.MenuID.ACTIVE_MODE,
+          checked: true,
+          wasChecked: true,
+        },
+        sampleTab,
+      );
+      expect(spyActions.updateSetting).not.toHaveBeenCalled();
+    });
+    it('Trigger Open Settings', () => {
+      ContextMenuEvents.onContextMenuClicked(
+        {
+          ...defaultOnClickData,
+          menuItemId: ContextMenuEvents.MenuID.SETTINGS,
+        },
+        sampleTab,
+      );
+      expect(global.browser.runtime.openOptionsPage).toHaveBeenCalledTimes(1);
+    });
+  });
+});
