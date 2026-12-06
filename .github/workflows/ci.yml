@@ -1,0 +1,49 @@
+name: CI
+
+# Tests, lint and build on every push to main, then the packed extension is
+# published as the GitHub release v<version> (from source/package.json). A
+# push that keeps the version republishes that release on the new commit.
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Tests, Lint, Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Use Node.js 22.x
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22.x'
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+      - name: Install dependencies
+        run: npm ci --no-fund
+      - name: Run tests
+        run: npm test
+      - name: Run lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          ZIP="builds/Site-Data-AutoDelete_${VERSION}_Chrome.zip"
+          # The same version again: republish it on this commit.
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release delete "v$VERSION" --cleanup-tag --yes --repo "$GITHUB_REPOSITORY"
+          fi
+          gh release create "v$VERSION" "$ZIP" --title "$VERSION" --notes "" \
+            --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY"

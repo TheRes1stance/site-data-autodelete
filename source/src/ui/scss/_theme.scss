@@ -1,0 +1,413 @@
+/**
+ * Shared look for the popup and the settings page: a light, minimal,
+ * Tailwind-like theme (zinc greys, indigo accent) on top of Bootstrap 5.
+ * Light theme only.
+ */
+
+// --- Palette ---------------------------------------------------------------
+$zinc-50: #fafafa;
+$zinc-100: #f4f4f5;
+$zinc-200: #e4e4e7;
+$zinc-300: #d4d4d8;
+$zinc-400: #a1a1aa;
+$zinc-500: #71717a;
+$zinc-600: #52525b;
+$zinc-700: #3f3f46;
+$zinc-800: #27272a;
+$zinc-900: #18181b;
+$zinc-950: #09090b;
+
+$primary: #4f46e5; // indigo-600
+$secondary: $zinc-500;
+$success: #16a34a; // green-600
+$info: #0284c7; // sky-600
+$warning: #d97706; // amber-600
+$danger: #dc2626; // red-600
+$light: $zinc-100;
+$dark: $zinc-900;
+
+// --- Base ------------------------------------------------------------------
+$enable-dark-mode: false;
+$enable-shadows: false;
+$enable-gradients: false;
+
+$font-family-sans-serif:
+  ui-sans-serif,
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  Roboto,
+  'Helvetica Neue',
+  Arial,
+  sans-serif;
+$font-size-base: 0.875rem;
+$line-height-base: 1.55;
+$headings-font-weight: 600;
+
+$body-color: $zinc-700;
+$body-bg: #fff;
+$body-emphasis-color: $zinc-900;
+$body-secondary-color: $zinc-500;
+$body-secondary-bg: $zinc-100;
+$body-tertiary-color: $zinc-400;
+$body-tertiary-bg: $zinc-50;
+$border-color: $zinc-200;
+
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+$border-radius: 0.5rem;
+$border-radius-sm: 0.375rem;
+$border-radius-lg: 0.75rem;
+$border-radius-xl: 1rem;
+
+// --- Components ------------------------------------------------------------
+$input-btn-padding-y: 0.375rem;
+$input-btn-padding-x: 0.75rem;
+$input-btn-focus-width: 3px;
+$input-btn-focus-color-opacity: 0.2;
+$btn-font-weight: 500;
+$btn-padding-y-sm: 0.25rem;
+$btn-padding-x-sm: 0.5rem;
+$form-check-input-width: 1.05em;
+$form-check-margin-bottom: 0.25rem;
+$table-cell-padding-y: 0.625rem;
+$table-cell-padding-x: 0.75rem;
+$alert-padding-y: 0.75rem;
+$alert-padding-x: 1rem;
+$accordion-button-padding-y: 0.75rem;
+$accordion-button-padding-x: 1rem;
+
+@import 'bootstrap/scss/bootstrap';
+
+// --- Global ----------------------------------------------------------------
+:root {
+  color-scheme: light;
+  --cad-solid-bg: #{$zinc-900};
+  --cad-solid-fg: #fff;
+  --cad-solid-hover: #{$zinc-700};
+  --cad-danger: #dc2626;
+  --cad-danger-soft: #fef2f2;
+  --cad-ring: rgb(99 102 241 / 0.25);
+  --cad-nav-active-bg: #{$zinc-200};
+}
+
+// --- Buttons ---------------------------------------------------------------
+// One neutral button style (like shadcn/ui), a solid primary, a quiet ghost.
+.btn {
+  --bs-btn-font-size: 0.8125rem;
+  --bs-btn-line-height: 1.25rem;
+  --bs-btn-padding-y: 0.4375rem;
+  --bs-btn-padding-x: 0.875rem;
+  --bs-btn-border-radius: var(--bs-border-radius);
+  --bs-btn-focus-box-shadow: 0 0 0 3px var(--cad-ring);
+  align-items: center;
+  display: inline-flex;
+  gap: 0.125rem;
+  justify-content: center;
+}
+
+.btn-sm {
+  --bs-btn-padding-y: 0.25rem;
+  --bs-btn-padding-x: 0.625rem;
+  --bs-btn-font-size: 0.8125rem;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--cad-solid-fg);
+  --bs-btn-bg: var(--cad-solid-bg);
+  --bs-btn-border-color: var(--cad-solid-bg);
+  --bs-btn-hover-color: var(--cad-solid-fg);
+  --bs-btn-hover-bg: var(--cad-solid-hover);
+  --bs-btn-hover-border-color: var(--cad-solid-hover);
+  --bs-btn-active-color: var(--cad-solid-fg);
+  --bs-btn-active-bg: var(--cad-solid-hover);
+  --bs-btn-active-border-color: var(--cad-solid-hover);
+  --bs-btn-disabled-color: var(--cad-solid-fg);
+  --bs-btn-disabled-bg: var(--cad-solid-bg);
+  --bs-btn-disabled-border-color: var(--cad-solid-bg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+.btn-secondary,
+.btn-info,
+.btn-light,
+.btn-dark,
+.btn-success,
+.btn-warning,
+.btn-danger {
+  --bs-btn-color: var(--bs-emphasis-color);
+  --bs-btn-bg: var(--bs-body-bg);
+  --bs-btn-border-color: var(--bs-border-color);
+  --bs-btn-hover-color: var(--bs-emphasis-color);
+  --bs-btn-hover-bg: var(--bs-secondary-bg);
+  --bs-btn-hover-border-color: var(--bs-border-color);
+  --bs-btn-active-color: var(--bs-emphasis-color);
+  --bs-btn-active-bg: var(--bs-secondary-bg);
+  --bs-btn-active-border-color: var(--bs-border-color);
+  --bs-btn-disabled-color: var(--bs-secondary-color);
+  --bs-btn-disabled-bg: var(--bs-body-bg);
+  --bs-btn-disabled-border-color: var(--bs-border-color);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+// Destructive actions keep the neutral shape and only use red text.
+.btn-danger {
+  --bs-btn-color: var(--cad-danger);
+  --bs-btn-hover-color: var(--cad-danger);
+  --bs-btn-hover-bg: var(--cad-danger-soft);
+  --bs-btn-active-color: var(--cad-danger);
+  --bs-btn-active-bg: var(--cad-danger-soft);
+}
+
+// Row actions (outline buttons) and toolbar icons are quiet ghost buttons.
+.btn-ghost,
+.btn-outline-primary,
+.btn-outline-secondary,
+.btn-outline-success,
+.btn-outline-info,
+.btn-outline-warning,
+.btn-outline-danger,
+.btn-outline-dark {
+  --bs-btn-color: var(--bs-secondary-color);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--bs-emphasis-color);
+  --bs-btn-hover-bg: var(--bs-secondary-bg);
+  --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: var(--bs-emphasis-color);
+  --bs-btn-active-bg: var(--bs-secondary-bg);
+  --bs-btn-active-border-color: transparent;
+  box-shadow: none;
+}
+
+.btn-outline-danger {
+  --bs-btn-hover-color: var(--cad-danger);
+  --bs-btn-hover-bg: var(--cad-danger-soft);
+  --bs-btn-active-color: var(--cad-danger);
+  --bs-btn-active-bg: var(--cad-danger-soft);
+}
+
+.btn-icon {
+  --bs-btn-padding-x: var(--bs-btn-padding-y);
+  aspect-ratio: 1;
+}
+
+.btn-icon svg {
+  margin-right: 0 !important;
+  width: 1rem;
+}
+
+.btn-group > .btn {
+  box-shadow: none;
+}
+
+.btn-group > .dropdown-toggle-split {
+  --bs-btn-padding-x: 0.5rem;
+}
+
+.btn-link {
+  --bs-btn-color: var(--bs-body-color);
+  --bs-btn-hover-color: var(--bs-emphasis-color);
+  text-decoration: none;
+}
+
+// --- Form controls -------------------------------------------------------
+.form-control,
+.form-select {
+  --bs-border-radius: var(--bs-border-radius);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 3px var(--cad-ring);
+}
+
+.form-switch .form-check-input {
+  height: 1.15em;
+  width: 2.1em;
+}
+
+// --- Tables ----------------------------------------------------------------
+.table {
+  --bs-table-striped-bg: transparent;
+  --bs-table-hover-bg: var(--bs-tertiary-bg);
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.table > :not(caption) > * > * {
+  border-width: 0 0 1px;
+  background-color: transparent;
+}
+
+.table > tbody > tr:last-child > * {
+  border-bottom-width: 0;
+}
+
+.table-bordered > :not(caption) > * > * {
+  border-width: 0 0 1px;
+}
+
+.table > thead th {
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-secondary-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+// --- Alerts, accordions, tabs ----------------------------------------------
+.alert {
+  border-radius: var(--bs-border-radius-lg);
+}
+
+// Alerts are neutral cards; only warnings and errors get a coloured edge.
+.alert[class*='alert-'] {
+  --bs-alert-bg: var(--bs-tertiary-bg);
+  --bs-alert-border-color: var(--bs-border-color);
+  --bs-alert-color: var(--bs-body-color);
+  --bs-alert-link-color: var(--bs-emphasis-color);
+}
+
+.alert.alert-warning {
+  box-shadow: inset 3px 0 0 #f59e0b;
+}
+
+.alert.alert-danger {
+  box-shadow: inset 3px 0 0 #ef4444;
+}
+
+.accordion {
+  --bs-accordion-border-color: var(--bs-border-color);
+  --bs-accordion-active-bg: var(--bs-tertiary-bg);
+  --bs-accordion-active-color: var(--bs-emphasis-color);
+}
+
+.nav-tabs {
+  --bs-nav-tabs-border-color: var(--bs-border-color);
+  --bs-nav-tabs-link-active-border-color: var(--bs-border-color)
+    var(--bs-border-color) var(--bs-body-bg);
+  --bs-nav-link-color: var(--bs-secondary-color);
+  --bs-nav-link-hover-color: var(--bs-emphasis-color);
+  --bs-nav-link-font-weight: 500;
+}
+
+.badge-soft {
+  background-color: var(--bs-secondary-bg);
+  border-radius: 999px;
+  color: var(--bs-emphasis-color);
+  font-weight: 500;
+  padding: 0.2rem 0.6rem;
+}
+
+// --- Expression table ------------------------------------------------------
+.expressionTable tr .showOnRowHover {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.expressionTable tr:hover .showOnRowHover,
+.expressionTable tr .showOnRowHover:focus-visible {
+  opacity: 1;
+}
+
+.cad-expression {
+  color: var(--bs-emphasis-color);
+  font-family: var(--bs-font-monospace);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+  padding: 0.25rem 0.3rem;
+}
+
+.cad-col-actions {
+  width: 3.5rem;
+}
+
+// --- Cleanup log -------------------------------------------------------------
+.cad-log-entry {
+  background-color: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  padding: 0.75rem 1rem;
+}
+
+.cad-log-head {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.cad-log-title {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+}
+
+.cad-log-trigger {
+  color: var(--bs-emphasis-color);
+  font-weight: 600;
+}
+
+.cad-log-time,
+.cad-log-facts,
+.cad-log-sites-inline {
+  color: var(--bs-secondary-color);
+  font-size: 0.875rem;
+}
+
+.cad-log-facts {
+  margin-top: 0.125rem;
+}
+
+.cad-log-sites-inline {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cad-log-table {
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  table-layout: fixed;
+
+  th {
+    color: var(--bs-secondary-color);
+    font-size: 0.75rem;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  th:first-child {
+    width: 32%;
+  }
+
+  th:last-child {
+    width: 7rem;
+  }
+
+  td {
+    overflow-wrap: anywhere;
+  }
+}
+
+.cad-log-site {
+  color: var(--bs-emphasis-color);
+  font-family: var(--bs-font-monospace);
+  font-size: 0.8125rem;
+}
+
+.cad-log-cookies {
+  color: var(--bs-secondary-color);
+}

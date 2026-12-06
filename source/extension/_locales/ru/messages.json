@@ -1,0 +1,778 @@
+{
+  "aboutText": {
+    "message": "О расширении",
+    "description": "About"
+  },
+  "activeModeDelayText": {
+    "message": "Задержка перед автоматической очисткой",
+    "description": "Delay Before Automatic Cleaning"
+  },
+  "activeModeText": {
+    "message": "Очищать сайт при закрытии его последней вкладки",
+    "description": "Enable Automatic Cleaning"
+  },
+  "activityLogSiteDataDomainsText": {
+    "message": "$siteData$ удалены: $domains$",
+    "description": "Invoked cleanup of $siteData$ for: $domains$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1"
+      },
+      "domains": {
+        "content": "$2"
+      }
+    }
+  },
+  "chromeDebugMode": {
+    "message": "Убедитесь, что 'Режим разработчика' включен, а затем нажмите на 'фоновая страница' напротив 'Отладка страниц'.",
+    "description": "Ensure 'Developer Mode' is enabled, then click on 'background page' under Inspect View. This is shown if debug mode is enabled."
+  },
+  "cleanExpiredCookiesText": {
+    "message": "Очистить все устаревшие куки",
+    "description": "Clean All Expired Cookies. Found in Settings."
+  },
+  "cleanIgnoringOpenTabsText": {
+    "message": "Очистить, включая открытые вкладки",
+    "description": "Clean, include open tabs. Found in the additional cleanup options in the popup."
+  },
+  "cleanText": {
+    "message": "Очистить",
+    "description": "Clean"
+  },
+  "cleanupActionsBypass": {
+    "message": "Предупреждение - Действия ниже игнорируют настройки!",
+    "description": "Warning - Actions below ignore settings! Found in the additional cleanup options in the popup."
+  },
+  "cleanupLogText": {
+    "message": "Журнал очистки",
+    "description": "Cleanup Log"
+  },
+  "clearLogsText": {
+    "message": "Очистить журнал",
+    "description": "Clear Logs"
+  },
+  "consoleDebugMode": {
+    "message": "Нажмите на вкладку 'Консоль'",
+    "description": "Click on the Console Tab. Found after enabling debug mode."
+  },
+  "contributeText": {
+    "message": "Внести свой вклад",
+    "description": "Contribute"
+  },
+  "cookiesText": {
+    "message": "Куки",
+    "description": "Cookies. Primarily used in popup via alternate clean action dropdown."
+  },
+  "cookieCleanUpOnStartText": {
+    "message": "Очищать и сайты во вкладках, восстановленных при запуске",
+    "description": "Clean Cookies and other Site Data from Open Tabs on Startup"
+  },
+  "cookieCleanupIgnoreOpenTabsText": {
+    "message": "Очистить сейчас, включая сайты в открытых вкладках",
+    "description": "Run cleanup now, include cookies from open tabs. This is shown on mouseover from the available dropdown buttons."
+  },
+  "cookieCleanupText": {
+    "message": "Очистить сейчас, кроме сайтов в открытых вкладках",
+    "description": "Run cleanup now, exclude domains from open tabs. This is shown on mouseover on the button."
+  },
+  "copyDebugSettingText": {
+    "message": "Текущие настройки — пригодятся, если нужно сообщить о проблеме.",
+    "description": "Your current settings.  If necessary, copy and paste this into the GitHub Issue."
+  },
+  "copyDebugSystemText": {
+    "message": "Сведения о системе — пригодятся, если нужно сообщить о проблеме.",
+    "description": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue."
+  },
+  "copyFailedText": {
+    "message": "Не удалось скопировать. Выделите и скопируйте текст вручную.",
+    "description": "Copy failed.  Try manually selecting and copying the text.  Shown after a failed attempt to write text to clipboard."
+  },
+  "copySuccessText": {
+    "message": "Скопировано!",
+    "description": "Copied successfully!  Shows after a successful text copy to clipboard."
+  },
+  "copyToClipboardText": {
+    "message": "Скопировать",
+    "description": "Copy to Clipboard.  Shown in a button to take action upon click."
+  },
+  "debugMode": {
+    "message": "Включить режим отладки (дополнительные сообщения в консоли)",
+    "description": "Enable Debug Mode (Additional Console Outputs). Found in Settings."
+  },
+  "debugTitle": {
+    "message": "Отладочная информация",
+    "description": "Debug Information.  Header shown on About page."
+  },
+  "defaultSettingsText": {
+    "message": "Восстановить первоначальные настройки",
+    "description": "Restore Default Settings"
+  },
+  "disableAutoDeleteText": {
+    "message": "Переключите, чтобы отключить автоматическую очистку (ручной режим)",
+    "description": "Toggle to disable automatic cleanup (manual mode)"
+  },
+  "domainExpressionsText": {
+    "message": "Сайт",
+    "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "google.com, file://",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "dropdownAdditionalCleaningOptions": {
+    "message": "Переключить выпадающий список дополнительных действий по очистке",
+    "description": "(Screen-readers only) - Toggle Additional Cleaning Actions Dropdown"
+  },
+  "editExpressionText": {
+    "message": "Изменить",
+    "description": "Edit expression"
+  },
+  "enableAutoDeleteText": {
+    "message": "Переключите, чтобы включить автоматическую очистку (автоматический режим)",
+    "description": "Toggle to enable automatic cleanup (automatic mode)"
+  },
+  "enableCleanupLogText": {
+    "message": "Включить журнал очистки и счётчик",
+    "description": "Enable Cleanup Log and Counter"
+  },
+  "errorText": {
+    "message": "Ошибка!",
+    "description": "Error!"
+  },
+  "exportSettingsText": {
+    "message": "Экспортировать настройки...",
+    "description": "Export Core Settings... Found in Settings."
+  },
+  "exportURLSText": {
+    "message": "Экспорт whitelist...",
+    "description": "Export Expressions... Found in List of Expressions."
+  },
+  "exportTitleTimestamp": {
+    "message": "Временная метка будет добавлена к имени файла при экспорте.",
+    "description": "A timestamp will be appended to the filename on export."
+  },
+  "extensionDescription": {
+    "message": "Удаляет cookies и все остальные данные сайтов, которых нет в вашем whitelist.",
+    "description": "Control your cookies! Automatically delete unwanted cookies from your closed tabs while keeping the ones you want."
+  },
+  "extensionName": {
+    "message": "Site Data AutoDelete",
+    "description": "Name of the extension."
+  },
+  "filterDebugMode": {
+    "message": "Чтобы увидеть только отладочные сообщения этого расширения, отфильтруйте вывод по этой строке:",
+    "description": "To see only debug outputs by this extension, filter output by the following line. Found after enabling debug mode."
+  },
+  "importCoreSettingsText": {
+    "message": "Импортировать настройки...",
+    "description": "Import Core Settings... Found in Settings."
+  },
+  "importFileNotFound": {
+    "message": "Файл не найден: $filename$",
+    "description": "File not found: $filename$.  Found in Whitelist and Settings.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "filename.json"
+      }
+    }
+  },
+  "importFileTypeInvalid": {
+    "message": "Файл данного типа не поддерживается",
+    "description": "File given is not a type we handle"
+  },
+  "importFileValidationFailed": {
+    "message": "Файл не прошел проверку",
+    "description": "File given failed validation"
+  },
+  "importInvalidExpressions": {
+    "message": "Некоторые записи в файле некорректны и пропущены:",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "importListNotArray": {
+    "message": "$identifier$ — не список (массив).",
+    "description": "$identifier$ is not formatted as an array list.  Found in List of Expressions during import validation.",
+    "placeholders": {
+      "identifier": {
+        "content": "$1",
+        "example": "jsonObjectKey"
+      }
+    }
+  },
+  "importMissingKey": {
+    "message": "Отсутствует идентификатор",
+    "description": "Missing identifier"
+  },
+  "importURLSText": {
+    "message": "Импорт whitelist...",
+    "description": "Import Expressions... Found in List of Expressions."
+  },
+  "importValidExpressions": {
+    "message": "Добавлено сайтов из $filename$: $num$.",
+    "description": "Site Data AutoDelete UI text.",
+    "placeholders": {
+      "num": {
+        "content": "$1"
+      },
+      "filename": {
+        "content": "$2"
+      }
+    }
+  },
+  "inputErrorComma": {
+    "message": "Запятые допустимы только в регулярных выражениях.",
+    "description": "Commas are only allowed in Regular Expressions. Found in editing expression errors."
+  },
+  "inputErrorEmpty": {
+    "message": "Запись не может быть пустой.",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "inputErrorRegExp": {
+    "message": "Некорректное регулярное выражение. $RegexError$",
+    "description": "Regular Expression is not valid. <Error from new RegExp()>. Found in editing expression errors.",
+    "placeholders": {
+      "RegexError": {
+        "content": "$1",
+        "example": "SyntaxError:  unterminated character class."
+      }
+    }
+  },
+  "inputErrorSlashEndMissingStart": {
+    "message": "В конце есть слэш, а в начале нет. Для регулярного выражения нужны оба, для сайта — ни одного.",
+    "description": "End slash detected, but missing start slash for Regular Expression. Remove end slash for domains. Found in editing expression errors."
+  },
+  "inputErrorSlashStartMissingEnd": {
+    "message": "В начале есть слэш, а в конце нет: регулярное выражение должно быть /так/.",
+    "description": "Start slash detected, but missing end slash for Regular Expression. Found in editing expression errors."
+  },
+  "inputErrorSpace": {
+    "message": "В адресе сайта не может быть пробелов.",
+    "description": "Spaces are not allowed in hostnames. Found in editing expression errors."
+  },
+  "inputAddSuccess": {
+    "message": "Добавлено в $listType$: $num$.",
+    "description": "Site Data AutoDelete UI text.",
+    "placeholders": {
+      "num": {
+        "content": "$1"
+      },
+      "listType": {
+        "content": "$2"
+      }
+    }
+  },
+  "invalidNewExpressions": {
+    "message": "Эти записи некорректны и оставлены выше для исправления:",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "keepDefaultIcon": {
+    "message": "Не менять значок на сайтах",
+    "description": "Keep Default Icons on all list types. Disabled: keep blue icon, grey for automatic cleaning disabled. Enabled: red/yellow/blue depending on matching expressions in list."
+  },
+  "localStorageText": {
+    "message": "localStorage",
+    "description": "LocalStorage. Primarily used in notifications."
+  },
+  "manualActionNotification": {
+    "message": "Ручная очистка",
+    "description": "Manual Action Notification - used as Notification Title."
+  },
+  "manualCleanNothing": {
+    "message": "$siteData$ для $url$ не содержит элементов для очистки.",
+    "description": "No $siteData$ were found for cleaning on $url$. Used in notification after manual clean.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      },
+      "url": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanRemoved": {
+    "message": "Удалено $deleted$ из $total$.",
+    "description": "Removed $deleted$ of $total$. Used as part of success notification on manual clean.",
+    "placeholders": {
+      "deleted": {
+        "content": "$1",
+        "example": "5"
+      },
+      "total": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "manualCleanSiteDataAll": {
+    "message": "Удалить всё у этого сайта",
+    "description": "Clean All for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataAllDomain": {
+    "message": "Удалить cookies и все остальные данные $domain$",
+    "description": "Clear all site data for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "manualCleanSuccess": {
+    "message": "Результат очистки $siteData$ для $url$:",
+    "description": "Cleanup for $siteData$ on $url$ result:  Shown as notification after successful manual cleaning.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      },
+      "url": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualNotificationsText": {
+    "message": "Показывать уведомления от ручной очистки данных сайта",
+    "description": "Show Notification from Manual Site Data Cleanups. Found in settings"
+  },
+  "matchedDomainExpressionText": {
+    "message": "В whitelist как",
+    "description": "Matched Domain Expression"
+  },
+  "menuText": {
+    "message": "Меню",
+    "description": "Menu. Only shown when the settings screen is small / when the hamburger icon shows / when the menu is collapsed."
+  },
+  "noCleanupLogText": {
+    "message": "Пока ничего не очищалось.",
+    "description": "No Cleanup Logs Found"
+  },
+  "noExpressionsText": {
+    "message": "Whitelist пуст.",
+    "description": "No expressions defined."
+  },
+  "noPrivateLogging": {
+    "message": "Журнал очистки не будет вестись для вкладок в приватном / инкогнито / InPrivate режиме.",
+    "description": "Cleanup Logs will not be generated for tabs in Private Browsing / Incognito / InPrivate."
+  },
+  "noSearchExpressionsFound": {
+    "message": "Нет записей whitelist, подходящих под текст выше.",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "noRulesText": {
+    "message": "Этого сайта нет в whitelist: он будет очищаться.",
+    "description": "No rules matched this domain"
+  },
+  "notificationContent": {
+    "message": "Удалено cookies: $num$, сайтов: $total$ — $websites$",
+    "description": "Some site data, including 123 Cookie(s), removed from 8 domain(s), including: google.com, facebook.com",
+    "placeholders": {
+      "num": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      },
+      "websites": {
+        "content": "$3"
+      }
+    }
+  },
+  "notificationTitle": {
+    "message": "Cookies удалены",
+    "description": "Cookies were deleted!  Used in Notification Title."
+  },
+  "notificationTitleSiteData": {
+    "message": "Данные сайтов удалены",
+    "description": "Site Data Removal Triggered!  Used in Notification Title."
+  },
+  "notifyCookieCleanupDelayText": {
+    "message": "Длительность уведомлений",
+    "description": "Duration for Notifications"
+  },
+  "notifyCookieCleanUpText": {
+    "message": "Показывать уведомление после автоматической очистки",
+    "description": "Show Notification After Automatic Cleanup. Found in settings."
+  },
+  "openDebugMode": {
+    "message": "Для просмотра отладочных сообщений откройте новую вкладку и посетите",
+    "description": "To view the debug outputs, open a new tab and visit"
+  },
+  "popupCookieCountText": {
+    "message": "Куки",
+    "description": "Cookies. Due to visual formatting, Cookie Count will always be located on the right side after the colon. Found in Popup near top-right."
+  },
+  "preferencesText": {
+    "message": "Настройки",
+    "description": "Settings"
+  },
+  "questionExpression": {
+    "message": "Что можно добавить?",
+    "description": "How do Expressions work?"
+  },
+  "reasonCADSiteDataCookie": {
+    "message": "Очистите, чтобы вызвать очистку данных сайта $hostname$.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpired": {
+    "message": "Частичная очистка из-за устаревших cookies от $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanNoList": {
+    "message": "Очищено: $hostname$ нет в whitelist",
+    "description": "Clean because $hostname$ is not in the White or Grey lists",
+    "placeholders": {
+      "hostname": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonKeep": {
+    "message": "Оставлено: $matchedExpression$ в $listType$",
+    "description": "Keep because of matched $matchedExpression$ in the $listType$",
+    "placeholders": {
+      "matchedExpression": {
+        "content": "$1"
+      },
+      "listType": {
+        "content": "$2"
+      }
+    }
+  },
+  "reasonKeepOpenTab": {
+    "message": "Оставлено по причине открытой вкладки для *.$mainDomain$",
+    "description": "Keep because of open tabs of *.$mainDomain$",
+    "placeholders": {
+      "mainDomain": {
+        "content": "$1",
+        "example": "google.com"
+      }
+    }
+  },
+  "reasonTabsWereIgnored": {
+    "message": "а открытые вкладки были проигнорированы",
+    "description": "[Clean because of sub.google.com is not in the White or Grey lists] and also open tabs were ignored"
+  },
+  "reasonTabsWereNotIgnored": {
+    "message": "или в какой-либо открытой вкладке",
+    "description": "[Clean because of sub.google.com is not in the White or Grey lists] or in any open tabs"
+  },
+  "removeActivityLogEntryText": {
+    "message": "Удалить запись",
+    "description": "Remove Log Entry. Shown in summary activity log for individual log removal."
+  },
+  "removeAllExpressions": {
+    "message": "Удалить всё",
+    "description": "Remove All Expressions"
+  },
+  "removeAllExpressionsConfirm": {
+    "message": "Удалить ВСЕ записи whitelist ($expressionCount$)?\n\nЭТО НЕЛЬЗЯ ОТМЕНИТЬ!\n\nВведите [ $expressionCount$ ] и нажмите OK.",
+    "description": "Are you sure you want to remove ALL ($expressionCount$) saved expression(s) from ($listCount$) list(s)?\n\nTHIS CANNOT BE UNDONE!\n\nType [ $expressionCount$ ] and click OK to delete. Popup prompt if Delete All Expression is clicked.",
+    "placeholders": {
+      "expressionCount": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeAllExpressionsNoneFound": {
+    "message": "Whitelist уже пуст.",
+    "description": "No expressions to remove!"
+  },
+  "removeExpressionText": {
+    "message": "Удалить из whitelist",
+    "description": "Remove expression"
+  },
+  "removeStorageCount": {
+    "message": "Удалено $count$ элемент(ов) из $storageType$.",
+    "description": "Removed $count$ item(s) from $storageType$. Used in manual localstorage clean notification.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "storageType": {
+        "content": "$2",
+        "example": "LocalStorage"
+      }
+    }
+  },
+  "resetCookieCounterText": {
+    "message": "Сбросить счетчики куки",
+    "description": "Reset Cookie Counters. Button in Welcome Page."
+  },
+  "resetExtensionDataText": {
+    "message": "Сбросить данные расширения",
+    "description": "Reset Extension Data"
+  },
+  "saveExpressionText": {
+    "message": "Сохранить",
+    "description": "Save expression"
+  },
+  "secondsText": {
+    "message": "секунд(ы)",
+    "description": "second(s)"
+  },
+  "sessionStorageText": {
+    "message": "Сессионное хранилище",
+    "description": "SessionStorage. Used in manual localstorage clean notification"
+  },
+  "settingGroupAutoClean": {
+    "message": "Параметры автоматической очистки",
+    "description": "Automatic Cleaning Options"
+  },
+  "settingGroupExtension": {
+    "message": "Параметры расширения",
+    "description": "Extension Options"
+  },
+  "settingsText": {
+    "message": "Настройки",
+    "description": "Settings"
+  },
+  "showNumberOfCookiesInIconText": {
+    "message": "Показывать число cookies сайта на значке",
+    "description": "Show Number of Cookies for that Domain over the Icon"
+  },
+  "siteDataText": {
+    "message": "Данные сайта",
+    "description": "Site Data. Found in Activity Log Summary and Notifications."
+  },
+  "stopEditingText": {
+    "message": "Отменить редактирование",
+    "description": "Stop editing"
+  },
+  "successText": {
+    "message": "Успешно!",
+    "description": "Success!"
+  },
+  "toWhiteListText": {
+    "message": "Добавить в whitelist (сохранять всё)",
+    "description": "Add to Whitelist (Never Clean)"
+  },
+  "toggleNotificationText": {
+    "message": "Переключите, чтобы включить или отключить уведомления",
+    "description": "Toggle to enable or disable notifications"
+  },
+  "versionNumberText": {
+    "message": "Версия",
+    "description": "Version 3.2.1. The actual number is formatted differently and will be right below this text."
+  },
+  "expressionListText": {
+    "message": "Whitelist",
+    "description": "List of Expressions"
+  },
+  "whiteListWordText": {
+    "message": "Белый список",
+    "description": "Whitelist"
+  },
+  "popupAutoCleanText": {
+    "message": "Закрытие вкладки",
+    "description": "Label of the automatic cleaning switch in the popup."
+  },
+  "popupNotificationsText": {
+    "message": "Уведомления",
+    "description": "Label of the notifications switch in the popup."
+  },
+  "cleanupStatsText": {
+    "message": "Удалено cookies за сессию: $session$, всего: $total$.",
+    "description": "Cookie counters on the About page.",
+    "placeholders": {
+      "session": {
+        "content": "$1",
+        "example": "12"
+      },
+      "total": {
+        "content": "$2",
+        "example": "340"
+      }
+    }
+  },
+  "aboutCreditsText": {
+    "message": "Основано на Cookie AutoDelete (Kenny Do и соавторы) и его переносе на Manifest V3 от median-dxz. Лицензия MIT.",
+    "description": "Credits on the About page."
+  },
+  "helpActiveMode": {
+    "message": "Очищать сайт сразу после закрытия его последней вкладки (с задержкой ниже); сайты из whitelist сохраняются. Выключите, чтобы чистить только при запуске браузера.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpCleanDelay": {
+    "message": "Сколько секунд ждать после закрытия вкладки перед очисткой — чтобы успеть вернуть случайно закрытую вкладку. От 1 секунды.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpOpenTabsStartup": {
+    "message": "При запуске браузера вкладки, восстановленные из прошлой сессии, обычно не трогаются. Включите, чтобы очищать и их сайты. Такая вкладка может загрузиться раньше очистки — если сайт вас всё ещё помнит, обновите её через несколько секунд.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpExpiredCookies": {
+    "message": "Удалять cookies с истёкшим сроком действия. Браузер уже не отправляет их сайтам, но может хранить на диске.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpStatLogging": {
+    "message": "Вести журнал очистки (что удалено или сохранено и почему) и счётчик удалённых cookies на странице About. Удобно для проверки whitelist.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpCookieCountIcon": {
+    "message": "Показывать на значке расширения, сколько cookies у текущего сайта.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpKeepDefaultIcon": {
+    "message": "Когда выключено, значок расширения становится красным на сайтах, которые будут очищены. Когда включено, значок не меняется. Работает, только если включён счётчик cookies выше. Пока выключены оба вида автоочистки, значок серый.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpNotifyAuto": {
+    "message": "Показывать уведомление о том, что удалено, после автоочистки и после кнопки Clean в popup. Переключается и в popup.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpNotifyManual": {
+    "message": "Показывать уведомление после остальных ручных действий, например «Удалить всё у этого сайта».",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpNotifyDuration": {
+    "message": "Сколько секунд уведомления остаются на экране, от 1 до 10.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpDebugMode": {
+    "message": "Писать подробности в фоновую консоль расширения. В журнал могут попасть посещённые сайты — проверяйте его, прежде чем кому-то отправлять.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpExpressions": {
+    "message": "google.com — сайт со всеми поддоменами (сохранится как *.google.com; www. и https:// отбрасываются)\nfile:// — все локальные файлы (Chrome хранит данные всех локальных файлов вместе, поэтому они сохраняются или очищаются вместе; любой введённый адрес file:// превращается в эту одну запись)\n192.168.1.1 или 10.0.0.0/8 — IP-адрес или диапазон\n/google\\.(ca|com)$/ — регулярное выражение, для особых случаев\nСайты из whitelist сохраняют всё: cookies и все остальные данные. Несколько записей разделяйте запятыми.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "startupCleanupText": {
+    "message": "При запуске браузера удалять всё, кроме сайтов из whitelist",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "popupStartupCleanText": {
+    "message": "Запуск браузера",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "cleanAllExceptWhitelistText": {
+    "message": "Удалить всё, кроме whitelist, сейчас",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "cleanAllExceptWhitelistTitle": {
+    "message": "Удалить cookies и все остальные данные у всех сайтов, кроме whitelist, как при запуске браузера. Сайты в открытых вкладках сохраняются.",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "allSitesExceptWhitelistText": {
+    "message": "все сайты, кроме whitelist",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "helpStartupCleanup": {
+    "message": "При запуске браузера удалять cookies и все остальные данные у всех сайтов не из whitelist, включая сайты, которые расширение раньше не видело. Поддомены сайта из whitelist сохраняются, если вы на них заходили. Локальные файлы сохраняются, если в whitelist есть «Все локальные файлы» (file://). Чистить при закрытии браузера нельзя: браузер останавливает расширения раньше, чем закрывается.",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "siteDataCleanedNotice": {
+    "message": "Очистка удаляет всё, что сайт хранит: cookies, localStorage и sessionStorage, IndexedDB, Cache Storage, файловые системы (включая Origin Private File System), service workers и HTTP-кэш, в том числе внутри других сайтов, куда он был встроен. Сайты из whitelist сохраняют всё это.",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "allLocalFilesText": {
+    "message": "Все локальные файлы",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "cleanupLogIntro": {
+    "message": "Последние 10 очисток. «Вернуть cookies» восстанавливает cookies записи; остальные данные сайтов восстановить нельзя.",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logTriggerTabClose": {
+    "message": "Закрыта вкладка",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logTriggerStartup": {
+    "message": "Запуск браузера",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logTriggerManual": {
+    "message": "Ручная очистка",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logTriggerManualExceptWhitelist": {
+    "message": "Очистка всего, кроме whitelist",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logTriggerUnknown": {
+    "message": "Очистка",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logCookies": {
+    "message": "Cookies: $count$",
+    "description": "Site Data AutoDelete UI text.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSites": {
+    "message": "Сайтов: $count$",
+    "description": "Site Data AutoDelete UI text.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSiteDataSites": {
+    "message": "Данные удалены у сайтов: $count$",
+    "description": "Site Data AutoDelete UI text.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSiteDataAllExceptWhitelist": {
+    "message": "Данные сайтов: все, кроме whitelist",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logColumnSite": {
+    "message": "Сайт",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logColumnCookies": {
+    "message": "Удалённые cookies",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logColumnSiteData": {
+    "message": "Данные сайта",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logExpired": {
+    "message": "просроченные",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logShowAll": {
+    "message": "Показать все ($count$)",
+    "description": "Site Data AutoDelete UI text.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShowLess": {
+    "message": "Свернуть",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "restoreCookiesText": {
+    "message": "Вернуть cookies",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "restoreCookiesTitle": {
+    "message": "Вернуть cookies, удалённые этой очисткой",
+    "description": "Site Data AutoDelete UI text."
+  }
+}

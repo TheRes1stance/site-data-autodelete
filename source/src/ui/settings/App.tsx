@@ -1,0 +1,83 @@
+/**
+ * Copyright (c) 2017-2022 Kenny Do and CAD Team (https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/graphs/contributors)
+ * Licensed under MIT (https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/blob/3.X.X-Branch/LICENSE)
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+import { Component } from 'react';
+import browser from 'webextension-polyfill';
+import ErrorBoundary from '../common_components/ErrorBoundary';
+import About from './components/About';
+import ActivityLog from './components/ActivityLog';
+import Expressions from './components/Expressions';
+import Settings from './components/Settings';
+import SideBar from './components/SideBar';
+
+// Tabs that can be opened from the URL hash; anything else opens Settings.
+const SETTINGS_TABS = [
+  'tabSettings',
+  'tabExpressionList',
+  'tabCleanupLog',
+  'tabAbout',
+];
+
+class App extends Component {
+  public state = {
+    activeTab: 'tabSettings',
+    settingsURL: '',
+    tabId: 0,
+  };
+
+  // Gets the url hash and switches to that sidebar tab
+  public async componentDidMount() {
+    const tab = await browser.tabs.getCurrent();
+    const tabURL = new URL(tab.url || '');
+    const hashTab = tabURL.hash.slice(1);
+    // eslint-disable-next-line @eslint-react/no-set-state-in-component-did-mount
+    this.setState({
+      activeTab: SETTINGS_TABS.includes(hashTab) ? hashTab : 'tabSettings',
+      settingsURL: tab.url,
+      tabId: tab.id,
+    });
+  }
+
+  // Switch tabs and appends the hash of the tab name in the url
+  public switchTabs(newActiveTab: string) {
+    this.setState({
+      activeTab: newActiveTab,
+    });
+    const newUrl = new URL(this.state.settingsURL);
+    newUrl.hash = newActiveTab;
+    browser.tabs.update(this.state.tabId, {
+      url: newUrl.href,
+    });
+  }
+
+  public render() {
+    const { activeTab } = this.state;
+    return (
+      <div id="layout" className="layout">
+        <SideBar
+          switchTabs={(tab) => this.switchTabs(tab)}
+          activeTab={activeTab}
+        />
+        <ErrorBoundary>
+          <div className="container">
+            {activeTab === 'tabSettings' ? <Settings /> : ''}
+            {activeTab === 'tabExpressionList' ? <Expressions /> : ''}
+            {activeTab === 'tabCleanupLog' ? <ActivityLog /> : ''}
+            {activeTab === 'tabAbout' ? <About /> : ''}
+          </div>
+        </ErrorBoundary>
+      </div>
+    );
+  }
+}
+
+export default App;

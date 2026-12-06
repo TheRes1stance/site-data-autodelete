@@ -1,0 +1,135 @@
+/**
+ * Copyright (c) 2022 CAD Team (https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/graphs/contributors)
+ * Licensed under MIT (https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/blob/3.X.X-Branch/LICENSE)
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
+import { when } from 'jest-when';
+import { Store } from 'redux';
+import type * as browser from 'webextension-polyfill';
+
+import * as BrowserActionService from '../../src/services/BrowserActionService';
+import SettingService from '../../src/services/SettingService';
+import StoreUser from '../../src/services/StoreUser';
+import { updateSetting, resetSettings } from '../../src/redux/SettingsSlice';
+import { State, configureWrapStore } from '../../src/redux/Store';
+import { SettingID } from '../../src/typings/Enums';
+
+import { initialState } from '../__mock__/initialState';
+
+const spyBrowserActions = global.generateSpies(BrowserActionService);
+
+const store: Store<State> = configureWrapStore(initialState);
+StoreUser.init(store);
+
+class TestStore extends StoreUser {
+  public static changeSetting(
+    name: SettingID,
+    value: string | boolean | number,
+  ) {
+    StoreUser.store.dispatch(updateSetting({ name, value }));
+  }
+
+  public static resetSetting() {
+    StoreUser.store.dispatch(resetSettings());
+  }
+}
+
+class TestSettingService extends SettingService {
+  public static getIsInitialized() {
+    return SettingService.isInitialized;
+  }
+
+  public static getTestCurrent() {
+    return SettingService.current;
+  }
+
+  public static setIsInitialized(value: boolean) {
+    SettingService.isInitialized = value;
+  }
+}
+
+const defaultTab: browser.Tabs.Tab = {
+  active: true,
+  hidden: false,
+  highlighted: false,
+  incognito: false,
+  id: 1,
+  index: 0,
+  isArticle: false,
+  isInReaderMode: false,
+  lastAccessed: 12345678,
+  pinned: false,
+  url: 'https://domain.com',
+  windowId: 1,
+};
+
+describe('SettingService', () => {
+  beforeEach(() => {
+    when(global.browser.runtime.getManifest)
+      .calledWith()
+      .mockReturnValue({ version: '0.12.34' });
+    when(global.browser.tabs.query)
+      .calledWith({ windowType: 'normal' })
+      .mockResolvedValue([] as never);
+  });
+
+  afterEach(() => {
+    TestStore.resetSetting();
+  });
+
+  describe('init()', () => {
+    it('should fetch settings from store state', () => {
+      SettingService.init();
+      expect(TestSettingService.getIsInitialized()).toEqual(true);
+      expect(TestSettingService.getTestCurrent()).toEqual(
+        initialState.settings,
+      );
+    });
+  });
+  describe('onSettingsChange()', () => {
+    when(global.browser.tabs.query)
+      .calledWith({ active: true, windowType: 'normal' })
+      .mockResolvedValue([
+        defaultTab,
+        { ...defaultTab, url: 'https://example.com' },
+      ] as never);
+    it('should init if not yet initialized', async () => {
+      TestSettingService.setIsInitialized(false);
+      expect(TestSettingService.getIsInitialized()).toEqual(false);
+      await SettingService.onSettingsChange();
+      expect(TestSettingService.getIsInitialized()).toEqual(true);
+    });
+    it('never removes site data when settings change', async () => {
+      TestStore.changeSetting(SettingID.ACTIVE_MODE, true);
+      await SettingService.onSettingsChange();
+      TestStore.changeSetting(SettingID.STARTUP_CLEANUP, true);
+      await SettingService.onSettingsChange();
+      expect(global.browser.browsingData.remove).not.toHaveBeenCalled();
+    });
+    it('updates the global icon when browser start cleanup changes', async () => {
+      SettingService.init();
+      TestStore.changeSetting(SettingID.STARTUP_CLEANUP, true);
+      await SettingService.onSettingsChange();
+      expect(spyBrowserActions.setGlobalIcon).toHaveBeenCalledWith(true);
+    });
+    it('should enable global icon if active mode was recently enabled', async () => {
+      TestStore.changeSetting(SettingID.ACTIVE_MODE, true);
+      await SettingService.onSettingsChange();
+      expect(spyBrowserActions.setGlobalIcon).toHaveBeenCalledWith(true);
+    });
+    it('should make global icon greyscale and clear alarms if active mode was recently disabled', async () => {
+      TestStore.changeSetting(SettingID.ACTIVE_MODE, false);
+      await SettingService.onSettingsChange();
+      expect(global.browser.alarms.clear).toHaveBeenCalledTimes(1);
+      expect(spyBrowserActions.setGlobalIcon).toHaveBeenCalledWith(false);
+    });
+  });
+});

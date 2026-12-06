@@ -1,0 +1,778 @@
+{
+  "aboutText": {
+    "message": "About",
+    "description": "About"
+  },
+  "activeModeDelayText": {
+    "message": "Delay Before Automatic Cleaning",
+    "description": "Delay Before Automatic Cleaning"
+  },
+  "activeModeText": {
+    "message": "Clean a site when its last tab closes",
+    "description": "Enable Automatic Cleaning"
+  },
+  "activityLogSiteDataDomainsText": {
+    "message": "$siteData$ removed for: $domains$",
+    "description": "Invoked cleanup of $siteData$ for: $domains$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1"
+      },
+      "domains": {
+        "content": "$2"
+      }
+    }
+  },
+  "chromeDebugMode": {
+    "message": "Ensure 'Developer Mode' is enabled, then click on 'background page' under Inspect View.",
+    "description": "Ensure 'Developer Mode' is enabled, then click on 'background page' under Inspect View. This is shown if debug mode is enabled."
+  },
+  "cleanExpiredCookiesText": {
+    "message": "Clean All Expired Cookies",
+    "description": "Clean All Expired Cookies. Found in Settings."
+  },
+  "cleanIgnoringOpenTabsText": {
+    "message": "Clean, include open tabs",
+    "description": "Clean, include open tabs. Found in the additional cleanup options in the popup."
+  },
+  "cleanText": {
+    "message": "Clean",
+    "description": "Clean"
+  },
+  "cleanupActionsBypass": {
+    "message": "Warning - Actions below ignore settings!",
+    "description": "Warning - Actions below ignore settings! Found in the additional cleanup options in the popup."
+  },
+  "cleanupLogText": {
+    "message": "Cleanup Log",
+    "description": "Cleanup Log"
+  },
+  "clearLogsText": {
+    "message": "Clear log",
+    "description": "Clear Logs"
+  },
+  "consoleDebugMode": {
+    "message": "Click on the Console Tab",
+    "description": "Click on the Console Tab. Found after enabling debug mode."
+  },
+  "contributeText": {
+    "message": "Contribute",
+    "description": "Contribute"
+  },
+  "cookiesText": {
+    "message": "Cookies",
+    "description": "Cookies. Primarily used in popup via alternate clean action dropdown."
+  },
+  "cookieCleanUpOnStartText": {
+    "message": "Also clean sites in tabs restored at start",
+    "description": "Clean Cookies and other Site Data from Open Tabs on Startup"
+  },
+  "cookieCleanupIgnoreOpenTabsText": {
+    "message": "Run cleanup now, include sites in open tabs",
+    "description": "Run cleanup now, include cookies from open tabs. This is shown on mouseover from the available dropdown buttons."
+  },
+  "cookieCleanupText": {
+    "message": "Run cleanup now, keep sites in open tabs",
+    "description": "Run cleanup now, exclude domains from open tabs. This is shown on mouseover on the button."
+  },
+  "copyDebugSettingText": {
+    "message": "Your current settings, for reporting a problem.",
+    "description": "Your current settings.  If necessary, copy and paste this into the GitHub Issue."
+  },
+  "copyDebugSystemText": {
+    "message": "Your system information, for reporting a problem.",
+    "description": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue."
+  },
+  "copyFailedText": {
+    "message": "Copy failed.  Try manually selecting and copying the text.",
+    "description": "Copy failed.  Try manually selecting and copying the text.  Shown after a failed attempt to write text to clipboard."
+  },
+  "copySuccessText": {
+    "message": "Copied successfully!",
+    "description": "Copied successfully!  Shows after a successful text copy to clipboard."
+  },
+  "copyToClipboardText": {
+    "message": "Copy to Clipboard",
+    "description": "Copy to Clipboard.  Shown in a button to take action upon click."
+  },
+  "debugMode": {
+    "message": "Enable Debug Mode (Additional Console Outputs)",
+    "description": "Enable Debug Mode (Additional Console Outputs). Found in Settings."
+  },
+  "debugTitle": {
+    "message": "Debug Information",
+    "description": "Debug Information.  Header shown on About page."
+  },
+  "defaultSettingsText": {
+    "message": "Restore Default Settings",
+    "description": "Restore Default Settings"
+  },
+  "disableAutoDeleteText": {
+    "message": "Toggle to disable automatic cleanup (manual mode)",
+    "description": "Toggle to disable automatic cleanup (manual mode)"
+  },
+  "domainExpressionsText": {
+    "message": "Site",
+    "description": "Domain Expression"
+  },
+  "domainPlaceholderText": {
+    "message": "google.com, file://",
+    "description": "Domain Expression Example. For this one we'll keep the string as is.  Kept for historical purposes."
+  },
+  "dropdownAdditionalCleaningOptions": {
+    "message": "Toggle Additional Cleaning Actions Dropdown",
+    "description": "(Screen-readers only) - Toggle Additional Cleaning Actions Dropdown"
+  },
+  "editExpressionText": {
+    "message": "Edit",
+    "description": "Edit expression"
+  },
+  "enableAutoDeleteText": {
+    "message": "Toggle to enable automatic cleanup (automatic mode)",
+    "description": "Toggle to enable automatic cleanup (automatic mode)"
+  },
+  "enableCleanupLogText": {
+    "message": "Enable Cleanup Log and Counter",
+    "description": "Enable Cleanup Log and Counter"
+  },
+  "errorText": {
+    "message": "Error!",
+    "description": "Error!"
+  },
+  "exportSettingsText": {
+    "message": "Export Core Settings...",
+    "description": "Export Core Settings... Found in Settings."
+  },
+  "exportURLSText": {
+    "message": "Export Whitelist...",
+    "description": "Export Expressions... Found in List of Expressions."
+  },
+  "exportTitleTimestamp": {
+    "message": "A timestamp will be appended to the filename on export.",
+    "description": "A timestamp will be appended to the filename on export."
+  },
+  "extensionDescription": {
+    "message": "Deletes cookies and all other site data of sites you have not whitelisted.",
+    "description": "Control your cookies! Automatically delete unwanted cookies from closed tabs while keeping the ones you want."
+  },
+  "extensionName": {
+    "message": "Site Data AutoDelete",
+    "description": "Name of the extension."
+  },
+  "filterDebugMode": {
+    "message": "To see only debug outputs by this extension, filter output by the following line:",
+    "description": "To see only debug outputs by this extension, filter output by the following line. Found after enabling debug mode."
+  },
+  "importCoreSettingsText": {
+    "message": "Import Core Settings...",
+    "description": "Import Core Settings... Found in Settings."
+  },
+  "importFileNotFound": {
+    "message": "File not found: $filename$",
+    "description": "File not found: $filename$.  Found in Whitelist and Settings.",
+    "placeholders": {
+      "filename": {
+        "content": "$1",
+        "example": "filename.json"
+      }
+    }
+  },
+  "importFileTypeInvalid": {
+    "message": "File given is not a type we handle",
+    "description": "File given is not a type we handle"
+  },
+  "importFileValidationFailed": {
+    "message": "File given failed validation",
+    "description": "File given failed validation"
+  },
+  "importInvalidExpressions": {
+    "message": "Some entries in the file are not valid and were skipped:",
+    "description": "Detected invalid expression(s) from file import. They are noted below with its reason. Check and fix any errors in that file and try importing again. Found in List of Expressions when imported file as expressions that aren't valid."
+  },
+  "importListNotArray": {
+    "message": "$identifier$ is not formatted as an array list.",
+    "description": "$identifier$ is not formatted as an array list.  Found in List of Expressions during import validation.",
+    "placeholders": {
+      "identifier": {
+        "content": "$1",
+        "example": "jsonObjectKey"
+      }
+    }
+  },
+  "importMissingKey": {
+    "message": "Missing identifier",
+    "description": "Missing identifier"
+  },
+  "importURLSText": {
+    "message": "Import Whitelist...",
+    "description": "Import Expressions... Found in List of Expressions."
+  },
+  "importValidExpressions": {
+    "message": "Added $num$ site(s) from $filename$.",
+    "description": "Successfully added $num$ expression(s) from imported file: $filename$.  Found in List of Expressions after successful valid expressions from import.",
+    "placeholders": {
+      "num": {
+        "content": "$1"
+      },
+      "filename": {
+        "content": "$2"
+      }
+    }
+  },
+  "inputErrorComma": {
+    "message": "Commas are only allowed in Regular Expressions.",
+    "description": "Commas are only allowed in Regular Expressions. Found in editing expression errors."
+  },
+  "inputErrorEmpty": {
+    "message": "The entry cannot be empty.",
+    "description": "Revised expression cannot be empty!  Found in editing expression errors."
+  },
+  "inputErrorRegExp": {
+    "message": "Regular Expression is not valid. $RegexError$",
+    "description": "Regular Expression is not valid. <Error from new RegExp()>. Found in editing expression errors.",
+    "placeholders": {
+      "RegexError": {
+        "content": "$1",
+        "example": "SyntaxError:  unterminated character class."
+      }
+    }
+  },
+  "inputErrorSlashEndMissingStart": {
+    "message": "End slash detected, but missing start slash for Regular Expression. Remove end slash for domains.",
+    "description": "End slash detected, but missing start slash for Regular Expression. Remove end slash for domains. Found in editing expression errors."
+  },
+  "inputErrorSlashStartMissingEnd": {
+    "message": "Start slash detected, but missing end slash for Regular Expression.",
+    "description": "Start slash detected, but missing end slash for Regular Expression. Found in editing expression errors."
+  },
+  "inputErrorSpace": {
+    "message": "Spaces are not allowed in hostnames.",
+    "description": "Spaces are not allowed in hostnames. Found in editing expression errors."
+  },
+  "inputAddSuccess": {
+    "message": "Added $num$ site(s) to the $listType$.",
+    "description": "Successfully added $num$ expression(s) to $listType$ Type in the currently active list.  Found in List of Expressions after successful inputs.",
+    "placeholders": {
+      "num": {
+        "content": "$1"
+      },
+      "listType": {
+        "content": "$2"
+      }
+    }
+  },
+  "invalidNewExpressions": {
+    "message": "These entries are not valid and were kept above for editing:",
+    "description": "Detected invalid new expression(s). They are noted below with its reason and have been kept above for editing. Found in List of Expressions Settings Page."
+  },
+  "keepDefaultIcon": {
+    "message": "Keep the default icon on every site",
+    "description": "Keep Default Icons on all list types. Disabled: keep blue icon, grey for automatic cleaning disabled. Enabled: red/yellow/blue depending on matching expressions in list."
+  },
+  "localStorageText": {
+    "message": "LocalStorage",
+    "description": "LocalStorage. Primarily used in notifications."
+  },
+  "manualActionNotification": {
+    "message": "Manual cleanup",
+    "description": "Manual Action Notification - used as Notification Title."
+  },
+  "manualCleanNothing": {
+    "message": "No $siteData$ were found for cleaning on $url$.",
+    "description": "No $siteData$ were found for cleaning on $url$. Used in notification after manual clean.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      },
+      "url": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualCleanRemoved": {
+    "message": "Removed $deleted$ of $total$.",
+    "description": "Removed $deleted$ of $total$. Used as part of success notification on manual clean.",
+    "placeholders": {
+      "deleted": {
+        "content": "$1",
+        "example": "5"
+      },
+      "total": {
+        "content": "$2",
+        "example": "5"
+      }
+    }
+  },
+  "manualCleanSiteDataAll": {
+    "message": "Clean everything of this site",
+    "description": "Clean All for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataAllDomain": {
+    "message": "Delete the cookies and all other data of $domain$",
+    "description": "Clear all site data for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1"
+      }
+    }
+  },
+  "manualCleanSuccess": {
+    "message": "Cleanup for $siteData$ on $url$ result:",
+    "description": "Cleanup for $siteData$ on $url$ result:  Shown as notification after successful manual cleaning.",
+    "placeholders": {
+      "siteData": {
+        "content": "$1",
+        "example": "Cookies"
+      },
+      "url": {
+        "content": "$2",
+        "example": "example.com"
+      }
+    }
+  },
+  "manualNotificationsText": {
+    "message": "Show Notification from Manual Site Data Cleanups",
+    "description": "Show Notification from Manual Site Data Cleanups. Found in settings"
+  },
+  "matchedDomainExpressionText": {
+    "message": "Whitelisted as",
+    "description": "Matched Domain Expression"
+  },
+  "menuText": {
+    "message": "Menu",
+    "description": "Menu. Only shown when the settings screen is small / when the hamburger icon shows / when the menu is collapsed."
+  },
+  "noCleanupLogText": {
+    "message": "Nothing has been cleaned yet.",
+    "description": "No Cleanup Logs Found"
+  },
+  "noExpressionsText": {
+    "message": "The whitelist is empty.",
+    "description": "No expressions defined."
+  },
+  "noPrivateLogging": {
+    "message": "Cleanup Logs will not be generated for tabs in Private Browsing / Incognito / InPrivate.",
+    "description": "Cleanup Logs will not be generated for tabs in Private Browsing / Incognito / InPrivate."
+  },
+  "noSearchExpressionsFound": {
+    "message": "No whitelist entries match the text above.",
+    "description": "No expressions found from search above.  Found in List of Expressions."
+  },
+  "noRulesText": {
+    "message": "This site is not whitelisted: it will be cleaned.",
+    "description": "No rules matched this domain"
+  },
+  "notificationContent": {
+    "message": "Removed $num$ cookie(s), $total$ site(s): $websites$",
+    "description": "Some site data, including 123 Cookie(s), removed from 8 domain(s), including: google.com, facebook.com",
+    "placeholders": {
+      "num": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      },
+      "websites": {
+        "content": "$3"
+      }
+    }
+  },
+  "notificationTitle": {
+    "message": "Cookies deleted",
+    "description": "Cookies were deleted!  Used in Notification Title."
+  },
+  "notificationTitleSiteData": {
+    "message": "Site data deleted",
+    "description": "Site Data Removal Triggered!  Used in Notification Title."
+  },
+  "notifyCookieCleanupDelayText": {
+    "message": "Duration for Notifications",
+    "description": "Duration for Notifications"
+  },
+  "notifyCookieCleanUpText": {
+    "message": "Show Notification After Automatic Cleanup",
+    "description": "Show Notification After Automatic Cleanup. Found in settings."
+  },
+  "openDebugMode": {
+    "message": "To view the debug outputs, open a new tab and visit",
+    "description": "To view the debug outputs, open a new tab and visit"
+  },
+  "popupCookieCountText": {
+    "message": "Cookies",
+    "description": "Cookies. Due to visual formatting, Cookie Count will always be located on the right side after the colon. Found in Popup near top-right."
+  },
+  "preferencesText": {
+    "message": "Settings",
+    "description": "Settings"
+  },
+  "questionExpression": {
+    "message": "What can I add?",
+    "description": "How do Expressions work?"
+  },
+  "reasonCADSiteDataCookie": {
+    "message": "Clean to trigger Site Data cleaning for $hostname$.",
+    "description": "Clean to trigger Site Data cleaning for $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "example.com"
+      }
+    }
+  },
+  "reasonCleanCookieExpired": {
+    "message": "Partial clean because of expired cookies from $hostname$.",
+    "description": "Partial clean because of expired cookies from $hostname$. Found in Activity Log Detailed Entries.",
+    "placeholders": {
+      "hostname": {
+        "content": "$1",
+        "placeholder": "sub.domain.com"
+      }
+    }
+  },
+  "reasonCleanNoList": {
+    "message": "Clean because $hostname$ is not whitelisted",
+    "description": "Clean because $hostname$ is not in the White or Grey lists",
+    "placeholders": {
+      "hostname": {
+        "content": "$1"
+      }
+    }
+  },
+  "reasonKeep": {
+    "message": "Keep because of $matchedExpression$ in the $listType$",
+    "description": "Keep because of matched $matchedExpression$ in the $listType$",
+    "placeholders": {
+      "matchedExpression": {
+        "content": "$1"
+      },
+      "listType": {
+        "content": "$2"
+      }
+    }
+  },
+  "reasonKeepOpenTab": {
+    "message": "Keep because of open tabs of *.$mainDomain$",
+    "description": "Keep because of open tabs of *.$mainDomain$",
+    "placeholders": {
+      "mainDomain": {
+        "content": "$1",
+        "example": "google.com"
+      }
+    }
+  },
+  "reasonTabsWereIgnored": {
+    "message": "and also open tabs were ignored",
+    "description": "[Clean because of sub.google.com is not in the White or Grey lists] and also open tabs were ignored"
+  },
+  "reasonTabsWereNotIgnored": {
+    "message": "or in any open tabs",
+    "description": "[Clean because of sub.google.com is not in the White or Grey lists] or in any open tabs"
+  },
+  "removeActivityLogEntryText": {
+    "message": "Remove entry",
+    "description": "Remove Log Entry. Shown in summary activity log for individual log removal."
+  },
+  "removeAllExpressions": {
+    "message": "Remove All",
+    "description": "Remove All Expressions"
+  },
+  "removeAllExpressionsConfirm": {
+    "message": "Remove ALL $expressionCount$ whitelist entries?\n\nTHIS CANNOT BE UNDONE!\n\nType [ $expressionCount$ ] and click OK to delete.",
+    "description": "Are you sure you want to remove ALL ($expressionCount$) saved expression(s) from ($listCount$) list(s)?\n\nTHIS CANNOT BE UNDONE!\n\nType [ $expressionCount$ ] and click OK to delete. Popup prompt if Delete All Expression is clicked.",
+    "placeholders": {
+      "expressionCount": {
+        "content": "$1"
+      }
+    }
+  },
+  "removeAllExpressionsNoneFound": {
+    "message": "The whitelist is already empty.",
+    "description": "No expressions to remove!"
+  },
+  "removeExpressionText": {
+    "message": "Remove from whitelist",
+    "description": "Remove expression"
+  },
+  "removeStorageCount": {
+    "message": "Removed $count$ item(s) from $storageType$.",
+    "description": "Removed $count$ item(s) from $storageType$. Used in manual localstorage clean notification.",
+    "placeholders": {
+      "count": {
+        "content": "$1",
+        "example": "1"
+      },
+      "storageType": {
+        "content": "$2",
+        "example": "LocalStorage"
+      }
+    }
+  },
+  "resetCookieCounterText": {
+    "message": "Reset Cookie Counters",
+    "description": "Reset Cookie Counters. Button in Welcome Page."
+  },
+  "resetExtensionDataText": {
+    "message": "Reset Extension Data",
+    "description": "Reset Extension Data"
+  },
+  "saveExpressionText": {
+    "message": "Save",
+    "description": "Save expression"
+  },
+  "secondsText": {
+    "message": "second(s)",
+    "description": "second(s)"
+  },
+  "sessionStorageText": {
+    "message": "SessionStorage",
+    "description": "SessionStorage. Used in manual localstorage clean notification"
+  },
+  "settingGroupAutoClean": {
+    "message": "Automatic Cleaning Options",
+    "description": "Automatic Cleaning Options"
+  },
+  "settingGroupExtension": {
+    "message": "Extension Options",
+    "description": "Extension Options"
+  },
+  "settingsText": {
+    "message": "Settings",
+    "description": "Settings"
+  },
+  "showNumberOfCookiesInIconText": {
+    "message": "Show the number of cookies of the site on the icon",
+    "description": "Show Number of Cookies for that Domain over the Icon"
+  },
+  "siteDataText": {
+    "message": "Site data",
+    "description": "Site Data. Found in Activity Log Summary and Notifications."
+  },
+  "stopEditingText": {
+    "message": "Stop editing",
+    "description": "Stop editing"
+  },
+  "successText": {
+    "message": "Success!",
+    "description": "Success!"
+  },
+  "toWhiteListText": {
+    "message": "Add to the whitelist (keep everything)",
+    "description": "Add to Whitelist (Never Clean)"
+  },
+  "toggleNotificationText": {
+    "message": "Toggle to enable or disable notifications",
+    "description": "Toggle to enable or disable notifications"
+  },
+  "versionNumberText": {
+    "message": "Version",
+    "description": "Version 3.2.1. The actual number is formatted differently and will be right below this text."
+  },
+  "expressionListText": {
+    "message": "Whitelist",
+    "description": "List of Expressions"
+  },
+  "whiteListWordText": {
+    "message": "Whitelist",
+    "description": "Whitelist"
+  },
+  "popupAutoCleanText": {
+    "message": "Tab close",
+    "description": "Label of the automatic cleaning switch in the popup."
+  },
+  "popupNotificationsText": {
+    "message": "Notifications",
+    "description": "Label of the notifications switch in the popup."
+  },
+  "cleanupStatsText": {
+    "message": "Cookies deleted this session: $session$, in total: $total$.",
+    "description": "Cookie counters on the About page.",
+    "placeholders": {
+      "session": {
+        "content": "$1",
+        "example": "12"
+      },
+      "total": {
+        "content": "$2",
+        "example": "340"
+      }
+    }
+  },
+  "aboutCreditsText": {
+    "message": "Based on Cookie AutoDelete by Kenny Do and contributors, and its Manifest V3 port by median-dxz. MIT License.",
+    "description": "Credits on the About page."
+  },
+  "helpActiveMode": {
+    "message": "Also clean a site right after its last tab closes (after the delay below); whitelisted sites are kept. Turn this off to clean only at browser start.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpCleanDelay": {
+    "message": "How many seconds to wait after a tab closes before cleaning, so you can reopen a tab closed by mistake. From 1 second.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpOpenTabsStartup": {
+    "message": "At browser start, tabs restored from the last session are normally kept. Turn this on to clean their sites too. A restored tab may load before the cleanup; reload it after a few seconds if the site still remembers you.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpExpiredCookies": {
+    "message": "Delete cookies whose expiry date has passed. Browsers no longer send them to sites but may keep them on disk.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpStatLogging": {
+    "message": "Keep the Cleanup Log (what was deleted or kept, and why) and the counter of deleted cookies on the About page. Handy for checking your whitelist.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpCookieCountIcon": {
+    "message": "Show how many cookies the current site has on the toolbar icon.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpKeepDefaultIcon": {
+    "message": "When off, the toolbar icon turns red on sites that will be cleaned. When on, it never changes. Works only with the cookie count above on. The icon is grey while both kinds of automatic cleaning are off.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpNotifyAuto": {
+    "message": "Show a notification listing what was deleted after automatic cleaning and after the popup's Clean button. You can also switch this in the popup.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpNotifyManual": {
+    "message": "Show a notification after the other manual actions, such as “Clean everything of this site”.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpNotifyDuration": {
+    "message": "How long notifications stay on screen, from 1 to 10 seconds.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpDebugMode": {
+    "message": "Write extra details to the extension's background console. The log can include sites you visited, so check it before sharing.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpExpressions": {
+    "message": "google.com — the site with all its subdomains (saved as *.google.com; www. and https:// are dropped)\nfile:// — all local files (Chrome keeps the data of all local files together, so they are kept or cleaned together; any file:// address you type becomes this one entry)\n192.168.1.1 or 10.0.0.0/8 — an IP address or range\n/google\\.(ca|com)$/ — a regular expression, for special cases\nWhitelisted sites keep everything: cookies and all other site data. Separate several entries with commas.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "startupCleanupText": {
+    "message": "Clean everything except the whitelist when the browser starts",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "popupStartupCleanText": {
+    "message": "Browser start",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "cleanAllExceptWhitelistText": {
+    "message": "Clean all except whitelist now",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "cleanAllExceptWhitelistTitle": {
+    "message": "Delete the cookies and all other data of every site except the whitelist, as at browser start. Sites in open tabs are kept.",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "allSitesExceptWhitelistText": {
+    "message": "all sites except the whitelist",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "helpStartupCleanup": {
+    "message": "When the browser starts, delete the cookies and all other data of every site that is not whitelisted, including sites the extension has never seen. Subdomains of a whitelisted site are kept once you have visited them. Local files are kept if “All local files” (file://) is on the whitelist. Cleaning when the browser closes is not possible: the browser stops extensions before it quits.",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "siteDataCleanedNotice": {
+    "message": "Cleaning removes everything a site stores: cookies, localStorage and sessionStorage, IndexedDB, Cache Storage, file systems (including the Origin Private File System), service workers and the HTTP cache, also inside other sites it was embedded in. Whitelisted sites keep all of it.",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "allLocalFilesText": {
+    "message": "All local files",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "cleanupLogIntro": {
+    "message": "The last 10 cleanups. “Restore cookies” puts back the cookies of an entry; other site data cannot be restored.",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logTriggerTabClose": {
+    "message": "Tab closed",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logTriggerStartup": {
+    "message": "Browser start",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logTriggerManual": {
+    "message": "Manual cleanup",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logTriggerManualExceptWhitelist": {
+    "message": "Clean all except whitelist",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logTriggerUnknown": {
+    "message": "Cleanup",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logCookies": {
+    "message": "Cookies: $count$",
+    "description": "Site Data AutoDelete UI text.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSites": {
+    "message": "Sites: $count$",
+    "description": "Site Data AutoDelete UI text.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSiteDataSites": {
+    "message": "Site data removed: $count$",
+    "description": "Site Data AutoDelete UI text.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "logSiteDataAllExceptWhitelist": {
+    "message": "Site data: all sites except the whitelist",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logColumnSite": {
+    "message": "Site",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logColumnCookies": {
+    "message": "Cookies removed",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logColumnSiteData": {
+    "message": "Site data",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logExpired": {
+    "message": "expired",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "logShowAll": {
+    "message": "Show all ($count$)",
+    "description": "Site Data AutoDelete UI text.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "logShowLess": {
+    "message": "Show less",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "restoreCookiesText": {
+    "message": "Restore cookies",
+    "description": "Site Data AutoDelete UI text."
+  },
+  "restoreCookiesTitle": {
+    "message": "Put back the cookies removed by this cleanup",
+    "description": "Site Data AutoDelete UI text."
+  }
+}
