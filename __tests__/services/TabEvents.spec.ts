@@ -23,7 +23,7 @@ import StoreUser from '../../src/services/StoreUser';
 import TabEvents from '../../src/services/TabEvents';
 
 import { addCache } from '../../src/redux/CacheSlice';
-import { SettingID } from '../../src/typings/Enums';
+import { BrowserName, SettingID } from '../../src/typings/Enums';
 import { resetSettings, updateSetting } from '../../src/redux/SettingsSlice';
 
 import { initialState } from '../__mock__/initialState';
@@ -154,6 +154,7 @@ describe('TabEvents', () => {
     });
 
     it('should preserve the old site marker but update the current navigation', async () => {
+      TestStore.addCache({ key: 'browserDetect', value: BrowserName.Firefox });
       TestStore.changeSetting(SettingID.CLEANUP_CACHE, true);
       const oldTab = {
         ...sampleTab,

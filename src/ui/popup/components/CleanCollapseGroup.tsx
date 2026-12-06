@@ -19,9 +19,10 @@ import {
   clearCookiesForThisDomain,
   clearLocalStorageForThisDomain,
 } from '../../../services/CleanupService';
+import { getSupportedSiteDataTypes } from '../../../services/Libs';
 import type { CleanupProperties } from '../../../typings/Cleanup';
 import { SiteDataType } from '../../../typings/Enums';
-import { useUIDispatch } from '../../hooks';
+import { useUIDispatch, useUISelector } from '../../hooks';
 import CleanDataButton from './CleanDataButton';
 
 interface OwnProps {
@@ -37,6 +38,8 @@ const CleanCollapseGroup: React.FunctionComponent<
   const { hostname, tab } = props;
 
   const dispatch = useUIDispatch();
+  const cache = useUISelector((state) => state.cache);
+  const siteDataTypes = getSupportedSiteDataTypes(cache);
 
   const handleCookieCleanup = useCallback(
     (payload: CleanupProperties) => {
@@ -46,17 +49,7 @@ const CleanCollapseGroup: React.FunctionComponent<
   );
 
   return (
-    <div
-      className="row justify-content-center collapse"
-      id="cleanCollapse"
-      role="group"
-      style={{
-        alignItems: 'center',
-        backgroundColor: 'rgba(0, 0, 0, 0.05)',
-        borderBottom: '1px solid rgba(0, 0, 0, 0.1)',
-        padding: '4px 4px 8px 4px',
-      }}
-    >
+    <div className="collapse" id="cleanCollapse" role="group">
       <div className="btn-group-vertical">
         <CleanDataButton
           btnColor="btn-warning"
@@ -70,21 +63,12 @@ const CleanCollapseGroup: React.FunctionComponent<
           title={browser.i18n.getMessage('cookieCleanupIgnoreOpenTabsText')}
           text={browser.i18n.getMessage('cleanIgnoringOpenTabsText')}
         />
-        <button
-          aria-disabled={true}
-          className="px-2 btn btn-light text-danger font-weight-bold"
-          disabled={true}
-          type="button"
-        >
+        <div className="small text-danger-emphasis fw-medium pt-2 pb-1">
           {browser.i18n.getMessage('cleanupActionsBypass')}
-        </button>
+        </div>
         <CleanDataButton siteData="All" hostname={hostname} tab={tab} />
         <CleanDataButton
           altColor
-          siteData={SiteDataType.CACHE}
-          hostname={hostname}
-        />
-        <CleanDataButton
           onClick={async () => {
             return dispatch(clearCookiesForThisDomain(tab)).unwrap();
           }}
@@ -93,27 +77,22 @@ const CleanCollapseGroup: React.FunctionComponent<
           ])}
           text={browser.i18n.getMessage('manualCleanSiteDataCookies')}
         />
-        <CleanDataButton
-          altColor
-          siteData={SiteDataType.INDEXEDDB}
-          hostname={hostname}
-        />
-        <CleanDataButton
-          onClick={async () => {
-            return dispatch(clearLocalStorageForThisDomain(tab)).unwrap();
-          }}
-          siteData={SiteDataType.LOCALSTORAGE}
-          hostname={hostname}
-        />
-        <CleanDataButton
-          altColor
-          siteData={SiteDataType.PLUGINDATA}
-          hostname={hostname}
-        />
-        <CleanDataButton
-          siteData={SiteDataType.SERVICEWORKERS}
-          hostname={hostname}
-        />
+        {siteDataTypes.map((siteData, i) => (
+          <CleanDataButton
+            key={siteData}
+            altColor={i % 2 === 1}
+            onClick={
+              // Runs in the page, so it also clears sessionStorage.
+              siteData === SiteDataType.LOCALSTORAGE
+                ? async () =>
+                    dispatch(clearLocalStorageForThisDomain(tab)).unwrap()
+                : undefined
+            }
+            siteData={siteData}
+            hostname={hostname}
+            tab={tab}
+          />
+        ))}
       </div>
     </div>
   );

@@ -19,7 +19,6 @@ import ActivityLog from './components/ActivityLog';
 import Expressions from './components/Expressions';
 import Settings from './components/Settings';
 import SideBar from './components/SideBar';
-import Welcome from './components/Welcome';
 import { SettingID } from '../../typings/Enums';
 import type { State } from '../../redux/Store';
 
@@ -27,9 +26,17 @@ interface OwnProps {
   sizeSetting: number;
 }
 
+// Tabs that can be opened from the URL hash; anything else opens Settings.
+const SETTINGS_TABS = [
+  'tabSettings',
+  'tabExpressionList',
+  'tabCleanupLog',
+  'tabAbout',
+];
+
 class App extends Component<OwnProps> {
   public state = {
-    activeTab: 'tabWelcome',
+    activeTab: 'tabSettings',
     settingsURL: '',
     tabId: 0,
   };
@@ -41,12 +48,10 @@ class App extends Component<OwnProps> {
     }px`;
     const tab = await browser.tabs.getCurrent();
     const tabURL = new URL(tab.url || '');
+    const hashTab = tabURL.hash.slice(1);
     // eslint-disable-next-line @eslint-react/no-set-state-in-component-did-mount
     this.setState({
-      activeTab:
-        tabURL.hash !== '' || undefined
-          ? tabURL.hash.slice(1)
-          : 'tabWelcome',
+      activeTab: SETTINGS_TABS.includes(hashTab) ? hashTab : 'tabSettings',
       settingsURL: tab.url,
       tabId: tab.id,
     });
@@ -74,7 +79,6 @@ class App extends Component<OwnProps> {
         />
         <ErrorBoundary>
           <div className="container">
-            {activeTab === 'tabWelcome' ? <Welcome /> : ''}
             {activeTab === 'tabSettings' ? <Settings /> : ''}
             {activeTab === 'tabExpressionList' ? <Expressions /> : ''}
             {activeTab === 'tabCleanupLog' ? <ActivityLog /> : ''}

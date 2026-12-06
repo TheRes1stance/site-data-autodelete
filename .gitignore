@@ -48,3 +48,5 @@ dist/
 
 .idea/
 .tmp/
+# E2E output
+e2e/out/

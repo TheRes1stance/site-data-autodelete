@@ -15,9 +15,10 @@ import * as React from 'react';
 import { connect } from 'react-redux';
 import browser from 'webextension-polyfill';
 import {
+  getSupportedSiteDataTypes,
   isChrome,
   isFirefox,
-  isFirefoxNotAndroid,
+  matchFileExpression,
   returnOptionalCookieAPIAttributes,
 } from '../../services/Libs';
 import { ListType, SiteDataType } from '../../typings/Enums';
@@ -106,9 +107,10 @@ class ExpressionOptions extends React.Component<ExpressionOptionsProps> {
           partitionKey: {},
         }),
       );
-      const regExp = new RegExp(exp.slice(7)); // take out file://
       cookies = allCookies.filter(
-        (cookie) => cookie.domain === '' && regExp.test(cookie.path),
+        (cookie) =>
+          cookie.domain === '' &&
+          matchFileExpression(exp, `file://${cookie.path}`),
       );
     } else {
       let cidrEXP: [ipaddr.IPv4 | ipaddr.IPv6, number];
@@ -268,31 +270,16 @@ class ExpressionOptions extends React.Component<ExpressionOptionsProps> {
     const { cookies } = this.state;
     const { expression, state } = this.props;
     const keyCleanAllCookies = `${expression.id}-cleanAllCookies`;
-    const ffVersion = Number.parseInt(state.cache.browserVersion as string);
 
     const dropList = coerceBoolean(expression.cleanAllCookies);
     return (
       <div>
         {!expression.expression.startsWith('file:') &&
-          ((isFirefoxNotAndroid(state.cache) && ffVersion >= 78) ||
-            isChrome(state.cache)) &&
-          this.createSiteDataCheckbox(SiteDataType.CACHE)}
-        {!expression.expression.startsWith('file:') &&
-          ((isFirefoxNotAndroid(state.cache) && ffVersion >= 77) ||
-            isChrome(state.cache)) &&
-          this.createSiteDataCheckbox(SiteDataType.INDEXEDDB)}
-        {!expression.expression.startsWith('file:') &&
-          ((isFirefoxNotAndroid(state.cache) && ffVersion >= 58) ||
-            isChrome(state.cache)) &&
-          this.createSiteDataCheckbox(SiteDataType.LOCALSTORAGE)}
-        {!expression.expression.startsWith('file:') &&
-          ((isFirefoxNotAndroid(state.cache) && ffVersion >= 78) ||
-            isChrome(state.cache)) &&
-          this.createSiteDataCheckbox(SiteDataType.PLUGINDATA)}
-        {!expression.expression.startsWith('file:') &&
-          ((isFirefoxNotAndroid(state.cache) && ffVersion >= 77) ||
-            isChrome(state.cache)) &&
-          this.createSiteDataCheckbox(SiteDataType.SERVICEWORKERS)}
+          getSupportedSiteDataTypes(state.cache).map((siteData) => (
+            <React.Fragment key={siteData}>
+              {this.createSiteDataCheckbox(siteData)}
+            </React.Fragment>
+          ))}
         <div className="form-check">
           <input
             id={keyCleanAllCookies}

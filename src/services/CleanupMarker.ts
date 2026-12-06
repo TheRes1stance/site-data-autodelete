@@ -14,7 +14,6 @@
 import shortid from 'shortid';
 import browser from 'webextension-polyfill';
 import { SettingID } from '../typings/Enums';
-import { selectSettingValues } from '../redux/SettingsSlice';
 import StoreUser from './StoreUser';
 import {
   CADCOOKIENAME,
@@ -23,10 +22,12 @@ import {
   extractMainDomain,
   getAllCookiesForDomain,
   getHostname,
+  getSupportedSiteDataTypes,
   isAWebpage,
   isFirefox,
   isFirstPartyIsolate,
   returnOptionalCookieAPIAttributes,
+  siteDataSettingID,
   waitUntil,
 } from './Libs';
 
@@ -40,21 +41,13 @@ export default class CleanupMarker extends StoreUser {
     }
     const tabUrl = tab.url;
 
-    const settings = selectSettingValues(
-      StoreUser.store.getState().settings,
-      SettingID.DEBUG_MODE,
-      SettingID.CLEANUP_CACHE,
-      SettingID.CLEANUP_INDEXEDDB,
-      SettingID.CLEANUP_LOCALSTORAGE,
-      SettingID.CLEANUP_PLUGINDATA,
-      SettingID.CLEANUP_SERVICEWORKERS,
-    );
+    const state = StoreUser.store.getState();
+    const debugMode = state.settings[SettingID.DEBUG_MODE]?.value === true;
+    // The marker is only needed when some other site data type gets cleaned.
     if (
-      !settings.cacheCleanup &&
-      !settings.indexedDBCleanup &&
-      !settings.localStorageCleanup &&
-      !settings.pluginDataCleanup &&
-      !settings.serviceWorkersCleanup
+      !getSupportedSiteDataTypes(state.cache).some(
+        (sd) => state.settings[siteDataSettingID(sd)]?.value === true,
+      )
     ) {
       return;
     }
@@ -108,7 +101,7 @@ export default class CleanupMarker extends StoreUser {
             msg: 'CleanupMarker.register: Site registered for future browsing data cleanup.',
             x: { partialTabInfo, cadLSCookie: cookiesAttributes },
           },
-          settings.debugMode as boolean,
+          debugMode,
         );
       })();
 

@@ -38,8 +38,8 @@ jobs:
         run: |
           cd builds
           sha256sum \
-            Cookie-AutoDelete-Next-Edition_*_Chrome.zip \
-            Cookie-AutoDelete-Next-Edition_*_Firefox-unsigned.zip \
+            Site-Data-AutoDelete_*_Chrome.zip \
+            Site-Data-AutoDelete_*_Firefox-unsigned.zip \
             > SHA256SUMS.txt
       - name: Archive Production Build Artifacts
         if: success()
@@ -47,8 +47,8 @@ jobs:
         with:
           name: builds
           path: |
-            builds/Cookie-AutoDelete-Next-Edition_*_Chrome.zip
-            builds/Cookie-AutoDelete-Next-Edition_*_Firefox-unsigned.zip
+            builds/Site-Data-AutoDelete_*_Chrome.zip
+            builds/Site-Data-AutoDelete_*_Firefox-unsigned.zip
             builds/SHA256SUMS.txt
           if-no-files-found: error
       - name: Archive Code Coverage Results

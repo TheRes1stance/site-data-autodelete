@@ -55,6 +55,9 @@ describe('CleanupMarker', () => {
   });
   beforeEach(() => {
     when(global.browser.cookies.getAll).defaultResolvedValue([]);
+    store.dispatch(
+      addCache({ key: 'browserDetect', value: BrowserName.Firefox }),
+    );
   });
 
   it.each([
@@ -89,10 +92,38 @@ describe('CleanupMarker', () => {
   });
 
   it.each([
+    SettingID.CLEANUP_PLUGINDATA,
+    SettingID.CLEANUP_CACHESTORAGE,
+    SettingID.CLEANUP_FILESYSTEMS,
+  ])(
+    'should not register in Firefox when only unsupported %s is enabled',
+    async (setting) => {
+      store.dispatch(updateSetting({ name: setting, value: true }));
+      await CleanupMarker.register({ ...sampleTab, url: 'http://cookie.net' });
+      expect(global.browser.cookies.set).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([SettingID.CLEANUP_CACHESTORAGE, SettingID.CLEANUP_FILESYSTEMS])(
+    'should create a cleanup cookie in Chrome when %s is enabled',
+    async (setting) => {
+      store.dispatch(
+        addCache({ key: 'browserDetect', value: BrowserName.Chrome }),
+      );
+      store.dispatch(updateSetting({ name: setting, value: true }));
+      await CleanupMarker.register({
+        ...sampleTab,
+        cookieStoreId: '0',
+        url: 'http://cookie.net',
+      });
+      expect(global.browser.cookies.set).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it.each([
     SettingID.CLEANUP_CACHE,
     SettingID.CLEANUP_INDEXEDDB,
     SettingID.CLEANUP_LOCALSTORAGE,
-    SettingID.CLEANUP_PLUGINDATA,
     SettingID.CLEANUP_SERVICEWORKERS,
   ])('should create a cleanup cookie when %s is enabled', async (setting) => {
     when(global.browser.cookies.getAll)

@@ -218,12 +218,13 @@ class ExpressionTable extends Component<ExpressionTableProps, EmptyState> {
                 <td className="align-middle">
                   <textarea
                     name="expressionEditArea"
-                    className="form-control form-control-plaintext"
+                    className="form-control form-control-plaintext cad-expression"
                     readOnly={true}
                     rows={1}
                     style={{
                       margin: 0,
-                      overflowX: 'scroll',
+                      overflowX: 'auto',
+                      scrollbarWidth: 'thin',
                       paddingLeft: '5px',
                       paddingRight: '5px',
                       resize: 'none',

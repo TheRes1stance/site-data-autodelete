@@ -10,29 +10,113 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-@import 'bootstrap/scss/bootstrap';
+@import '../../scss/theme';
 
-.alertPreWrap {
-  white-space: pre-wrap;
+#cadPopup {
+  padding: 0;
 }
 
-label:hover {
-  background-color: #d3d3d3;
-  cursor: pointer;
+.cad-popup-header {
+  align-items: center;
+  border-bottom: 1px solid var(--bs-border-color);
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+  padding: 0.375rem 0.5rem 0.375rem 0.875rem;
+}
+
+.cad-popup-title {
+  color: var(--bs-emphasis-color);
+  font-weight: 600;
+}
+
+.cad-popup-version {
+  color: var(--bs-secondary-color);
+  font-size: 0.75rem;
+  margin-left: 0.375rem;
+}
+
+.cad-popup-toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  padding: 0.75rem 0.875rem;
+}
+
+.cad-popup-toolbar .form-check-label {
+  color: var(--bs-emphasis-color);
+  font-weight: 500;
+}
+
+.cad-popup-body {
+  padding: 0 0.875rem 0.875rem;
+}
+
+.cad-site {
+  align-items: center;
+  background-color: var(--bs-tertiary-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.cad-site-name {
+  color: var(--bs-emphasis-color);
+  font-weight: 500;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cad-add-row {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+  padding: 0.375rem 0.25rem 0;
+}
+
+.cad-add-row > :first-child {
+  color: var(--bs-secondary-color);
+  font-family: var(--bs-font-monospace);
+  font-size: 0.8125rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Manual clean menu (toggled from the Clean split button).
+#cleanCollapse {
+  margin: 0 0 0.75rem;
+  padding: 0 0.875rem;
+}
+
+#cleanCollapse .btn-group-vertical {
+  width: 100%;
+}
+
+#cleanCollapse .btn-group-vertical > .btn {
+  border-radius: var(--bs-border-radius) !important;
+  box-shadow: none;
+  margin-top: 0.25rem;
+  text-align: left;
+}
+
+#cadPopup .btn {
+  white-space: nowrap;
 }
 
 @keyframes successAnimation {
-  0% {
-  }
-  10% {
-    background-color: #4caf50;
-    border-color: #4caf50;
-  }
+  10%,
   50% {
-    background-color: #4caf50;
-    border-color: #4caf50;
-  }
-  100% {
+    background-color: var(--bs-success);
+    border-color: var(--bs-success);
+    color: #fff;
   }
 }
 
@@ -41,28 +125,14 @@ label:hover {
 }
 
 @keyframes failureAnimation {
-  0% {
-  }
-  10% {
-    background-color: #f44336;
-    border-color: #f44336;
-  }
+  10%,
   50% {
-    background-color: #f44336;
-    border-color: #f44336;
-  }
-  100% {
+    background-color: var(--bs-danger);
+    border-color: var(--bs-danger);
+    color: #fff;
   }
 }
 
 .failureAnimated button {
   animation: failureAnimation 1.5s ease-in-out;
-}
-
-.table {
-  margin-bottom: 0;
-}
-
-#cadPopup .btn {
-  white-space: nowrap;
 }

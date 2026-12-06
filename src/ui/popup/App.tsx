@@ -30,6 +30,7 @@ import IconButton from '../common_components/IconButton';
 import CleanCollapseGroup from './components/CleanCollapseGroup';
 import FilteredExpression from './components/FilteredExpression';
 import { animateFlash } from './popupLib';
+import { nextTheme, themeLabelKey } from '../theme';
 import type { CleanupProperties } from '../../typings/Cleanup';
 import type { Setting, Expression, CookieCountMsg } from '../../typings/Global';
 import type { Dispatch, State } from '../../redux/Store';
@@ -66,11 +67,11 @@ class App extends Component<PopupAppComponentProps, InitialState> {
     if (isChrome(this.props.state.cache)) {
       // Chrome requires min width otherwise the layout is messed up
       document.documentElement.style.minWidth = `${
-        430 +
+        380 +
         (((this.props.state.settings[SettingID.SIZE_POPUP].value as number) ||
           16) -
           10) *
-          35
+          30
       }px`;
     }
     const tabs = await browser.tabs.query({
@@ -110,6 +111,13 @@ class App extends Component<PopupAppComponentProps, InitialState> {
   }
 
   public render() {
+    const theme = this.props.state.settings[SettingID.UI_THEME]?.value;
+    const themeIcon =
+      theme === 'light'
+        ? 'sun'
+        : theme === 'dark'
+          ? 'moon'
+          : 'circle-half-stroke';
     const { tab, storeId } = this.state;
     if (!tab) {
       return 'Loading';
@@ -158,7 +166,7 @@ class App extends Component<PopupAppComponentProps, InitialState> {
     return (
       <div
         id="cadPopup"
-        className="container-fluid overflow-auto"
+        className="overflow-auto"
         onClick={(e) => {
           const _t = e.target as HTMLElement;
           const _ccg = document.getElementById('cleanCollapse');
@@ -169,219 +177,202 @@ class App extends Component<PopupAppComponentProps, InitialState> {
           }
         }}
       >
-        <div
-          className="row pt-2 text-center col"
-          style={{
-            backgroundColor: 'rgba(0, 0, 0, 0.05)',
-          }}
-        >
-          <div className="col">
-            <span id="CADTitle">
+        <div className="cad-popup-header">
+          <div>
+            <span id="CADTitle" className="cad-popup-title">
               {browser.i18n.getMessage('extensionName')}
-            </span>{' '}
-            <span id="CADVersion" style={{ fontWeight: 'bold' }}>
+            </span>
+            <span id="CADVersion" className="cad-popup-version">
               {browser.runtime.getManifest().version}
             </span>
           </div>
-        </div>
-        <div
-          className="row pb-2"
-          style={{
-            backgroundColor: 'rgba(0, 0, 0, 0.05)',
-            borderBottom: '1px solid rgba(0, 0, 0, 0.1)',
-          }}
-        >
-          <div className="col d-flex flex-row justify-content-center">
+          <div className="d-flex gap-1">
             <IconButton
-              iconName="power-off"
-              className={`btn-${
-                settings[SettingID.ACTIVE_MODE].value ? 'success' : 'danger'
-              } m-1`}
+              iconName={themeIcon}
+              className="btn-ghost btn-sm btn-icon"
               onClick={() =>
                 onUpdateSetting({
-                  ...settings[SettingID.ACTIVE_MODE],
-                  value: !settings[SettingID.ACTIVE_MODE].value,
+                  name: SettingID.UI_THEME,
+                  value: nextTheme(theme),
                 })
               }
-              title={
-                settings[SettingID.ACTIVE_MODE].value
-                  ? browser.i18n.getMessage('disableAutoDeleteText')
-                  : browser.i18n.getMessage('enableAutoDeleteText')
-              }
-              text={
-                settings[SettingID.ACTIVE_MODE].value
-                  ? browser.i18n.getMessage('autoDeleteEnabledText')
-                  : browser.i18n.getMessage('autoDeleteDisabledText')
-              }
+              title={`${browser.i18n.getMessage(
+                'themeText',
+              )}: ${browser.i18n.getMessage(themeLabelKey(theme))}`}
             />
-            <IconButton
-              iconName={
-                settings[SettingID.NOTIFY_AUTO].value ? 'bell' : 'bell-slash'
-              }
-              className={`btn-${
-                settings[SettingID.NOTIFY_AUTO].value ? 'success' : 'danger'
-              } m-1`}
-              onClick={() =>
-                onUpdateSetting({
-                  ...settings[SettingID.NOTIFY_AUTO],
-                  value: !settings[SettingID.NOTIFY_AUTO].value,
-                })
-              }
-              title={browser.i18n.getMessage('toggleNotificationText')}
-              text={
-                settings[SettingID.NOTIFY_AUTO].value
-                  ? browser.i18n.getMessage('notificationEnabledText')
-                  : browser.i18n.getMessage('notificationDisabledText')
-              }
-            />
-            <div
-              id="cleanButtonContainer"
-              className="btn-group m-1"
-              role="group"
-              aria-label="Clean Actions Group"
-            >
-              <IconButton
-                iconName="eraser"
-                className="btn btn-warning"
-                type="button"
-                styleReact={{
-                  borderRightColor: 'rgb(176, 132, 0)',
-                }}
-                onClick={() => {
-                  onCookieCleanup({
-                    greyCleanup: false,
-                    ignoreOpenTabs: false,
-                  });
-                  animateFlash(
-                    document.getElementById('cleanButtonContainer'),
-                    true,
-                  );
-                }}
-                title={browser.i18n.getMessage('cookieCleanupText')}
-                text={browser.i18n.getMessage('cleanText')}
-              />
-
-              <button
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#cleanCollapse"
-                aria-expanded="false"
-                aria-controls="cleanCollapse"
-                className="btn btn-warning dropdown-toggle dropdown-toggle-split"
-                style={{
-                  borderLeftColor: 'rgb(176, 132, 0)',
-                }}
-              >
-                <span className="visually-hidden">
-                  {browser.i18n.getMessage('dropdownAdditionalCleaningOptions')}
-                </span>
-              </button>
-            </div>
             <IconButton
               iconName="cog"
-              className="btn-info m-1"
+              className="btn-ghost btn-sm btn-icon"
               onClick={() => {
                 browser.runtime.openOptionsPage();
                 window.close();
               }}
               title={browser.i18n.getMessage('preferencesText')}
-              text={browser.i18n.getMessage('preferencesText')}
             />
+          </div>
+        </div>
+        <div className="cad-popup-toolbar">
+          <div className="form-check form-switch m-0">
+            <input
+              className="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="cadAutoCleanSwitch"
+              checked={settings[SettingID.ACTIVE_MODE].value === true}
+              onChange={() =>
+                onUpdateSetting({
+                  ...settings[SettingID.ACTIVE_MODE],
+                  value: !settings[SettingID.ACTIVE_MODE].value,
+                })
+              }
+            />
+            <label
+              className="form-check-label"
+              htmlFor="cadAutoCleanSwitch"
+              title={
+                settings[SettingID.ACTIVE_MODE].value
+                  ? browser.i18n.getMessage('disableAutoDeleteText')
+                  : browser.i18n.getMessage('enableAutoDeleteText')
+              }
+            >
+              {browser.i18n.getMessage('popupAutoCleanText')}
+            </label>
+          </div>
+          <div className="form-check form-switch m-0">
+            <input
+              className="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="cadNotifySwitch"
+              checked={settings[SettingID.NOTIFY_AUTO].value === true}
+              onChange={() =>
+                onUpdateSetting({
+                  ...settings[SettingID.NOTIFY_AUTO],
+                  value: !settings[SettingID.NOTIFY_AUTO].value,
+                })
+              }
+            />
+            <label
+              className="form-check-label"
+              htmlFor="cadNotifySwitch"
+              title={browser.i18n.getMessage('toggleNotificationText')}
+            >
+              {browser.i18n.getMessage('popupNotificationsText')}
+            </label>
+          </div>
+          <div
+            id="cleanButtonContainer"
+            className="btn-group ms-auto"
+            role="group"
+            aria-label="Clean Actions Group"
+          >
+            <IconButton
+              iconName="eraser"
+              className="btn-secondary btn-sm"
+              type="button"
+              onClick={() => {
+                onCookieCleanup({
+                  greyCleanup: false,
+                  ignoreOpenTabs: false,
+                });
+                animateFlash(
+                  document.getElementById('cleanButtonContainer'),
+                  true,
+                );
+              }}
+              title={browser.i18n.getMessage('cookieCleanupText')}
+              text={browser.i18n.getMessage('cleanText')}
+            />
+
+            <button
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#cleanCollapse"
+              aria-expanded="false"
+              aria-controls="cleanCollapse"
+              className="btn btn-secondary btn-sm dropdown-toggle dropdown-toggle-split"
+            >
+              <span className="visually-hidden">
+                {browser.i18n.getMessage('dropdownAdditionalCleaningOptions')}
+              </span>
+            </button>
           </div>
         </div>
         <CleanCollapseGroup hostname={hostname || ''} tab={tab} />
 
-        <div className="row mt-2 mx-auto align-items-center">
-          <div className="col d-flex align-items-center">
+        <div className="cad-popup-body">
+          <div className="cad-site">
             {tab.favIconUrl && !tab.favIconUrl.startsWith('chrome:') && (
               <img
                 alt={'favIcon'}
                 src={tab.favIconUrl}
-                style={{
-                  height: '20px',
-                  marginRight: '7px',
-                  width: '20px',
-                }}
+                style={{ height: '18px', width: '18px' }}
               />
             )}
-            <span
-              style={{
-                fontSize: '1.1em',
-                marginRight: '8px',
-              }}
-            >
+            <span className="cad-site-name flex-grow-1" title={hostname}>
               {`${hostname}${
                 contextualIdentities && cache[storeId] !== undefined
                   ? ` (${cache[storeId]})`
                   : ''
               }`}
             </span>
-          </div>
-          <div
-            className="col-3"
-            style={{
-              fontSize: '1.1em',
-              textAlign: 'center',
-            }}
-          >
-            <span id="CADCookieText">
-              {browser.i18n.getMessage('popupCookieCountText')}
-            </span>
-            :&nbsp;
-            <span
-              id="CADCookieCount"
-              style={{
-                fontWeight: 'bold',
-              }}
-            >
-              {this.state.cookieCount}
+            <span className="badge-soft">
+              <span id="CADCookieText">
+                {browser.i18n.getMessage('popupCookieCountText')}
+              </span>
+              :&nbsp;
+              <span id="CADCookieCount">{this.state.cookieCount}</span>
             </span>
           </div>
-        </div>
 
-        {addableHostnames.map((addableHostname) => (
-          <div key={addableHostname} className="row align-items-center mt-2">
-            <div className="col">{addableHostname}</div>
-            <div className="btn-group col flex-grow-0 gap-1" role="group">
-              <IconButton
-                className="btn btn-secondary"
-                onClick={() => {
-                  onNewExpression({
-                    expression: localFileToRegex(addableHostname),
-                    listType: ListType.GREY,
-                    storeId,
-                  });
-                }}
-                iconName="plus"
-                title={browser.i18n.getMessage('toGreyListText')}
-                text={browser.i18n.getMessage('greyListWordText')}
-              />
+          {addableHostnames.map((addableHostname) => (
+            <div key={addableHostname} className="cad-add-row">
+              <div title={addableHostname}>{addableHostname}</div>
+              <div className="d-flex gap-1 flex-shrink-0" role="group">
+                <IconButton
+                  className="btn-secondary btn-sm"
+                  onClick={() => {
+                    onNewExpression({
+                      expression: addableHostname.startsWith('file:')
+                        ? addableHostname
+                        : localFileToRegex(addableHostname),
+                      listType: ListType.GREY,
+                      storeId,
+                    });
+                  }}
+                  iconName="plus"
+                  title={browser.i18n.getMessage('toGreyListText')}
+                  text={browser.i18n.getMessage('greyListWordText')}
+                />
 
-              <IconButton
-                className="btn btn-primary"
-                onClick={() => {
-                  onNewExpression({
-                    expression: localFileToRegex(addableHostname),
-                    listType: ListType.WHITE,
-                    storeId,
-                  });
-                }}
-                iconName="plus"
-                title={browser.i18n.getMessage('toWhiteListText')}
-                text={browser.i18n.getMessage('whiteListWordText')}
-              />
+                <IconButton
+                  className="btn-primary btn-sm"
+                  onClick={() => {
+                    onNewExpression({
+                      expression: addableHostname.startsWith('file:')
+                        ? addableHostname
+                        : localFileToRegex(addableHostname),
+                      listType: ListType.WHITE,
+                      storeId,
+                    });
+                  }}
+                  iconName="plus"
+                  title={browser.i18n.getMessage('toWhiteListText')}
+                  text={browser.i18n.getMessage('whiteListWordText')}
+                />
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
 
-        <div className="row mt-2 mx-0">
-          <FilteredExpression url={hostname} storeId={storeId} />
-        </div>
-        <div className="row mt-2 mx-0">
-          <ActivityTable
-            numberToShow={3}
-            decisionFilter={FilterOptions.CLEAN}
-          />
+          <div className="row mt-3 mx-0">
+            <FilteredExpression url={hostname} storeId={storeId} />
+          </div>
+          <div className="row mt-3 mx-0">
+            <ActivityTable
+              numberToShow={3}
+              decisionFilter={FilterOptions.CLEAN}
+            />
+          </div>
         </div>
       </div>
     );

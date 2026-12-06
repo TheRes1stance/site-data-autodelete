@@ -26,7 +26,7 @@ import {
   parseCookieStoreId,
   showNotification,
   siteDataToBrowser,
-  SITEDATATYPES,
+  getSupportedSiteDataTypes,
 } from './Libs';
 import StoreUser from './StoreUser';
 
@@ -100,14 +100,20 @@ export default class ContextMenuEvents extends StoreUser {
       title: browser.i18n.getMessage('cleanupActionsBypass'),
     });
     // Clean all available site data for domain.
-    // SiteDataType (declare enum via Global.d.ts) somehow doesn't exist through the browser...
-    [...SITEDATATYPES, 'All', 'Cookies'].sort().forEach((sd) => {
-      ContextMenuEvents.menuCreate({
-        id: `${ContextMenuEvents.MenuID.MANUAL_CLEAN_SITEDATA}${sd}`,
-        parentId: ContextMenuEvents.MenuID.PARENT_CLEAN,
-        title: browser.i18n.getMessage(`manualCleanSiteData${sd}`),
+    // Only offer the types this browser can clean per site.
+    [
+      ...getSupportedSiteDataTypes(StoreUser.store.getState().cache),
+      'All',
+      'Cookies',
+    ]
+      .sort()
+      .forEach((sd) => {
+        ContextMenuEvents.menuCreate({
+          id: `${ContextMenuEvents.MenuID.MANUAL_CLEAN_SITEDATA}${sd}`,
+          parentId: ContextMenuEvents.MenuID.PARENT_CLEAN,
+          title: browser.i18n.getMessage(`manualCleanSiteData${sd}`),
+        });
       });
-    });
     // Separator
     ContextMenuEvents.menuCreate({
       type: 'separator',
@@ -399,6 +405,8 @@ export default class ContextMenuEvents extends StoreUser {
       switch (siteData) {
         case 'All':
         case SiteDataType.CACHE:
+        case SiteDataType.CACHESTORAGE:
+        case SiteDataType.FILESYSTEMS:
         case SiteDataType.INDEXEDDB:
         case SiteDataType.PLUGINDATA:
         case SiteDataType.SERVICEWORKERS:
@@ -406,6 +414,7 @@ export default class ContextMenuEvents extends StoreUser {
             clearSiteDataForThisDomain({
               siteData,
               hostname,
+              storeId: tab.cookieStoreId,
             }),
           );
           break;
@@ -824,7 +833,9 @@ export default class ContextMenuEvents extends StoreUser {
       return;
     }
     const payload = {
-      expression: localFileToRegex(input.trim()),
+      expression: input.trim().startsWith('file:')
+        ? input.trim()
+        : localFileToRegex(input.trim()),
       listType,
       storeId: parseCookieStoreId(
         getSetting(

@@ -1,22 +1,15 @@
-| CI | Security | Coverage | License |
-| :-: | :-: | :-: | :-: |
-| [![CI](https://github.com/median-dxz/Cookie-AutoDelete-MV3/actions/workflows/continuous-integration-workflow.yml/badge.svg?branch=main)](https://github.com/median-dxz/Cookie-AutoDelete-MV3/actions/workflows/continuous-integration-workflow.yml) | [![CodeQL](https://github.com/median-dxz/Cookie-AutoDelete-MV3/actions/workflows/codeql-analysis.yml/badge.svg?branch=main)](https://github.com/median-dxz/Cookie-AutoDelete-MV3/actions/workflows/codeql-analysis.yml) | ![Coverage](https://img.shields.io/badge/Coverage-Pending-lightgrey) | [![License: MIT](https://img.shields.io/github/license/median-dxz/Cookie-AutoDelete-MV3)](LICENSE) |
+# Site Data AutoDelete
 
-| Release | Platform | Chrome Web Store | Firefox |
-| :-: | :-: | :-: | :-: |
-| [![Release](https://img.shields.io/badge/Release-v4.0.0-blue)](https://github.com/median-dxz/Cookie-AutoDelete-MV3/releases) | ![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue) | [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-v4.0.0-blue)](https://chromewebstore.google.com/detail/cookie-autodelete-next-edition/ohcmnioddbjkcobbpdeomphnimindmgh) | ![Firefox](https://img.shields.io/badge/Firefox-Planned-lightgrey) |
+When you close a tab, this extension deletes the site's cookies and, if you
+turn it on, its other storage too: localStorage, IndexedDB, Cache Storage,
+file systems, service workers and the HTTP cache. Sites you trust stay on a
+whitelist (kept) or greylist (kept until the browser restarts).
 
-# Cookie AutoDelete Next Edition
-
-Control your cookies! This extension is inspired by [Self-Destructing Cookies](https://addons.mozilla.org/firefox/addon/self-destructing-cookies/). When a tab closes, any cookies not being used are automatically deleted. Prevent tracking by other cookies and add only the ones you trust. Easily import and export your cookie whitelist.
-
-Cookie AutoDelete Next Edition is an independently maintained community fork of [Cookie AutoDelete](https://github.com/Cookie-AutoDelete/Cookie-AutoDelete), distributed under the MIT License.
-
-Independent community-maintained fork; not affiliated with or endorsed by the original Cookie AutoDelete maintainers.
-
-> ## About This Fork
->
-> The main purpose of this fork is to **help migrate the original repository to Manifest V3 (Google Manifest v3) and adopt a more modern JavaScript build toolchain**, though reasonable feature requests and bug fixes will still be supported.
+It is a personal fork of [Cookie AutoDelete](https://github.com/Cookie-AutoDelete/Cookie-AutoDelete)
+by Kenny Do and contributors, built on the Manifest V3 port
+[Cookie-AutoDelete-MV3](https://github.com/median-dxz/Cookie-AutoDelete-MV3)
+by median-dxz, and is distributed under the MIT License. It is not affiliated
+with either project.
 
 ## Main features
 
@@ -26,7 +19,36 @@ Independent community-maintained fork; not affiliated with or endorsed by the or
 - Clear all cookies for a domain
 - Supports manual mode cleaning from the popup
 - Easily see the number of cookies for a site
-- Support for Container Tabs (Firefox 53+ only)
+- Support for Container Tabs (Firefox only)
+- Optionally deletes other site data of closed sites too (see below)
+
+### Site data cleanup
+
+Besides cookies, the extension can remove a closed site's other storage. Turn each type
+on under **Settings → Other Browsing Data Cleanup Options**; whitelisted and
+greylisted sites keep each type unless their expression options say otherwise.
+
+| Storage                                         | Chrome 120+ |   Firefox 140+    |
+| :---------------------------------------------- | :---------: | :---------------: |
+| Cookies (incl. partitioned)                     |      ✓      |         ✓         |
+| localStorage (and sessionStorage)               |      ✓      |  ✓ per container  |
+| IndexedDB                                       |      ✓      |  ✓ per container  |
+| Cache Storage (Cache API)                       |      ✓      |         —         |
+| File systems, incl. Origin Private File System  |      ✓      |         —         |
+| Service workers                                 |      ✓      | ✓ all containers¹ |
+| HTTP cache                                      |      ✓      | ✓ all containers¹ |
+| Third-party storage embedded in the closed site |      ✓      |         —         |
+
+¹ Firefox can only remove these for a site in every container at once, so CAD
+skips them while the site is still open in any container.
+
+Firefox's `browsingData` API has no per-site removal for the Cache API, OPFS or
+partitioned third-party storage, so those are left in place there. Neither
+browser lets extensions remove per-site Shared Storage, Private State Tokens,
+interest groups, media licenses, HSTS or permissions.
+
+Built and tested against Chrome 158 (end-to-end, see [`e2e/`](e2e/README.md))
+and Firefox 161 (manifest validated with `addons-linter`).
 
 ### Usage
 
@@ -36,46 +58,27 @@ Independent community-maintained fork; not affiliated with or endorsed by the or
 
 ## Installation
 
-> Please keep in mind that at this time only Mozilla Firefox and Google Chrome (as well as its development branches e.g. Developer Edition, Canary) will be supported.
->
-> Microsoft Edge Chromium will be considered partially official as it is using the same code as Google Chrome for now.
->
-> While you may be able to install this extension on other browsers (i.e. Varations of Edge, Chrome, Firefox, Android), there will be no official support from the authors and maintainers through Github Discussions and/or Issues.
+- **Chrome:** unzip `Site-Data-AutoDelete_<version>_Chrome.zip` into a folder, open
+  `chrome://extensions`, turn on Developer mode and choose **Load unpacked**.
+  To update, replace the folder's contents (or use another folder) and click
+  **Reload**; the extension ID and settings stay the same.
+- **Firefox:** the build is unsigned. Load it as a temporary add-on from
+  `about:debugging`, or install it permanently in Developer Edition/Nightly
+  with `xpinstall.signatures.required` set to `false`, or sign it on AMO under
+  your own ID (see below).
 
-### via Chrome Web Store (Recommended for Chrome 🌟)
+Translations: English and Russian.
 
-- [Chrome Web Store](https://chromewebstore.google.com/detail/ohcmnioddbjkcobbpdeomphnimindmgh) (Unlisted)
+## Development
 
-### via Self Installation
-
-- [Github Releases](https://github.com/median-dxz/Cookie-AutoDelete-MV3/releases)
-
-## Contributing
-
-## Support
-
-Report bugs, ask for support, or suggest features through the [issue forms](https://github.com/median-dxz/Cookie-AutoDelete-MV3/issues/new/choose). See [SUPPORT.md](SUPPORT.md) for the information to include.
-
-Do not report security vulnerabilities in a public issue; see [SECURITY.md](SECURITY.md).
-
-### Internationalization (i18n)
-
-~~[Translate Cookie AutoDelete in your language or help fix a translation on Crowdin!](https://crowdin.com/project/cookie-autodelete)~~
-
-Some translations were taken from Machine Translations - if you believe there is a better translation for them, please submit an updated translation and raise an issue through CrowdIn.
-
-Since the original Crowdin setup isn't really maintained at the moment, it's probably best to just submit PRs modifying the locale files directly for now.
-
-### Contributing code
-
-If there are any bugs that only a certain browser has, and you have the fix for it, feel free to submit a PR for it, as long as it does not affect the functionality to other browsers. The easiest is to wrap your bugfix with check for that browser.
-
-#### Requirements
+### Requirements
 
 - Node.js `^22.13.0` or `>=24`
 - npm 10 or later
 
-#### Development
+### Building
+
+The icons in `extension/icons` are generated from the SVGs in `tools/icons/generate.py` (needs `rsvg-convert`): `python3 tools/icons/generate.py`.
 
 Install dependencies, then start the development server for the target browser:
 
@@ -109,6 +112,14 @@ npm run lint
 | Compile and package              | `npm run build:chrome`   | `npm run build:firefox`   |
 
 `npm run build` builds both browsers. Unpacked builds are written to `/dist`; ZIP artifacts are written to `/builds`. Firefox ZIPs are unsigned test artifacts.
+
+The Firefox build keeps the original add-on ID (`CookieAutoDelete@kennydo.com`), so it can take over an installed Cookie AutoDelete and its settings. Release Firefox only installs signed add-ons, and AMO will not sign that ID for anyone but its owner, so to sign your own copy (for example as an unlisted add-on) build it with your own ID:
+
+```shell
+GECKO_ID=cad-ne@example.org npm run build:firefox
+```
+
+The Chrome build's ID is pinned by the public `key` in `manifest.json` to `bbnlkbmiapeafcefjamdpopkimfnmfnf`, whichever folder it is loaded from, so updates keep their settings. The matching private key is not in the repository; it is only needed to pack a `.crx` with the same ID. The Firefox build drops the `key` field.
 
 ## Documentation
 

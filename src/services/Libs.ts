@@ -31,12 +31,52 @@ import { browserDetect } from '../utils/BrowserDetect';
 
 /* --- CONSTANTS --- */
 export const CADCOOKIENAME = 'CookieAutoDeleteBrowsingDataCleanup';
+/**
+ * Every site data type CAD knows about, including PluginData, which is kept
+ * only so that old settings, expressions and activity logs still load.
+ * Use getSupportedSiteDataTypes() for what the running browser can clean.
+ */
 export const SITEDATATYPES = [
   SiteDataType.CACHE,
+  SiteDataType.CACHESTORAGE,
+  SiteDataType.FILESYSTEMS,
   SiteDataType.INDEXEDDB,
   SiteDataType.LOCALSTORAGE,
   SiteDataType.PLUGINDATA,
   SiteDataType.SERVICEWORKERS,
+];
+
+/**
+ * Types that chrome.browsingData can remove per origin. Chromium also removes
+ * third-party (partitioned) storage embedded under the given origins.
+ */
+const CHROMIUM_SITEDATATYPES = [
+  SiteDataType.CACHE,
+  SiteDataType.CACHESTORAGE,
+  SiteDataType.FILESYSTEMS,
+  SiteDataType.INDEXEDDB,
+  SiteDataType.LOCALSTORAGE,
+  SiteDataType.SERVICEWORKERS,
+];
+
+/**
+ * Types that Firefox's browsingData can remove per hostname. Firefox has no
+ * per-site removal for the Cache API or the Origin Private File System.
+ */
+const FIREFOX_SITEDATATYPES = [
+  SiteDataType.CACHE,
+  SiteDataType.INDEXEDDB,
+  SiteDataType.LOCALSTORAGE,
+  SiteDataType.SERVICEWORKERS,
+];
+
+/**
+ * Types that Firefox can limit to one cookieStoreId (container). The others
+ * are removed for the hostname in every container at once.
+ */
+export const FIREFOX_STOREID_SCOPED_SITEDATATYPES = [
+  SiteDataType.INDEXEDDB,
+  SiteDataType.LOCALSTORAGE,
 ];
 
 /* --- FUNCTIONS --- */
@@ -416,6 +456,14 @@ export const getMatchedExpressions = (
   }
   return expressions.filter((expression) => {
     const exp = expression.expression;
+    const isRegExp = exp.startsWith('/') && exp.endsWith('/');
+    if (
+      !search &&
+      !isRegExp &&
+      (exp.startsWith('file:') || input.startsWith('file:'))
+    ) {
+      return matchFileExpression(exp, input);
+    }
     if (iip) {
       const ipResult = matchIPInExpression(exp, iip);
       if (ipResult !== undefined) return ipResult;
@@ -588,6 +636,41 @@ export const isFirstPartyIsolate = async (): Promise<boolean> => {
       // Error usually if firstPartyIsolate is enabled as it requires firstPartyDomain Property.
       return Promise.resolve(e.message.indexOf('firstPartyDomain') !== -1);
     });
+};
+
+/**
+ * Reads a local file expression as a plain path. Older versions stored paths
+ * regex-escaped (e.g. `expense\\-tracker`), so escapes are undone, and a
+ * trailing slash is dropped.
+ */
+const normalizeFilePath = (path: string): string =>
+  path.trim().replace(/\\(.)/g, '$1').replace(/\/+$/, '');
+
+/**
+ * Tests a local file (file://) expression against a local file "hostname",
+ * which CAD takes to be the file's directory (see getHostname).
+ * The expression may name that directory, a parent directory, or a file in
+ * it, and may use * as a wildcard. Regular expressions (/.../) are handled
+ * by the caller. A file expression never matches a web hostname.
+ */
+export const matchFileExpression = (exp: string, input: string): boolean => {
+  if (!exp.startsWith('file:') || !input.startsWith('file:')) return false;
+  const dir = normalizeFilePath(input);
+  const path = normalizeFilePath(exp);
+  if (path.includes('*')) {
+    const re = new RegExp(
+      `^${path
+        .split('*')
+        .map((part) => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        .join('.*')}(/.*)?$`,
+    );
+    return re.test(dir);
+  }
+  return (
+    dir === path ||
+    dir.startsWith(`${path}/`) ||
+    path.slice(0, path.lastIndexOf('/')) === dir
+  );
 };
 
 /*
@@ -827,6 +910,53 @@ export const showNotification = (
 export const siteDataToBrowser = (siteData: SiteDataType): string =>
   `${siteData[0].toLowerCase()}${siteData.slice(1)}`;
 
+/** The setting that enables automatic cleanup of a site data type. */
+export const siteDataSettingID = (siteData: SiteDataType): SettingID =>
+  `${siteDataToBrowser(siteData)}Cleanup` as SettingID;
+
+/** True for browsers whose browsingData API takes origins rather than hostnames. */
+export const usesOriginsForSiteData = (bName?: string): boolean =>
+  bName === BrowserName.Chrome || bName === BrowserName.Opera;
+
+/** Site data types that the given browser can clean per site. */
+export const getSiteDataTypesForBrowser = (
+  bName?: string,
+  platformOs?: string,
+): SiteDataType[] => {
+  if (usesOriginsForSiteData(bName)) return [...CHROMIUM_SITEDATATYPES];
+  if (bName === BrowserName.Firefox && platformOs !== 'android') {
+    return [...FIREFOX_SITEDATATYPES];
+  }
+  return [];
+};
+
+/** Site data types that the running browser can clean per site. */
+export const getSupportedSiteDataTypes = (cache: CacheMap): SiteDataType[] =>
+  getSiteDataTypesForBrowser(
+    (cache.browserDetect as string | undefined) ?? browserDetect(),
+    cache.platformOs as string | undefined,
+  );
+
+export const isSiteDataTypeSupported = (
+  cache: CacheMap,
+  siteData: SiteDataType,
+): boolean => getSupportedSiteDataTypes(cache).includes(siteData);
+
+/**
+ * Map the cookie store IDs CAD uses internally to ones Firefox's
+ * browsingData API accepts.
+ */
+export const toFirefoxCookieStoreId = (storeId: string): string => {
+  switch (storeId) {
+    case 'default':
+      return 'firefox-default';
+    case 'private':
+      return 'firefox-private';
+    default:
+      return storeId;
+  }
+};
+
 /**
  * Sleep execution for ms.
  * Ensures no 0 second setTimeout otherwise side effects.
@@ -912,8 +1042,8 @@ export const validateExpressionDomain = (input: string): string => {
       return browser.i18n.getMessage('inputErrorComma');
     }
   }
-  if (inputTrim.indexOf(' ') !== -1) {
-    // no spaces allowed in hostnames or RegExp.
+  if (inputTrim.indexOf(' ') !== -1 && !inputTrim.startsWith('file:')) {
+    // no spaces allowed in hostnames or RegExp (local file paths may have them).
     return browser.i18n.getMessage('inputErrorSpace');
   }
   return '';

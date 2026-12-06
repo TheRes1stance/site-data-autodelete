@@ -68,7 +68,7 @@
     "description": "WARNING: Upon enabling any of the following site data cleanup options, ALL existing data for that type will be cleared. Found in CAD Settings"
   },
   "cacheCleanupText": {
-    "message": "Enable Cache Cleanup (Firefox 78+, Chrome 74+)",
+    "message": "Enable Cache Cleanup",
     "description": "Enable Cache Cleanup (Firefox 78+, Chrome 74+). Found in CAD Settings."
   },
   "cacheText": {
@@ -116,8 +116,8 @@
     "description": "Click on the Console Tab. Found after enabling debug mode."
   },
   "containerSiteDataWarning": {
-    "message": "WARNING: Enabling Container Tabs with any of the additional browsing data cleanups above may cause unwanted side effects due to browser API limitations. Site data types, with the exception of cookies, will be cleared by hostname for ALL containers.",
-    "description": "WARNING: Enabling Container Tabs with any of the additional browsing data cleanups above may cause unwanted side effects due to browser API limitations. Site data types, with the exception of cookies, will be cleared by hostname for ALL containers. Found in CAD Settings."
+    "message": "Note for Container Tabs: cookies, localStorage and IndexedDB are cleaned only in the container whose tab was closed. Firefox can only remove the HTTP cache and service workers for a site in every container at once, so CAD skips those while the site is still open in any container.",
+    "description": "Note for Container Tabs: cookies, localStorage and IndexedDB are cleaned only in the container whose tab was closed. Firefox can only remove the HTTP cache and service workers for a site in every container at once, so CAD skips those while the site is still open in any container. Found in CAD Settings."
   },
   "contextMenusParentClean": {
     "message": "Manual Cleaning Menu",
@@ -175,10 +175,6 @@
     "message": "Contribute",
     "description": "Contribute"
   },
-  "contributorsText": {
-    "message": "Contributors",
-    "description": "Contributors"
-  },
   "cookiesText": {
     "message": "Cookies",
     "description": "Cookies. Primarily used in popup via alternate clean action dropdown."
@@ -196,11 +192,11 @@
     "description": "Run cleanup now, exclude domains from open tabs. This is shown on mouseover on the button."
   },
   "copyDebugSettingText": {
-    "message": "Your current settings.  If necessary, copy and paste this into the GitHub Issue.",
+    "message": "Your current settings, for reporting a problem.",
     "description": "Your current settings.  If necessary, copy and paste this into the GitHub Issue."
   },
   "copyDebugSystemText": {
-    "message": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue.",
+    "message": "Your system information, for reporting a problem.",
     "description": "Your System Info.  Copy and paste into the relevant section of the GitHub Issue."
   },
   "copyFailedText": {
@@ -257,10 +253,6 @@
     "message": "Toggle to disable automatic cleanup (manual mode)",
     "description": "Toggle to disable automatic cleanup (manual mode)"
   },
-  "documentationText": {
-    "message": "Documentation",
-    "description": "Documentation"
-  },
   "domainExpressionsText": {
     "message": "Domain Expression",
     "description": "Domain Expression"
@@ -293,10 +285,6 @@
     "message": "Enable Greylist Cleanup on Browser Restart",
     "description": "Enable Greylist Cleanup on Browser Restart"
   },
-  "enableNewVersionPopup": {
-    "message": "Enable Popup when New Version is Released",
-    "description": "Enable Popup when New Version is Released"
-  },
   "errorText": {
     "message": "Error!",
     "description": "Error!"
@@ -314,16 +302,12 @@
     "description": "A timestamp will be appended to the filename on export."
   },
   "extensionDescription": {
-    "message": "Control your cookies! Automatically delete unwanted cookies from closed tabs while keeping the ones you want.",
+    "message": "Deletes cookies and other site data when you close a site’s tabs, except for sites you choose to keep.",
     "description": "Control your cookies! Automatically delete unwanted cookies from closed tabs while keeping the ones you want."
   },
   "extensionName": {
-    "message": "Cookie AutoDelete Next Edition",
+    "message": "Site Data AutoDelete",
     "description": "Name of the extension."
-  },
-  "faqText": {
-    "message": "Frequently Asked Questions, Common issues and solutions",
-    "description": "Frequently Asked Questions, Common issues and solutions"
   },
   "filterDebugMode": {
     "message": "To see only debug outputs by this extension, filter output by the following line:",
@@ -410,7 +394,7 @@
     }
   },
   "indexedDBCleanupText": {
-    "message": "Enable IndexedDB Cleanup (Firefox 77+, Chrome 74+)",
+    "message": "Enable IndexedDB Cleanup",
     "description": "Enable IndexedDB Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
   },
   "indexedDBText": {
@@ -526,7 +510,7 @@
     "description": "List Type"
   },
   "localStorageCleanupText": {
-    "message": "Enable LocalStorage Cleanup (Firefox 58+, Chrome 74+)",
+    "message": "Enable LocalStorage Cleanup",
     "description": "Enable LocalStorage Cleanup (Firefox 58+, Chrome 74+). Found in CAD Settings."
   },
   "localStorageText": {
@@ -773,10 +757,6 @@
     "message": "Show Notification After Automatic Cleanup",
     "description": "Show Notification After Automatic Cleanup. Found in settings."
   },
-  "oldReleasesText": {
-    "message": "Older release notes can be viewed online at",
-    "description": "Older release notes can be viewed online at"
-  },
   "openDebugMode": {
     "message": "To view the debug outputs, open a new tab and visit",
     "description": "To view the debug outputs, open a new tab and visit"
@@ -921,10 +901,6 @@
     "message": "or in any open tabs",
     "description": "[Clean because of sub.google.com is not in the White or Grey lists] or in any open tabs"
   },
-  "releaseNotesText": {
-    "message": "Release Notes",
-    "description": "Release Notes"
-  },
   "removeActivityLogEntryText": {
     "message": "Remove Log Entry",
     "description": "Remove Log Entry. Shown in summary activity log for individual log removal."
@@ -973,10 +949,6 @@
       }
     }
   },
-  "reportIssuesText": {
-    "message": "Report issues and suggest features",
-    "description": "Report issues and suggest features"
-  },
   "resetCookieCounterText": {
     "message": "Reset Cookie Counters",
     "description": "Reset Cookie Counters. Button in Welcome Page."
@@ -989,16 +961,6 @@
     "message": "Restore",
     "description": "Restore. Restores cookies that was cleaned up by this extension. Found in Activity Log entries."
   },
-  "reviewLinkMessage": {
-    "message": "Thanks for trying out $cadTitle$. If you liked it, then please give a review.",
-    "description": "Thanks for trying out Cookie AutoDelete. If you liked it, then please give a review.",
-    "placeholders": {
-      "cadTitle": {
-        "content": "$1",
-        "example": "Cookie AutoDelete"
-      }
-    }
-  },
   "saveExpressionText": {
     "message": "Save expression",
     "description": "Save expression"
@@ -1008,7 +970,7 @@
     "description": "second(s)"
   },
   "serviceWorkersCleanupText": {
-    "message": "Enable Service Workers Cleanup (Firefox 77+, Chrome 74+)",
+    "message": "Enable Service Workers Cleanup",
     "description": "Enable Service Workers Cleanup (Firefox 77+, Chrome 74+). Found in CAD Settings."
   },
   "serviceWorkersText": {
@@ -1036,14 +998,8 @@
     "description": "Other Browsing Data Cleanup Options"
   },
   "settingsText": {
-    "message": "$CAD$ Settings",
-    "description": "$CAD$ Settings",
-    "placeholders": {
-      "CAD": {
-        "content": "CAD",
-        "example": "CAD - Short form of Cookie AutoDelete"
-      }
-    }
+    "message": "Settings",
+    "description": "$CAD$ Settings"
   },
   "showNumberOfCookiesInIconText": {
     "message": "Show Number of Cookies for that Domain over the Icon",
@@ -1094,46 +1050,8 @@
     "description": "Toggle to whitelist"
   },
   "versionNumberText": {
-    "message": "$CAD$ version",
-    "description": "$CAD$ version 3.2.1. The actual number is formatted differently and will be right below this text.",
-    "placeholders": {
-      "CAD": {
-        "content": "$1",
-        "example": "CAD or Cookie AutoDelete"
-      }
-    }
-  },
-  "versionText": {
-    "message": "$browser$ version",
-    "description": "Firefox version",
-    "placeholders": {
-      "browser": {
-        "content": "$1",
-        "example": "Firefox"
-      }
-    }
-  },
-  "welcomeMessage": {
-    "message": "Hi there! During this session, $cadTitle$ has deleted $sessionDeleted$ cookies and in total $totalDeleted$ cookies.",
-    "description": "Hi there! During this session, Cookie AutoDelete has deleted 123 cookies and in total 456 cookies.",
-    "placeholders": {
-      "cadTitle": {
-        "content": "$1",
-        "example": "Cookie AutoDelete"
-      },
-      "sessionDeleted": {
-        "content": "$2",
-        "example": "123"
-      },
-      "totalDeleted": {
-        "content": "$3",
-        "example": "456"
-      }
-    }
-  },
-  "welcomeText": {
-    "message": "Welcome",
-    "description": "Welcome"
+    "message": "Version",
+    "description": "$CAD$ version 3.2.1. The actual number is formatted differently and will be right below this text."
   },
   "expressionListText": {
     "message": "List of Expressions",
@@ -1142,5 +1060,219 @@
   "whiteListWordText": {
     "message": "Whitelist",
     "description": "Whitelist"
+  },
+  "cacheStorageCleanupText": {
+    "message": "Enable Cache Storage Cleanup (Cache API, Chromium only)",
+    "description": "Enable Cache Storage Cleanup. Found in CAD Settings."
+  },
+  "cacheStorageText": {
+    "message": "Cache Storage",
+    "description": "Cache Storage (the Cache API used by service workers). Primarily used in notifications."
+  },
+  "keepCacheStorageText": {
+    "message": "Keep Cache Storage",
+    "description": "Keep Cache Storage. Found in Expression Options. For Whitelist entries."
+  },
+  "keepCacheStorageGreyText": {
+    "message": "Keep Cache Storage until restart",
+    "description": "Keep Cache Storage until restart. Found in Expression Options. For Greylist entries."
+  },
+  "manualCleanSiteDataCacheStorage": {
+    "message": "Clean Cache Storage for this domain",
+    "description": "Clean Cache Storage for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataCacheStorageDomain": {
+    "message": "Clear all Cache Storage for $domain$",
+    "description": "Clear all Cache Storage for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "fileSystemsCleanupText": {
+    "message": "Enable File System Cleanup (incl. Origin Private File System, Chromium only)",
+    "description": "Enable File System Cleanup. Found in CAD Settings."
+  },
+  "fileSystemsText": {
+    "message": "File Systems",
+    "description": "File Systems (including the Origin Private File System). Primarily used in notifications."
+  },
+  "keepFileSystemsText": {
+    "message": "Keep File Systems",
+    "description": "Keep File Systems. Found in Expression Options. For Whitelist entries."
+  },
+  "keepFileSystemsGreyText": {
+    "message": "Keep File Systems until restart",
+    "description": "Keep File Systems until restart. Found in Expression Options. For Greylist entries."
+  },
+  "manualCleanSiteDataFileSystems": {
+    "message": "Clean File Systems for this domain",
+    "description": "Clean File Systems for this domain. Found in Popup clean dropdown menu."
+  },
+  "manualCleanSiteDataFileSystemsDomain": {
+    "message": "Clear all File Systems for $domain$",
+    "description": "Clear all File Systems for $domain$. Found in Popup clean dropdown menu as mouseover.",
+    "placeholders": {
+      "domain": {
+        "content": "$1",
+        "example": "example.com"
+      }
+    }
+  },
+  "themeText": {
+    "message": "Theme",
+    "description": "Colour theme of the popup and settings. Found in CAD Settings."
+  },
+  "themeSystemText": {
+    "message": "System",
+    "description": "Theme follows the operating system."
+  },
+  "themeLightText": {
+    "message": "Light",
+    "description": "Light theme."
+  },
+  "themeDarkText": {
+    "message": "Dark",
+    "description": "Dark theme."
+  },
+  "popupAutoCleanText": {
+    "message": "Auto-clean",
+    "description": "Label of the automatic cleaning switch in the popup."
+  },
+  "popupNotificationsText": {
+    "message": "Notifications",
+    "description": "Label of the notifications switch in the popup."
+  },
+  "cleanupStatsText": {
+    "message": "Cookies deleted this session: $session$, in total: $total$.",
+    "description": "Cookie counters on the About page.",
+    "placeholders": {
+      "session": {
+        "content": "$1",
+        "example": "12"
+      },
+      "total": {
+        "content": "$2",
+        "example": "340"
+      }
+    }
+  },
+  "aboutCreditsText": {
+    "message": "Based on Cookie AutoDelete by Kenny Do and contributors, and its Manifest V3 port by median-dxz. MIT License.",
+    "description": "Credits on the About page."
+  },
+  "helpActiveMode": {
+    "message": "When on, sites are cleaned automatically: after their last tab closes (after the delay below), when you leave them in the same tab if that option is on, and at browser start for greylisted and unlisted sites. When off, use the Clean buttons in the popup.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpCleanDelay": {
+    "message": "How many seconds to wait after a tab closes before cleaning, so you can reopen a tab closed by mistake. From 1 second.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpCleanDiscarded": {
+    "message": "Also clean sites whose tabs the browser has unloaded from memory. Such a tab stays in the tab bar and reloads when you open it. When off, unloaded tabs count as open.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpDomainChange": {
+    "message": "Also clean a site when you go from it to another site in the same tab, not only when the tab closes. This can break sign-ins that pass through another site (for example youtube.com → google.com → youtube.com); a longer delay or greylisting those sites helps.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpGreylistRestart": {
+    "message": "At browser start, clean greylisted sites along with unlisted ones. When off, the greylist works like the whitelist. In Firefox this is skipped if a tab shows about:sessionrestore.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpOpenTabsStartup": {
+    "message": "At browser start, also clean sites in tabs restored from the last session, such as pinned tabs. A restored tab may load before the cleanup; reload it after a few seconds if the site still remembers you.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpExpiredCookies": {
+    "message": "Delete cookies whose expiry date has passed. Browsers no longer send them to sites but may keep them on disk.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpDefaultExpressions": {
+    "message": "New list entries copy their options from the special entries _Default:WHITE and _Default:GREY. Create them with “Create Default Expression Options” under List of Expressions and change their checkboxes. Without them, new entries keep everything.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpSiteDataEmptyOnEnable": {
+    "message": "When you turn on a type below, delete that type of data for all sites at once, whitelisted ones included, to start clean. When off, data that already exists is only removed after its site is opened and closed again.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpSiteDataCache": {
+    "message": "HTTP cache: saved copies of pages, scripts and images. Clearing it makes the next visit load slower. Firefox removes it for a site in every container at once, so it is skipped while the site is open in any container.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpSiteDataCacheStorage": {
+    "message": "Cache API storage, used by service workers and offline web apps (PWAs). Chrome only: Firefox cannot remove it for a single site.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpSiteDataFileSystems": {
+    "message": "Files that sites keep in the browser's sandboxed file systems, including the Origin Private File System (OPFS). Chrome only.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpSiteDataIndexedDB": {
+    "message": "The database sites use for larger data, offline content and app state. In Firefox only the container of the closed tab is cleaned.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpSiteDataLocalStorage": {
+    "message": "Small key–value data where many sites keep settings and sign-in tokens; sessionStorage is removed with it. In Firefox only the container of the closed tab is cleaned.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpSiteDataServiceWorkers": {
+    "message": "Background scripts that let sites work offline and receive push messages. Firefox removes them for a site in every container at once, so they are skipped while the site is open in any container.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpContainers": {
+    "message": "Firefox only. Keep a separate whitelist and greylist for each container. When off, only tabs without a container are cleaned.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpContainersAutoRemove": {
+    "message": "Firefox only. When you delete a container, delete its lists too. Lists of containers deleted earlier stay.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpStatLogging": {
+    "message": "Keep the Cleanup Log (what was deleted or kept, and why) and the counter of deleted cookies on the About page. Handy for checking your lists.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpCookieCountIcon": {
+    "message": "Show how many cookies the current site has on the toolbar icon.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpKeepDefaultIcon": {
+    "message": "When off, the toolbar icon changes with the current site's list (whitelist, greylist or not listed). When on, it stays the same. Works only with the cookie count above on. The icon turns grey while automatic cleaning is off.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpNotifyAuto": {
+    "message": "Show a notification listing what was deleted after automatic cleaning and after the popup's Clean button. You can also switch this in the popup.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpNotifyManual": {
+    "message": "Show a notification after the other manual actions, such as “Clean Cache for this domain”.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpNotifyDuration": {
+    "message": "How long notifications stay on screen, from 1 to 10 seconds.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpSizePopup": {
+    "message": "Font size of the popup, 10–24 px.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpSizeSetting": {
+    "message": "Font size of these settings pages, 10–24 px. Reload the page after changing it.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpContextMenus": {
+    "message": "Add the extension's actions to the right-click menu of pages, links, selected text and the toolbar icon. Selected text can hold several sites separated by commas.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpDebugMode": {
+    "message": "Write extra details to the extension's background console. The log can include sites you visited, so check it before sharing.",
+    "description": "Help text shown when hovering the ? next to a setting."
+  },
+  "helpExpressions": {
+    "message": "example.com — the site and www.example.com\n*.example.com — the site and all its subdomains\n* — any text: gi*b.com matches github.com and gitlab.com; * alone matches every site\n/google\\.(ca|com)/ — a regular expression\nfile:///Users/me/app — local files in that folder\nSeparate several entries with commas.",
+    "description": "Help text shown when hovering the ? next to a setting."
   }
 }

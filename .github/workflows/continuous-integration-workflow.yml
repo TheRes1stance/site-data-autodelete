@@ -125,11 +125,11 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: firefox-build
-          path: builds/Cookie-AutoDelete-Next-Edition_*_Firefox-unsigned.zip
+          path: builds/Site-Data-AutoDelete_*_Firefox-unsigned.zip
           if-no-files-found: error
       - name: Upload Artifact for Google Chrome Build
         uses: actions/upload-artifact@v7
         with:
           name: chrome-build
-          path: builds/Cookie-AutoDelete-Next-Edition_*_Chrome.zip
+          path: builds/Site-Data-AutoDelete_*_Chrome.zip
           if-no-files-found: error

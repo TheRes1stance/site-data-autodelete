@@ -50,6 +50,10 @@ import {
   undefinedIsTrue,
   validateExpressionDomain,
   waitUntil,
+  getSiteDataTypesForBrowser,
+  matchFileExpression,
+  siteDataSettingID,
+  toFirefoxCookieStoreId,
 } from '../../src/services/Libs';
 import {
   BrowserName,
@@ -1747,6 +1751,104 @@ describe('Library Functions', () => {
       const r = validateExpressionDomain('/[Rr]eg[Ee]xp.com/');
       expect(global.browser.i18n.getMessage).not.toHaveBeenCalled();
       expect(r).toEqual('');
+    });
+  });
+
+  describe('site data type helpers', () => {
+    it('should list the per-site types each browser can clean', () => {
+      expect(getSiteDataTypesForBrowser(BrowserName.Chrome)).toEqual([
+        SiteDataType.CACHE,
+        SiteDataType.CACHESTORAGE,
+        SiteDataType.FILESYSTEMS,
+        SiteDataType.INDEXEDDB,
+        SiteDataType.LOCALSTORAGE,
+        SiteDataType.SERVICEWORKERS,
+      ]);
+      expect(getSiteDataTypesForBrowser(BrowserName.Firefox, 'linux')).toEqual([
+        SiteDataType.CACHE,
+        SiteDataType.INDEXEDDB,
+        SiteDataType.LOCALSTORAGE,
+        SiteDataType.SERVICEWORKERS,
+      ]);
+      expect(
+        getSiteDataTypesForBrowser(BrowserName.Firefox, 'android'),
+      ).toEqual([]);
+      expect(getSiteDataTypesForBrowser(BrowserName.Safari)).toEqual([]);
+    });
+
+    it('should map site data types to their settings', () => {
+      expect(siteDataSettingID(SiteDataType.CACHESTORAGE)).toBe(
+        SettingID.CLEANUP_CACHESTORAGE,
+      );
+      expect(siteDataSettingID(SiteDataType.FILESYSTEMS)).toBe(
+        SettingID.CLEANUP_FILESYSTEMS,
+      );
+      expect(siteDataSettingID(SiteDataType.INDEXEDDB)).toBe(
+        SettingID.CLEANUP_INDEXEDDB,
+      );
+    });
+
+    it('should map internal store ids to Firefox cookieStoreIds', () => {
+      expect(toFirefoxCookieStoreId('default')).toBe('firefox-default');
+      expect(toFirefoxCookieStoreId('private')).toBe('firefox-private');
+      expect(toFirefoxCookieStoreId('firefox-container-3')).toBe(
+        'firefox-container-3',
+      );
+    });
+  });
+
+  describe('local file expressions', () => {
+    const url =
+      'file:///Users/x/Documents/Projects/vibecode/expense-tracker/build/expense-tracker.html';
+    const dir = getHostname(url);
+    const lists = (expression: string) => ({
+      default: [
+        { expression, id: '1', listType: ListType.WHITE, storeId: 'default' },
+      ],
+    });
+
+    it.each([
+      ['the directory the popup adds', dir],
+      ['the full file URL', url],
+      ['a parent directory', 'file:///Users/x/Documents/Projects'],
+      ['a trailing slash', `${dir}/`],
+      ['an old regex-escaped popup entry', localFileToRegex(dir)],
+      ['a wildcard', 'file:///Users/x/*/expense-tracker/*'],
+    ])('should match %s', (_name, expression) => {
+      expect(
+        getMatchedExpressions(lists(expression), 'default', dir),
+      ).toHaveLength(1);
+    });
+
+    it.each([
+      ['a sibling directory', 'file:///Users/x/Documents/Projects/other'],
+      ['a directory with a shared prefix', `${dir}-old`],
+      ['a web hostname', 'build'],
+    ])('should not match %s', (_name, expression) => {
+      expect(
+        getMatchedExpressions(lists(expression), 'default', dir),
+      ).toHaveLength(0);
+    });
+
+    it('should still match file paths with regular expressions', () => {
+      expect(
+        getMatchedExpressions(
+          lists('/^file:.*expense-tracker/'),
+          'default',
+          dir,
+        ),
+      ).toHaveLength(1);
+    });
+
+    it('should not match a file expression against a website', () => {
+      expect(matchFileExpression(dir, 'example.com')).toBe(false);
+    });
+
+    it('should accept file paths with spaces', () => {
+      expect(validateExpressionDomain('file:///Users/x/My Projects/app')).toBe(
+        '',
+      );
+      expect(validateExpressionDomain('my site.com')).not.toBe('');
     });
   });
 });

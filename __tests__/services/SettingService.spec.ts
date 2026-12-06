@@ -22,7 +22,8 @@ import StoreUser from '../../src/services/StoreUser';
 import ContextMenuEvents from '../../src/services/ContextMenuEvents';
 import { updateSetting, resetSettings } from '../../src/redux/SettingsSlice';
 import { State, configureWrapStore } from '../../src/redux/Store';
-import { SettingID } from '../../src/typings/Enums';
+import { BrowserName, SettingID } from '../../src/typings/Enums';
+import { addCache } from '../../src/redux/CacheSlice';
 
 import { initialState } from '../__mock__/initialState';
 
@@ -33,6 +34,9 @@ const store: Store<State> = configureWrapStore(initialState);
 StoreUser.init(store);
 
 class TestStore extends StoreUser {
+  public static addCache(payload: { key: string; value: unknown }) {
+    StoreUser.store.dispatch(addCache(payload));
+  }
   public static changeSetting(
     name: SettingID,
     value: string | boolean | number,
@@ -153,6 +157,7 @@ describe('SettingService', () => {
       expect(global.browser.browsingData.remove).not.toHaveBeenCalled();
     });
     it('should clean that site data if it was recently enabled', async () => {
+      TestStore.addCache({ key: 'browserDetect', value: BrowserName.Firefox });
       TestStore.changeSetting(SettingID.CLEANUP_CACHE, true);
       await SettingService.onSettingsChange();
       expect(global.browser.browsingData.remove).toHaveBeenCalledTimes(1);

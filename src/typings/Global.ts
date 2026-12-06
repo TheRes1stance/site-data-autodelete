@@ -42,10 +42,6 @@ export type Setting = Readonly<{
   value: boolean | number | string;
 }>;
 
-export interface ReleaseNote {
-  readonly version: string;
-  readonly notes: string[];
-}
 
 export type CookieCountMsg = Readonly<{
   popupHostname?: string;

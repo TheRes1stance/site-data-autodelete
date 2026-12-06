@@ -369,9 +369,6 @@ browser.runtime.onInstalled.addListener(
         if (convertVersionToNumber(details.previousVersion) < 300) {
           store.dispatch(resetCookieDeletedCounter());
         }
-        if (getSetting(store.getState(), SettingID.ENABLE_NEW_POPUP)) {
-          await browser.runtime.openOptionsPage();
-        }
 
         break;
       default:

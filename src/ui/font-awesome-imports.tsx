@@ -7,6 +7,9 @@ import { faQuestionCircle } from '@fortawesome/free-regular-svg-icons/faQuestion
 import { faSquare } from '@fortawesome/free-regular-svg-icons/faSquare';
 import { faBan } from '@fortawesome/free-solid-svg-icons/faBan';
 import { faBars } from '@fortawesome/free-solid-svg-icons/faBars';
+import { faCircleHalfStroke } from '@fortawesome/free-solid-svg-icons/faCircleHalfStroke';
+import { faMoon } from '@fortawesome/free-solid-svg-icons/faMoon';
+import { faSun } from '@fortawesome/free-solid-svg-icons/faSun';
 import { faBell } from '@fortawesome/free-solid-svg-icons/faBell';
 import { faBellSlash } from '@fortawesome/free-solid-svg-icons/faBellSlash';
 import { faCog } from '@fortawesome/free-solid-svg-icons/faCog';
@@ -32,6 +35,9 @@ export default (): void => {
     faBan,
     faBars,
     faBell,
+    faCircleHalfStroke,
+    faMoon,
+    faSun,
     faBellSlash,
     faCog,
     faCopy,

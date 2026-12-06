@@ -14,6 +14,7 @@ import * as React from 'react';
 import { connect } from 'react-redux';
 import { cadLog, isFirefox } from '../../../services/Libs';
 import IconButton from '../../common_components/IconButton';
+import CleanupStats from './CleanupStats';
 import { BrowserName, SettingID } from '../../../typings/Enums';
 import type { CacheMap, MapToSettingObject } from '../../../typings/Global';
 import browser from 'webextension-polyfill';
@@ -56,6 +57,8 @@ const settingOrder = [
   SettingID.CLEAN_EXPIRED,
   SettingID.SITEDATA_EMPTY_ON_ENABLE,
   SettingID.CLEANUP_CACHE,
+  SettingID.CLEANUP_CACHESTORAGE,
+  SettingID.CLEANUP_FILESYSTEMS,
   SettingID.CLEANUP_INDEXEDDB,
   SettingID.CLEANUP_LOCALSTORAGE,
   SettingID.CLEANUP_PLUGINDATA,
@@ -68,9 +71,9 @@ const settingOrder = [
   SettingID.NOTIFY_AUTO,
   SettingID.NOTIFY_MANUAL,
   SettingID.NOTIFY_DURATION,
-  SettingID.ENABLE_NEW_POPUP,
   SettingID.SIZE_POPUP,
   SettingID.SIZE_SETTING,
+  SettingID.UI_THEME,
   SettingID.CONTEXT_MENUS,
   SettingID.DEBUG_MODE,
 ];
@@ -87,78 +90,14 @@ class About extends React.Component<AboutProps> {
     return (
       <div style={style}>
         <h1>{browser.i18n.getMessage('aboutText')}</h1>
-        <h5>
-          {browser.i18n.getMessage('versionNumberText', ['CAD'])}:
-          <br />
+        <p className="mb-3">
+          {browser.i18n.getMessage('versionNumberText')}:{' '}
           <b>{browser.runtime.getManifest().version}</b>
-        </h5>
-        <a href="https://github.com/median-dxz/Cookie-AutoDelete-MV3/issues">
-          {browser.i18n.getMessage('reportIssuesText')}
-        </a>
-        <br />
-        <br />
-        <a href="https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/wiki/Documentation">
-          <span>{browser.i18n.getMessage('documentationText')}</span>
-        </a>
-        <br />
-        <a href="https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/wiki/FAQ:-Common-Questions-and-Issues">
-          <span>{browser.i18n.getMessage('faqText')}</span>
-        </a>
-        {/*<br />
-        <br />
-        <a
-          href="https://chrome.google.com/webstore/detail/cookie-autodelete/fhcgjolkccmbidfldomjliifgaodjagh"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span>
-            {browser.i18n.getMessage('versionText', ['Google Chrome'])}
-          </span>
-        </a>
-        <br />
-        <a
-          href="https://microsoftedge.microsoft.com/addons/detail/djkjpnciiommncecmdefpdllknjdmmmo"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span>
-            {browser.i18n.getMessage('versionText', [
-              'Microsoft Edge Chromium',
-            ])}
-          </span>
-        </a>
-        <br />
-        <a
-          href="https://addons.mozilla.org/firefox/addon/cookie-autodelete/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <span>
-            {browser.i18n.getMessage('versionText', ['Mozilla Firefox'])}
-          </span>
-        </a> */}
-        <br />
-        <br />
-        <span>{browser.i18n.getMessage('contributorsText')}:</span>
-        <ul>
-          <li>Kenny Do (Creator)</li>
-          <li>
-            seansfkelley (UI Redesign of Expression Table Settings and Popup)
-          </li>
-          <li>kennethtran93 (UI bug fixes and then some)</li>
-          <li>median-dxz (Migration to MV3)</li>
-          <li>
-            <a href="https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/graphs/contributors">
-              GitHub Contributors
-            </a>
-          </li>
-          <li>
-            <a href="https://crowdin.com/project/cookie-autodelete">
-              Crowdin Contributors
-            </a>
-          </li>
-        </ul>
-        <br />
+        </p>
+        <CleanupStats />
+        <p className="text-body-secondary">
+          {browser.i18n.getMessage('aboutCreditsText')}
+        </p>
         <h3>{browser.i18n.getMessage('debugTitle')}</h3>
         <p>{browser.i18n.getMessage('copyDebugSystemText')}</p>
         <textarea
@@ -173,7 +112,7 @@ class About extends React.Component<AboutProps> {
             isFirefox(cache)
               ? `${cache.browserVersion} (${(cache.browserInfo as { buildID: string }).buildID})`
               : `(Please add version number on paste)`
-          }\n- CookieAutoDelete Version: ${
+          }\n- Site Data AutoDelete Version: ${
             browser.runtime.getManifest().version
           }\n- User Agent: ${navigator.userAgent}`}
         />

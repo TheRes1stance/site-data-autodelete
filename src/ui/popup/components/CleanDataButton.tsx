@@ -35,6 +35,7 @@ interface OwnProps {
 
 const CleanDataButton: React.FunctionComponent<OwnProps> = (props) => {
   const {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
     altColor,
     btnColor,
     hostname,
@@ -57,7 +58,11 @@ const CleanDataButton: React.FunctionComponent<OwnProps> = (props) => {
       if (!hostname) return false;
 
       let result = await dispath(
-        clearSiteDataForThisDomain({ siteData, hostname }),
+        clearSiteDataForThisDomain({
+          siteData,
+          hostname,
+          storeId: tab?.cookieStoreId,
+        }),
       ).unwrap();
 
       if (siteData === 'All') {
@@ -73,7 +78,7 @@ const CleanDataButton: React.FunctionComponent<OwnProps> = (props) => {
 
         result = result || cookieSuccess || localStorageSuccess;
       }
-      
+
       return result;
     },
     [dispath],
@@ -83,9 +88,7 @@ const CleanDataButton: React.FunctionComponent<OwnProps> = (props) => {
     <button
       aria-controls="cleanCollapse"
       aria-expanded="false"
-      className={`btn ${
-        btnColor || `btn-${altColor ? 'secondary' : 'primary'}`
-      } px-2 mt-1`}
+      className={`btn ${btnColor || 'btn-secondary'} btn-sm`}
       data-target="#cleanCollapse"
       data-toggle="collapse"
       onClick={async () => {

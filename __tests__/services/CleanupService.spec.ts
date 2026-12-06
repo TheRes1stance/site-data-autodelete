@@ -764,7 +764,7 @@ describe('CleanupService', () => {
           ffResult.cachedResults.browsingDataCleanup[SiteDataType.LOCALSTORAGE],
         ).toEqual(expect.arrayContaining(['test.com']));
       });
-      it('should have test.com as part of domains that has pluginData cleared', async () => {
+      it('should not clean deprecated pluginData', async () => {
         const ffResult = await cleanCookiesOperation(
           {
             ...firefoxState,
@@ -784,7 +784,7 @@ describe('CleanupService', () => {
         );
         expect(
           ffResult.cachedResults.browsingDataCleanup[SiteDataType.PLUGINDATA],
-        ).toEqual(expect.arrayContaining(['test.com']));
+        ).toEqual([]);
       });
       it('should have test.com as part of domains that has serviceWorkers cleared', async () => {
         const ffResult = await cleanCookiesOperation(
@@ -2136,6 +2136,173 @@ describe('CleanupService', () => {
     });
   });
 
+  describe('cleanSiteData() with a cookie store scope', () => {
+    const unlisted = (
+      domain: string,
+      storeId = 'firefox-container-1',
+    ): CleanReasonObject => ({
+      cached: false,
+      cleanCookie: true,
+      cookie: {
+        ...mockCookie,
+        domain,
+        hostname: domain,
+        mainDomain: domain,
+        storeId,
+      },
+      openTabStatus: OpenTabStatus.TabsWasNotIgnored,
+      reason: ReasonClean.NoMatchedExpression,
+    });
+    const removeCalls = () =>
+      global.browser.browsingData.remove.mock.calls as unknown as [
+        Record<string, unknown>,
+        Record<string, boolean>,
+      ][];
+
+    beforeEach(() => {
+      when(global.browser.browsingData.remove)
+        .calledWith(expect.any(Object), expect.any(Object))
+        .mockResolvedValue(undefined as never);
+    });
+
+    it('should limit Firefox localStorage cleanup to the container', async () => {
+      const result = await cleanSiteData(
+        sampleState,
+        SiteDataType.LOCALSTORAGE,
+        [unlisted('a.com')],
+        BrowserName.Firefox,
+        false,
+        {
+          storeId: 'firefox-container-1',
+          openTabDomains: { 'firefox-container-2': ['a.com'] },
+        },
+      );
+      expect(result).toEqual(['a.com']);
+      expect(removeCalls()).toHaveLength(1);
+      expect(removeCalls()[0][0]).toEqual(
+        expect.objectContaining({
+          cookieStoreId: 'firefox-container-1',
+          hostnames: expect.arrayContaining(['a.com', 'www.a.com']),
+        }),
+      );
+      expect(removeCalls()[0][1]).toEqual({ localStorage: true });
+    });
+
+    it('should map the internal default store id for Firefox', async () => {
+      await cleanSiteData(
+        sampleState,
+        SiteDataType.INDEXEDDB,
+        [unlisted('a.com', 'default')],
+        BrowserName.Firefox,
+        false,
+        { storeId: 'default' },
+      );
+      expect(removeCalls()[0][0]).toEqual(
+        expect.objectContaining({ cookieStoreId: 'firefox-default' }),
+      );
+    });
+
+    it('should skip Firefox service workers for sites open in another container', async () => {
+      const result = await cleanSiteData(
+        sampleState,
+        SiteDataType.SERVICEWORKERS,
+        [unlisted('a.com'), unlisted('b.com')],
+        BrowserName.Firefox,
+        false,
+        {
+          storeId: 'firefox-container-1',
+          openTabDomains: { 'firefox-container-2': ['a.com'] },
+        },
+      );
+      expect(result).toEqual(['b.com']);
+      expect(removeCalls()).toHaveLength(1);
+      const options = removeCalls()[0][0];
+      expect(options).not.toHaveProperty('cookieStoreId');
+      expect(options.hostnames).toEqual(expect.arrayContaining(['b.com']));
+      expect(options.hostnames).not.toEqual(expect.arrayContaining(['a.com']));
+    });
+
+    it('should not call browsingData when every site is still open elsewhere', async () => {
+      const result = await cleanSiteData(
+        sampleState,
+        SiteDataType.CACHE,
+        [unlisted('a.com')],
+        BrowserName.Firefox,
+        false,
+        {
+          storeId: 'firefox-container-1',
+          openTabDomains: { 'firefox-default': ['a.com'] },
+        },
+      );
+      expect(result).toEqual([]);
+      expect(global.browser.browsingData.remove).not.toHaveBeenCalled();
+    });
+
+    it('should fall back to unscoped cleanup if Firefox rejects cookieStoreId', async () => {
+      global.browser.browsingData.remove.mockReset();
+      global.browser.browsingData.remove.mockImplementation(((
+        options: Record<string, unknown>,
+      ) =>
+        options.cookieStoreId
+          ? Promise.reject(
+              new Error(
+                "Firefox does not support clearing localStorage with 'cookieStoreId'.",
+              ),
+            )
+          : Promise.resolve()) as never);
+      const result = await cleanSiteData(
+        sampleState,
+        SiteDataType.LOCALSTORAGE,
+        [unlisted('a.com'), unlisted('b.com')],
+        BrowserName.Firefox,
+        false,
+        {
+          storeId: 'firefox-container-1',
+          openTabDomains: { 'firefox-default': ['a.com'] },
+        },
+      );
+      expect(result).toEqual(['b.com']);
+      expect(removeCalls()).toHaveLength(2);
+      expect(removeCalls()[1][0]).not.toHaveProperty('cookieStoreId');
+      expect(removeCalls()[1][0].hostnames).not.toEqual(
+        expect.arrayContaining(['a.com']),
+      );
+    });
+
+    it('should not touch the regular profile when cleaning Chrome incognito cookies', async () => {
+      const result = await cleanSiteData(
+        sampleState,
+        SiteDataType.LOCALSTORAGE,
+        [unlisted('a.com', '1')],
+        BrowserName.Chrome,
+        false,
+        { storeId: '1' },
+      );
+      expect(result).toEqual([]);
+      expect(global.browser.browsingData.remove).not.toHaveBeenCalled();
+    });
+
+    it('should clean Chrome cache storage and file systems by origin', async () => {
+      for (const sd of [SiteDataType.CACHESTORAGE, SiteDataType.FILESYSTEMS]) {
+        const result = await cleanSiteData(
+          sampleState,
+          sd,
+          [unlisted('a.com', '0')],
+          BrowserName.Chrome,
+          false,
+          { storeId: '0', openTabDomains: { '1': ['a.com'] } },
+        );
+        expect(result).toEqual(['a.com']);
+      }
+      expect(removeCalls()).toHaveLength(2);
+      expect(removeCalls()[0][0].origins).toEqual(
+        expect.arrayContaining(['https://a.com', 'http://www.a.com']),
+      );
+      expect(removeCalls()[0][1]).toEqual({ cacheStorage: true });
+      expect(removeCalls()[1][1]).toEqual({ fileSystems: true });
+    });
+  });
+
   describe('otherBrowsingDataCleanup()', () => {
     const ffState = {
       ...initialState,
@@ -2208,11 +2375,6 @@ describe('CleanupService', () => {
     });
 
     describe('Cache', () => {
-      it('should not call cleanSiteData for: Firefox 77, cacheCleanup true', async () => {
-        await otherBrowsingDataCleanup(cacheState, []);
-        expect(spyCleanupService.cleanSiteData).not.toHaveBeenCalled();
-      });
-
       it('should not call cleanSiteData for: Firefox 78, cacheCleanup false', async () => {
         await otherBrowsingDataCleanup(
           {
@@ -2256,20 +2418,6 @@ describe('CleanupService', () => {
     });
 
     describe('IndexedDB', () => {
-      it('should not call cleanSiteData for: Firefox 76, indexedDBCleanup true', async () => {
-        await otherBrowsingDataCleanup(
-          {
-            ...indexedDBState,
-            cache: {
-              ...ffState.cache,
-              browserVersion: '76',
-            },
-          },
-          [],
-        );
-        expect(spyCleanupService.cleanSiteData).not.toHaveBeenCalled();
-      });
-
       it('should not call cleanSiteData for: Firefox 77, indexedDBCleanup false', async () => {
         await otherBrowsingDataCleanup(ffState, []);
         expect(spyCleanupService.cleanSiteData).not.toHaveBeenCalled();
@@ -2304,20 +2452,6 @@ describe('CleanupService', () => {
     });
 
     describe('LocalStorage', () => {
-      it('should not call cleanSiteData for: Firefox 57, localStorageCleanup true', async () => {
-        await otherBrowsingDataCleanup(
-          {
-            ...localStorageState,
-            cache: {
-              ...ffState.cache,
-              browserVersion: '57',
-            },
-          },
-          [],
-        );
-        expect(spyCleanupService.cleanSiteData).not.toHaveBeenCalled();
-      });
-
       it('should not call cleanSiteData for: Firefox 77, localStorageCleanup false', async () => {
         await otherBrowsingDataCleanup(ffState, []);
         expect(spyCleanupService.cleanSiteData).not.toHaveBeenCalled();
@@ -2342,69 +2476,71 @@ describe('CleanupService', () => {
       });
     });
 
-    describe('PluginData', () => {
-      it('should not call cleanSiteData for: Firefox 77, pluginDataCleanup true', async () => {
-        await otherBrowsingDataCleanup(pluginDataState, []);
-        expect(spyCleanupService.cleanSiteData).not.toHaveBeenCalled();
-      });
+    describe('PluginData (deprecated)', () => {
+      it.each([BrowserName.Firefox, BrowserName.Chrome])(
+        'should not call cleanSiteData for: %s, pluginDataCleanup true',
+        async (browserDetect) => {
+          await otherBrowsingDataCleanup(
+            {
+              ...pluginDataState,
+              cache: { ...ffState.cache, browserDetect },
+            },
+            [],
+          );
+          expect(spyCleanupService.cleanSiteData).not.toHaveBeenCalled();
+        },
+      );
+    });
 
-      it('should not call cleanSiteData for: Firefox 78, pluginDataCleanup false', async () => {
+    describe('CacheStorage and FileSystems', () => {
+      it.each([SettingID.CLEANUP_CACHESTORAGE, SettingID.CLEANUP_FILESYSTEMS])(
+        'should call cleanSiteData for: Chrome, %s true',
+        async (setting) => {
+          await otherBrowsingDataCleanup(
+            {
+              ...ffState,
+              cache: { browserDetect: BrowserName.Chrome },
+              settings: {
+                ...initialState.settings,
+                [setting]: { name: setting, value: true },
+              },
+            },
+            [],
+          );
+          expect(spyCleanupService.cleanSiteData).toHaveBeenCalledTimes(1);
+        },
+      );
+
+      it.each([SettingID.CLEANUP_CACHESTORAGE, SettingID.CLEANUP_FILESYSTEMS])(
+        'should not call cleanSiteData for: Firefox, %s true',
+        async (setting) => {
+          await otherBrowsingDataCleanup(
+            {
+              ...ffState,
+              settings: {
+                ...initialState.settings,
+                [setting]: { name: setting, value: true },
+              },
+            },
+            [],
+          );
+          expect(spyCleanupService.cleanSiteData).not.toHaveBeenCalled();
+        },
+      );
+
+      it('should not call cleanSiteData on Firefox for Android', async () => {
         await otherBrowsingDataCleanup(
           {
-            ...ffState,
-            cache: {
-              ...ffState.cache,
-              browserVersion: '78',
-            },
+            ...indexedDBState,
+            cache: { ...ffState.cache, platformOs: 'android' },
           },
           [],
         );
         expect(spyCleanupService.cleanSiteData).not.toHaveBeenCalled();
-      });
-
-      it('should call cleanSiteData for: Firefox 77, pluginDataCleanup true', async () => {
-        await otherBrowsingDataCleanup(
-          {
-            ...pluginDataState,
-            cache: {
-              ...ffState.cache,
-              browserVersion: '78',
-            },
-          },
-          [],
-        );
-        expect(spyCleanupService.cleanSiteData).toHaveBeenCalledTimes(1);
-      });
-
-      it('should call cleanSiteData for: Chrome, pluginDataCleanup true', async () => {
-        await otherBrowsingDataCleanup(
-          {
-            ...pluginDataState,
-            cache: {
-              browserDetect: BrowserName.Chrome,
-            },
-          },
-          [],
-        );
-        expect(spyCleanupService.cleanSiteData).toHaveBeenCalledTimes(1);
       });
     });
 
     describe('ServiceWorkers', () => {
-      it('should not call cleanSiteData for: Firefox 76, serviceWorkersCleanup true', async () => {
-        await otherBrowsingDataCleanup(
-          {
-            ...serviceWorkersState,
-            cache: {
-              ...ffState.cache,
-              browserVersion: '76',
-            },
-          },
-          [],
-        );
-        expect(spyCleanupService.cleanSiteData).not.toHaveBeenCalled();
-      });
-
       it('should not call cleanSiteData for: Firefox 77, serviceWorkersCleanup false', async () => {
         await otherBrowsingDataCleanup(ffState, []);
         expect(spyCleanupService.cleanSiteData).not.toHaveBeenCalled();

@@ -14,7 +14,12 @@
 import StoreUser from './StoreUser';
 import ContextualIdentitiesEvents from './ContextualIdentitiesEvents';
 import { validateSettings } from '../redux/BackgroundActions';
-import { cadLog, siteDataToBrowser, SITEDATATYPES } from './Libs';
+import {
+  cadLog,
+  getSupportedSiteDataTypes,
+  siteDataSettingID,
+  siteDataToBrowser,
+} from './Libs';
 import { checkIfProtected, setGlobalIcon } from './BrowserActionService';
 import ContextMenuEvents from './ContextMenuEvents';
 import { SettingID, SiteDataType } from '../typings/Enums';
@@ -45,11 +50,13 @@ export default class SettingService extends StoreUser {
     }
 
     // BrowsingData Settings Check
-    for (const siteData of SITEDATATYPES) {
-      const sd = `${siteDataToBrowser(siteData)}Cleanup`;
+    for (const siteData of getSupportedSiteDataTypes(
+      StoreUser.store.getState().cache,
+    )) {
+      const sd = siteDataSettingID(siteData);
       if (
         (previous[sd] === undefined || !previous[sd].value) &&
-        SettingService.current[sd].value
+        SettingService.current[sd]?.value
       ) {
         // Migration Check to prevent LocalStorage from being cleaned again.
         // Only if migrating from 3.4.0 to 3.5.1+

@@ -22,9 +22,12 @@ import {
 import type { Dispatch, State } from '../../../redux/Store';
 import {
   cadLog,
+  getSupportedSiteDataTypes,
   isChrome,
   isFirefox,
   isFirefoxNotAndroid,
+  siteDataSettingID,
+  siteDataToBrowser,
 } from '../../../services/Libs';
 import { SettingID } from '../../../typings/Enums';
 import type {
@@ -37,6 +40,7 @@ import IconButton from '../../common_components/IconButton';
 import SelectInput from '../../common_components/SelectInput';
 import { downloadObjectAsJSON } from '../../UILibs';
 import SettingsTooltip from './SettingsTooltip';
+import { THEME_PREFERENCES, themeLabelKey } from '../../theme';
 
 const styles = {
   buttonStyle: {
@@ -221,7 +225,6 @@ class Settings extends React.Component<SettingProps> {
     const { cache, onResetButtonClick, onUpdateSetting, settings, style } =
       this.props;
     const { error, success } = this.state;
-    const ffVersion = Number.parseInt(cache.browserVersion as string);
     return (
       <div style={style}>
         <h1>{browser.i18n.getMessage('settingsText')}</h1>
@@ -300,7 +303,7 @@ class Settings extends React.Component<SettingProps> {
               settingObject={settings[SettingID.ACTIVE_MODE]}
               updateSetting={(payload) => onUpdateSetting(payload)}
             />
-            <SettingsTooltip hrefURL={'#enable-automatic-cleaning'} />
+            <SettingsTooltip helpKey="helpActiveMode" />
           </div>
           <div className="form-group">
             <input
@@ -326,7 +329,7 @@ class Settings extends React.Component<SettingProps> {
               {browser.i18n.getMessage('secondsText')}{' '}
               {browser.i18n.getMessage('activeModeDelayText')}
             </label>
-            <SettingsTooltip hrefURL={'#delay-before-automatic-cleaning'} />
+            <SettingsTooltip helpKey="helpCleanDelay" />
           </div>
           <div className="form-group">
             <CheckboxSetting
@@ -335,9 +338,7 @@ class Settings extends React.Component<SettingProps> {
               inline={true}
               updateSetting={(payload) => onUpdateSetting(payload)}
             />
-            <SettingsTooltip
-              hrefURL={'#enable-cleanup-for-discardedunloaded-tabs'}
-            />
+            <SettingsTooltip helpKey="helpCleanDiscarded" />
           </div>
           <div className="form-group">
             <CheckboxSetting
@@ -346,7 +347,7 @@ class Settings extends React.Component<SettingProps> {
               inline={true}
               updateSetting={(payload) => onUpdateSetting(payload)}
             />
-            <SettingsTooltip hrefURL={'#enable-cleanup-on-domain-change'} />
+            <SettingsTooltip helpKey="helpDomainChange" />
           </div>
           <div className="form-group">
             <CheckboxSetting
@@ -355,9 +356,7 @@ class Settings extends React.Component<SettingProps> {
               inline={true}
               updateSetting={(payload) => onUpdateSetting(payload)}
             />
-            <SettingsTooltip
-              hrefURL={'#enable-greylist-cleanup-on-browser-restart'}
-            />
+            <SettingsTooltip helpKey="helpGreylistRestart" />
           </div>
           <div className="form-group">
             <CheckboxSetting
@@ -366,9 +365,7 @@ class Settings extends React.Component<SettingProps> {
               inline={true}
               updateSetting={(payload) => onUpdateSetting(payload)}
             />
-            <SettingsTooltip
-              hrefURL={'#clean-cookies-from-open-tabs-on-startup'}
-            />
+            <SettingsTooltip helpKey="helpOpenTabsStartup" />
           </div>
           <div className="form-group">
             <CheckboxSetting
@@ -377,7 +374,7 @@ class Settings extends React.Component<SettingProps> {
               text={browser.i18n.getMessage('cleanExpiredCookiesText')}
               updateSetting={(payload) => onUpdateSetting(payload)}
             />
-            <SettingsTooltip hrefURL={'#clean-all-expired-cookies'} />
+            <SettingsTooltip helpKey="helpExpiredCookies" />
           </div>
         </fieldset>
         <hr />
@@ -387,7 +384,7 @@ class Settings extends React.Component<SettingProps> {
             {browser.i18n.getMessage('groupExpressionDefaultNotice', [
               browser.i18n.getMessage('expressionListText'),
             ])}{' '}
-            <SettingsTooltip hrefURL={'#default-expression-options'} />
+            <SettingsTooltip helpKey="helpDefaultExpressions" />
           </div>
         </fieldset>
         <hr />
@@ -403,11 +400,7 @@ class Settings extends React.Component<SettingProps> {
                 inline={true}
                 updateSetting={(payload) => onUpdateSetting(payload)}
               />
-              <SettingsTooltip
-                hrefURL={
-                  '#clean-existing-data-for-newly-enabled-browsing-data-types'
-                }
-              />
+              <SettingsTooltip helpKey="helpSiteDataEmptyOnEnable" />
             </div>
             <div
               className={`alert alert-${
@@ -424,76 +417,22 @@ class Settings extends React.Component<SettingProps> {
                 }Warning`,
               )}
             </div>
-            {((isFirefoxNotAndroid(cache) && ffVersion >= 78) ||
-              isChrome(cache)) && (
-              <div className="form-group">
-                <CheckboxSetting
-                  text={browser.i18n.getMessage('cacheCleanupText')}
-                  settingObject={settings[SettingID.CLEANUP_CACHE]}
-                  inline={true}
-                  updateSetting={(payload) => onUpdateSetting(payload)}
-                />
-                <SettingsTooltip
-                  hrefURL={'#other-browsing-data-cleanup-options'}
-                />
-              </div>
-            )}
-            {((isFirefoxNotAndroid(cache) && ffVersion >= 77) ||
-              isChrome(cache)) && (
-              <div className="form-group">
-                <CheckboxSetting
-                  text={browser.i18n.getMessage('indexedDBCleanupText')}
-                  settingObject={settings[SettingID.CLEANUP_INDEXEDDB]}
-                  inline={true}
-                  updateSetting={(payload) => onUpdateSetting(payload)}
-                />
-                <SettingsTooltip
-                  hrefURL={'#other-browsing-data-cleanup-options'}
-                />
-              </div>
-            )}
-            {((isFirefoxNotAndroid(cache) && ffVersion >= 58) ||
-              isChrome(cache)) && (
-              <div className="form-group">
-                <CheckboxSetting
-                  text={browser.i18n.getMessage('localStorageCleanupText')}
-                  settingObject={settings[SettingID.CLEANUP_LOCALSTORAGE]}
-                  inline={true}
-                  updateSetting={(payload) => onUpdateSetting(payload)}
-                />
-                <SettingsTooltip
-                  hrefURL={'#other-browsing-data-cleanup-options'}
-                />
-              </div>
-            )}
-            {((isFirefoxNotAndroid(cache) && ffVersion >= 78) ||
-              isChrome(cache)) && (
-              <div className="form-group">
-                <CheckboxSetting
-                  text={browser.i18n.getMessage('pluginDataCleanupText')}
-                  settingObject={settings[SettingID.CLEANUP_PLUGINDATA]}
-                  inline={true}
-                  updateSetting={(payload) => onUpdateSetting(payload)}
-                />
-                <SettingsTooltip
-                  hrefURL={'#other-browsing-data-cleanup-options'}
-                />
-              </div>
-            )}
-            {((isFirefoxNotAndroid(cache) && ffVersion >= 77) ||
-              isChrome(cache)) && (
-              <div className="form-group">
-                <CheckboxSetting
-                  text={browser.i18n.getMessage('serviceWorkersCleanupText')}
-                  settingObject={settings[SettingID.CLEANUP_SERVICEWORKERS]}
-                  inline={true}
-                  updateSetting={(payload) => onUpdateSetting(payload)}
-                />
-                <SettingsTooltip
-                  hrefURL={'#other-browsing-data-cleanup-options'}
-                />
-              </div>
-            )}
+            {getSupportedSiteDataTypes(cache)
+              // Settings arrive from the background; skip any not loaded yet.
+              .filter((siteData) => settings[siteDataSettingID(siteData)])
+              .map((siteData) => (
+                <div className="form-group" key={siteData}>
+                  <CheckboxSetting
+                    text={browser.i18n.getMessage(
+                      `${siteDataToBrowser(siteData)}CleanupText`,
+                    )}
+                    settingObject={settings[siteDataSettingID(siteData)]}
+                    inline={true}
+                    updateSetting={(payload) => onUpdateSetting(payload)}
+                  />
+                  <SettingsTooltip helpKey={`helpSiteData${siteData}`} />
+                </div>
+              ))}
           </fieldset>
         )}
         {(isFirefoxNotAndroid(cache) || isChrome(cache)) && <hr />}
@@ -512,9 +451,7 @@ class Settings extends React.Component<SettingProps> {
                 inline={true}
                 updateSetting={(payload) => onUpdateSetting(payload)}
               />
-              <SettingsTooltip
-                hrefURL={'#enable-support-for-firefoxs-container-tabs'}
-              />
+              <SettingsTooltip helpKey="helpContainers" />
             </div>
           )}
           {isFirefoxNotAndroid(cache) &&
@@ -530,11 +467,7 @@ class Settings extends React.Component<SettingProps> {
                   inline={true}
                   updateSetting={(payload) => onUpdateSetting(payload)}
                 />
-                <SettingsTooltip
-                  hrefURL={
-                    '#enable-automatic-removal-of-expression-list-when-its-container-is-removed'
-                  }
-                />
+                <SettingsTooltip helpKey="helpContainersAutoRemove" />
               </div>
             )}
           <div className="form-group">
@@ -544,7 +477,7 @@ class Settings extends React.Component<SettingProps> {
               inline={true}
               updateSetting={(payload) => onUpdateSetting(payload)}
             />
-            <SettingsTooltip hrefURL={'#enable-cleanup-log-and-counter'} />
+            <SettingsTooltip helpKey="helpStatLogging" />
             {settings[SettingID.STAT_LOGGING].value && (
               <div className="alert alert-warning">
                 {browser.i18n.getMessage('noPrivateLogging')}
@@ -559,9 +492,7 @@ class Settings extends React.Component<SettingProps> {
                 inline={true}
                 updateSetting={(payload) => onUpdateSetting(payload)}
               />
-              <SettingsTooltip
-                hrefURL={'#show-number-of-cookies-for-that-domain'}
-              />
+              <SettingsTooltip helpKey="helpCookieCountIcon" />
             </div>
           )}
           {(!isFirefox(cache) || isFirefoxNotAndroid(cache)) &&
@@ -573,9 +504,7 @@ class Settings extends React.Component<SettingProps> {
                   inline={true}
                   updateSetting={(payload) => onUpdateSetting(payload)}
                 />
-                <SettingsTooltip
-                  hrefURL={'#keep-default-icon-on-all-list-types'}
-                />
+                <SettingsTooltip helpKey="helpKeepDefaultIcon" />
               </div>
             )}
           <div className="form-group">
@@ -585,9 +514,7 @@ class Settings extends React.Component<SettingProps> {
               inline={true}
               updateSetting={(payload) => onUpdateSetting(payload)}
             />
-            <SettingsTooltip
-              hrefURL={'#show-notification-after-automatic-cleanup'}
-            />
+            <SettingsTooltip helpKey="helpNotifyAuto" />
           </div>
           <div className="form-group">
             <CheckboxSetting
@@ -596,9 +523,7 @@ class Settings extends React.Component<SettingProps> {
               text={browser.i18n.getMessage('manualNotificationsText')}
               updateSetting={(payload) => onUpdateSetting(payload)}
             />
-            <SettingsTooltip
-              hrefURL={'#show-notification-from-manual-site-data-cleanups'}
-            />
+            <SettingsTooltip helpKey="helpNotifyManual" />
           </div>
           <div className="form-group">
             <SelectInput
@@ -612,18 +537,32 @@ class Settings extends React.Component<SettingProps> {
                 onUpdateSetting(payload);
               }}
             />
-            <SettingsTooltip hrefURL={'#duration-for-notifications'} />
+            <SettingsTooltip helpKey="helpNotifyDuration" />
           </div>
           <div className="form-group">
-            <CheckboxSetting
-              text={browser.i18n.getMessage(SettingID.ENABLE_NEW_POPUP)}
-              settingObject={settings[SettingID.ENABLE_NEW_POPUP]}
-              inline={true}
-              updateSetting={(payload) => onUpdateSetting(payload)}
-            />
-            <SettingsTooltip
-              hrefURL={'#enable-popup-when-new-version-is-released'}
-            />
+            <select
+              id={SettingID.UI_THEME}
+              name={SettingID.UI_THEME}
+              className="selectOptions form-select w-auto"
+              value={
+                (settings[SettingID.UI_THEME]?.value as string) || 'system'
+              }
+              onChange={(e) =>
+                onUpdateSetting({
+                  name: SettingID.UI_THEME,
+                  value: e.target.value,
+                })
+              }
+            >
+              {THEME_PREFERENCES.map((theme) => (
+                <option key={theme} value={theme}>
+                  {browser.i18n.getMessage(themeLabelKey(theme))}
+                </option>
+              ))}
+            </select>
+            <label htmlFor={SettingID.UI_THEME}>
+              {browser.i18n.getMessage('themeText')}
+            </label>
           </div>
           <div className="form-group">
             <SelectInput
@@ -633,7 +572,7 @@ class Settings extends React.Component<SettingProps> {
               text={browser.i18n.getMessage('sizePopupText')}
               updateSetting={(payload) => onUpdateSetting(payload)}
             />
-            <SettingsTooltip hrefURL={'#size-of-popup'} />
+            <SettingsTooltip helpKey="helpSizePopup" />
           </div>
           <div className="form-group">
             <SelectInput
@@ -645,7 +584,7 @@ class Settings extends React.Component<SettingProps> {
                 onUpdateSetting(payload);
               }}
             />
-            <SettingsTooltip hrefURL={'#size-of-setting'} />
+            <SettingsTooltip helpKey="helpSizeSetting" />
           </div>
           {(isFirefoxNotAndroid(cache) || isChrome(cache)) && (
             <div className="form-group">
@@ -655,7 +594,7 @@ class Settings extends React.Component<SettingProps> {
                 inline={true}
                 updateSetting={(payload) => onUpdateSetting(payload)}
               />
-              <SettingsTooltip hrefURL={'#enable-context-menus'} />
+              <SettingsTooltip helpKey="helpContextMenus" />
             </div>
           )}
           {(isFirefoxNotAndroid(cache) || isChrome(cache)) && (
@@ -666,7 +605,7 @@ class Settings extends React.Component<SettingProps> {
                 inline={true}
                 updateSetting={(payload) => onUpdateSetting(payload)}
               />
-              <SettingsTooltip hrefURL={'#debug-mode'} />
+              <SettingsTooltip helpKey="helpDebugMode" />
               {settings[SettingID.DEBUG_MODE].value && (
                 <div className="alert alert-info">
                   <p>{browser.i18n.getMessage('openDebugMode')}</p>

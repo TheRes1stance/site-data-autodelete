@@ -12,19 +12,9 @@
  */
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import * as React from 'react';
-import browser from "webextension-polyfill";
-
-const styles = {
-  hamburger: {
-    color: 'white',
-  },
-};
+import browser from 'webextension-polyfill';
 
 const sideBarTabs = [
-  {
-    tabId: 'tabWelcome',
-    tabText: browser.i18n.getMessage('welcomeText'),
-  },
   {
     tabId: 'tabSettings',
     tabText: browser.i18n.getMessage('settingsText'),
@@ -88,7 +78,7 @@ class SideBar extends React.Component<OwnProps> {
           id="menuLink"
           className="menu-link"
         >
-          <FontAwesomeIcon size={'lg'} style={styles.hamburger} icon="bars" />
+          <FontAwesomeIcon icon="bars" />
           <br />
           <div id="menuLinkText" className="menuLinkText">
             {browser.i18n.getMessage('menuText')}
@@ -98,7 +88,7 @@ class SideBar extends React.Component<OwnProps> {
         <div id="menu" className="menu">
           <div className="pure-menu nav flex-column">
             <div className="sidebar-version">
-              {browser.i18n.getMessage('versionNumberText', ['CAD'])}
+              {browser.i18n.getMessage('versionNumberText')}
               <br />
               <b>{browser.runtime.getManifest().version}</b>
             </div>

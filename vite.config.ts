@@ -49,11 +49,27 @@ function createManifest(browser: Browser) {
     );
   }
 
-  const { minimum_chrome_version: _minimumChromeVersion, ...firefoxManifest } =
-    manifest;
+  // `key` pins the Chrome extension ID; Firefox uses browser_specific_settings.
+  const {
+    minimum_chrome_version: _minimumChromeVersion,
+    key: _chromeKey,
+    ...firefoxManifest
+  } = manifest;
+
+  // The default ID is the one used by the original Cookie AutoDelete, so an
+  // installed copy keeps its settings. Set GECKO_ID to sign the add-on on AMO
+  // under your own ID (the original ID belongs to the original author there).
+  const geckoId = process.env.GECKO_ID?.trim();
+  const browserSpecificSettings = geckoId
+    ? {
+        ...manifest.browser_specific_settings,
+        gecko: { ...manifest.browser_specific_settings.gecko, id: geckoId },
+      }
+    : manifest.browser_specific_settings;
 
   return {
     ...firefoxManifest,
+    browser_specific_settings: browserSpecificSettings,
     background: {
       scripts: [serviceWorker],
       type: 'module' as const,

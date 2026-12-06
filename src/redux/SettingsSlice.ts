@@ -30,6 +30,14 @@ const initialState: MapToSettingObject = {
     name: SettingID.CLEANUP_CACHE,
     value: false,
   },
+  [SettingID.CLEANUP_CACHESTORAGE]: {
+    name: SettingID.CLEANUP_CACHESTORAGE,
+    value: false,
+  },
+  [SettingID.CLEANUP_FILESYSTEMS]: {
+    name: SettingID.CLEANUP_FILESYSTEMS,
+    value: false,
+  },
   [SettingID.CLEAN_OPEN_TABS_STARTUP]: {
     name: SettingID.CLEAN_OPEN_TABS_STARTUP,
     value: false,
@@ -69,10 +77,6 @@ const initialState: MapToSettingObject = {
   [SettingID.ENABLE_GREYLIST]: {
     name: SettingID.ENABLE_GREYLIST,
     value: true,
-  },
-  [SettingID.ENABLE_NEW_POPUP]: {
-    name: SettingID.ENABLE_NEW_POPUP,
-    value: false,
   },
   [SettingID.OLD_GREY_CLEAN_LOCALSTORAGE]: {
     id: 'DEPRECATED - use default expressions',
@@ -131,6 +135,10 @@ const initialState: MapToSettingObject = {
   [SettingID.SIZE_SETTING]: {
     name: SettingID.SIZE_SETTING,
     value: 16,
+  },
+  [SettingID.UI_THEME]: {
+    name: SettingID.UI_THEME,
+    value: 'system',
   },
   [SettingID.STAT_LOGGING]: {
     name: SettingID.STAT_LOGGING,

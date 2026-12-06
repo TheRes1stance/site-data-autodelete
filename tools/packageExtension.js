@@ -22,7 +22,7 @@ if (!fs.existsSync(sourceDir) || !fs.statSync(sourceDir).isDirectory()) {
 fs.mkdirSync(DIR.BUILDS, { recursive: true });
 
 const suffix = browser === 'chrome' ? 'Chrome' : 'Firefox-unsigned';
-const filename = `Cookie-AutoDelete-Next-Edition_${packageJson.version}_${suffix}.zip`;
+const filename = `Site-Data-AutoDelete_${packageJson.version}_${suffix}.zip`;
 const outputPath = path.resolve(DIR.BUILDS, filename);
 
 await new Promise((resolve, reject) => {

@@ -417,14 +417,10 @@ class Expressions extends React.Component<ExpressionProps> {
         </div>
         <div className="row">
           <div className="col">
-            <a
-              target="_blank"
-              rel="help noreferrer noopener"
-              href="https://github.com/Cookie-AutoDelete/Cookie-AutoDelete/wiki/Documentation#enter-expression"
-            >
-              {browser.i18n.getMessage('questionExpression')}
-            </a>
-            <SettingsTooltip hrefURL="#enter-expression" />
+            <SettingsTooltip
+              helpKey="helpExpressions"
+              label={browser.i18n.getMessage('questionExpression')}
+            />
           </div>
         </div>
         <div className="row g-0 py-2 justify-content-sm-center justify-content-md-between gy-2">

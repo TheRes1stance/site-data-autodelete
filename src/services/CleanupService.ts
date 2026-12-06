@@ -34,22 +34,25 @@ import {
   cadLog,
   extractMainDomain,
   getHostname,
+  FIREFOX_STOREID_SCOPED_SITEDATATYPES,
   getSetting,
+  getSupportedSiteDataTypes,
   isAWebpage,
-  isChrome,
   isFirefox,
-  isFirefoxNotAndroid,
   prepareCleanupDomains,
   prepareCookieDomain,
   returnMatchedExpressionObject,
   returnOptionalCookieAPIAttributes,
   showNotification,
+  siteDataSettingID,
   siteDataToBrowser,
   SITEDATATYPES,
   sleep,
   throwErrorNotification,
+  toFirefoxCookieStoreId,
   trimDot,
   undefinedIsTrue,
+  usesOriginsForSiteData,
 } from './Libs';
 import type { State } from '../redux/Store';
 import { browserDetect } from '../utils/BrowserDetect';
@@ -563,30 +566,45 @@ export const clearLocalStorageForThisDomain = createAsyncThunk(
 export const clearSiteDataForThisDomain = createAsyncThunk(
   'service/cleanup/clearSiteDataForThisDomain',
   async (
-    payload: { siteData: SiteDataType | 'All'; hostname: string },
+    payload: {
+      siteData: SiteDataType | 'All';
+      hostname: string;
+      /** Cookie store (container) of the tab the request came from. */
+      storeId?: string;
+    },
     { getState },
   ) => {
-    const { siteData, hostname } = payload;
+    const { siteData, hostname, storeId } = payload;
     const state = getState() as State;
     if (hostname.trim() === '') return false;
     const debug = getSetting(state, SettingID.DEBUG_MODE) as boolean;
     cadLog(
       {
         msg: `CleanupService.clearSiteDataForThisDomain: Received ${siteData} clean request for ${hostname}.`,
+        x: { storeId },
       },
       debug,
     );
-    const domains = prepareCleanupDomains(hostname, state.cache.browserDetect);
+    const bName = state.cache.browserDetect || browserDetect();
+    const domains = prepareCleanupDomains(hostname, bName);
+    // Firefox can keep some types inside the tab's container.
+    const scopedStoreId = (sd: SiteDataType): string | undefined =>
+      bName === BrowserName.Firefox &&
+      storeId &&
+      FIREFOX_STOREID_SCOPED_SITEDATATYPES.includes(sd)
+        ? toFirefoxCookieStoreId(storeId)
+        : undefined;
     if (siteData === 'All') {
       const siteDataAll: string[] = [];
-      for (const sd of SITEDATATYPES) {
+      for (const sd of getSupportedSiteDataTypes(state.cache)) {
         await removeSiteData(
           state,
           sd,
-          state.cache.browserDetect,
+          bName,
           domains,
           debug,
           false,
+          scopedStoreId(sd),
         );
         siteDataAll.push(
           browser.i18n.getMessage(`${siteDataToBrowser(sd)}Text`),
@@ -608,15 +626,38 @@ export const clearSiteDataForThisDomain = createAsyncThunk(
       await removeSiteData(
         state,
         siteData,
-        state.cache.browserDetect,
+        bName,
         domains,
         debug,
         true,
+        scopedStoreId(siteData),
       );
     }
     return true;
   },
 );
+
+/**
+ * Calls browser.browsingData.remove for one site data type and lets errors
+ * through to the caller.
+ */
+const browsingDataRemove = async (
+  siteData: SiteDataType,
+  bName: BrowserName | string,
+  domains: string[],
+  cookieStoreId?: string,
+): Promise<void> => {
+  const listName = usesOriginsForSiteData(bName) ? 'origins' : 'hostnames';
+  await browser.browsingData.remove(
+    {
+      [listName]: domains,
+      ...(cookieStoreId && { cookieStoreId }),
+    } as browser.BrowsingData.RemovalOptions,
+    {
+      [siteDataToBrowser(siteData)]: true,
+    },
+  );
+};
 
 export const removeSiteData = async (
   state: State,
@@ -625,34 +666,19 @@ export const removeSiteData = async (
   domains: string[],
   debug: boolean,
   manual = false,
+  cookieStoreId?: string,
 ): Promise<boolean> => {
-  const listName = ((b: BrowserName) => {
-    switch (b) {
-      case BrowserName.Chrome:
-      case BrowserName.Opera:
-        return 'origins';
-      case BrowserName.Firefox:
-      default:
-        return 'hostnames';
-    }
-  })(bName);
+  const listName = usesOriginsForSiteData(bName) ? 'origins' : 'hostnames';
   const sd = siteDataToBrowser(siteData);
   cadLog(
     {
       msg: `CleanupService.removeSiteData: Cleanup of ${listName} in ${bName} for ${sd}:`,
-      x: domains,
+      x: { domains, cookieStoreId },
     },
     debug,
   );
   try {
-    await browser.browsingData.remove(
-      {
-        [listName]: domains,
-      },
-      {
-        [sd]: true,
-      },
-    );
+    await browsingDataRemove(siteData, bName, domains, cookieStoreId);
     showNotification(
       {
         duration: getSetting(state, SettingID.NOTIFY_DURATION) as number,
@@ -685,76 +711,33 @@ export const removeSiteData = async (
   }
 };
 
+/** Where a batch of site data cleanup applies. */
+export interface SiteDataCleanupScope {
+  /** Cookie store (container) the clean reason objects came from. */
+  storeId?: string;
+  /** Main domains with open tabs, keyed by cookie store. */
+  openTabDomains?: Record<string, string[]>;
+}
+
 /** This will use the browsingData's hostname/origin attribute to delete any extra browsing data */
 export const otherBrowsingDataCleanup = async (
   state: State,
   isSafeToCleanObjects: CleanReasonObject[],
+  scope: SiteDataCleanupScope = {},
 ): Promise<ActivityLog['browsingDataCleanup']> => {
-  const chrome = isChrome(state.cache);
   const debug = getSetting(state, SettingID.DEBUG_MODE) as boolean;
   const browsingDataResult: ActivityLog['browsingDataCleanup'] = {};
-  const ffVersion = Number.parseInt(state.cache.browserVersion as string);
-  if (
-    getSetting(state, SettingID.CLEANUP_CACHE) &&
-    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 78) || chrome)
-  ) {
-    browsingDataResult[SiteDataType.CACHE] = await cleanSiteData(
+  for (const siteData of getSupportedSiteDataTypes(state.cache)) {
+    if (state.settings[siteDataSettingID(siteData)]?.value !== true) continue;
+    browsingDataResult[siteData] = await cleanSiteData(
       state,
-      SiteDataType.CACHE,
+      siteData,
       isSafeToCleanObjects,
       state.cache.browserDetect,
       debug,
+      scope,
     );
   }
-  if (
-    getSetting(state, SettingID.CLEANUP_INDEXEDDB) &&
-    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 77) || chrome)
-  ) {
-    browsingDataResult[SiteDataType.INDEXEDDB] = await cleanSiteData(
-      state,
-      SiteDataType.INDEXEDDB,
-      isSafeToCleanObjects,
-      state.cache.browserDetect,
-      debug,
-    );
-  }
-  if (
-    getSetting(state, SettingID.CLEANUP_LOCALSTORAGE) &&
-    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 58) || chrome)
-  ) {
-    browsingDataResult[SiteDataType.LOCALSTORAGE] = await cleanSiteData(
-      state,
-      SiteDataType.LOCALSTORAGE,
-      isSafeToCleanObjects,
-      state.cache.browserDetect,
-      debug,
-    );
-  }
-  if (
-    getSetting(state, SettingID.CLEANUP_PLUGINDATA) &&
-    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 78) || chrome)
-  ) {
-    browsingDataResult[SiteDataType.PLUGINDATA] = await cleanSiteData(
-      state,
-      SiteDataType.PLUGINDATA,
-      isSafeToCleanObjects,
-      state.cache.browserDetect,
-      debug,
-    );
-  }
-  if (
-    getSetting(state, SettingID.CLEANUP_SERVICEWORKERS) &&
-    ((isFirefoxNotAndroid(state.cache) && ffVersion >= 77) || chrome)
-  ) {
-    browsingDataResult[SiteDataType.SERVICEWORKERS] = await cleanSiteData(
-      state,
-      SiteDataType.SERVICEWORKERS,
-      isSafeToCleanObjects,
-      state.cache.browserDetect,
-      debug,
-    );
-  }
-
   return browsingDataResult;
 };
 
@@ -765,6 +748,7 @@ export const otherBrowsingDataCleanup = async (
  * @param cleanReasonObjects Objects returned from isSafeToClean()
  * @param bName - Browser Name per browserDetect() function
  * @param debug True if debug mode.
+ * @param scope Cookie store of the objects and the open tabs of every store.
  */
 export const cleanSiteData = async (
   state: State,
@@ -772,31 +756,91 @@ export const cleanSiteData = async (
   cleanReasonObjects: CleanReasonObject[],
   bName: BrowserName = browserDetect(),
   debug: boolean,
+  scope: SiteDataCleanupScope = {},
 ): Promise<string[]> => {
-  const domains = cleanReasonObjects
-    .filter((obj) => filterSiteData(obj, siteData, debug))
-    .map((o) => o.cookie.domain)
-    .filter((domain) => domain.trim() !== '');
+  const { storeId, openTabDomains = {} } = scope;
 
-  const cleanList: string[] = [];
-  for (const domain of domains) {
-    cleanList.push(...prepareCleanupDomains(domain, bName));
+  // Chromium's browsingData only reaches the regular profile. Incognito site
+  // data lives in memory and goes away with the incognito session, so cleaning
+  // incognito cookies must not wipe the regular profile's copy of the site.
+  if (
+    usesOriginsForSiteData(bName) &&
+    storeId !== undefined &&
+    storeId !== '0'
+  ) {
+    return [];
   }
 
-  if (cleanList.length > 0) {
-    const r = await removeSiteData(
-      state,
-      siteData,
-      bName,
-      [...new Set(cleanList)],
-      debug,
-      false,
-    );
-    if (r) {
+  const objects = cleanReasonObjects.filter(
+    (obj) =>
+      filterSiteData(obj, siteData, debug) && obj.cookie.domain.trim() !== '',
+  );
+
+  // Firefox can scope localStorage and IndexedDB to one container. Other
+  // types are removed in every container, so skip sites that are still open
+  // in any of them.
+  const firefox = bName === BrowserName.Firefox;
+  const scoped =
+    firefox &&
+    storeId !== undefined &&
+    FIREFOX_STOREID_SCOPED_SITEDATATYPES.includes(siteData);
+  const openAnywhere = new Set(Object.values(openTabDomains).flat());
+  const notOpenAnywhere = (obj: CleanReasonObject) =>
+    !openAnywhere.has(obj.cookie.mainDomain);
+
+  const toDomains = (objs: CleanReasonObject[]) => [
+    ...new Set(objs.map((o) => o.cookie.domain)),
+  ];
+  const toCleanList = (domains: string[]) => [
+    ...new Set(domains.flatMap((d) => prepareCleanupDomains(d, bName))),
+  ];
+
+  const unscopedDomains = toDomains(
+    firefox ? objects.filter(notOpenAnywhere) : objects,
+  );
+
+  if (scoped) {
+    const domains = toDomains(objects);
+    if (domains.length === 0) return [];
+    const cookieStoreId = toFirefoxCookieStoreId(storeId);
+    try {
+      cadLog(
+        {
+          msg: `CleanupService.cleanSiteData: Cleanup of ${siteData} in container ${cookieStoreId}:`,
+          x: domains,
+        },
+        debug,
+      );
+      await browsingDataRemove(
+        siteData,
+        bName,
+        toCleanList(domains),
+        cookieStoreId,
+      );
       return domains;
+    } catch (e: unknown) {
+      // e.g. localStorage when dom.storage.next_gen is turned off.
+      cadLog(
+        {
+          msg: `CleanupService.cleanSiteData: ${siteData} could not be limited to ${cookieStoreId}. Falling back to sites not open in any container.`,
+          type: 'warn',
+          x: e,
+        },
+        debug,
+      );
     }
   }
-  return [];
+
+  if (unscopedDomains.length === 0) return [];
+  const r = await removeSiteData(
+    state,
+    siteData,
+    bName,
+    toCleanList(unscopedDomains),
+    debug,
+    false,
+  );
+  return r ? unscopedDomains : [];
 };
 
 /** Setup SiteData cleaning.  Undefined will not be cleaned. */
@@ -1106,6 +1150,7 @@ export const cleanCookiesOperation = async (
     const storeResults = await otherBrowsingDataCleanup(
       state,
       isSafeToCleanObjects,
+      { storeId: id, openTabDomains },
     );
     // Don't store domains for private browsing data
     if (storesIdsToScrub.includes(id) || !storeResults) continue;

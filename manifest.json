@@ -1,32 +1,34 @@
 {
+  "manifest_version": 3,
+  "name": "__MSG_extensionName__",
+  "short_name": "SDAD",
+  "description": "__MSG_extensionDescription__",
+  "version": "4.999.999",
+  "default_locale": "en",
+  "homepage_url": "https://github.com/median-dxz/Cookie-AutoDelete-MV3",
+  "icons": {
+    "16": "icons/icon_16.png",
+    "32": "icons/icon_32.png",
+    "48": "icons/icon_48.png",
+    "128": "icons/icon_128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon_16.png",
+      "32": "icons/icon_32.png",
+      "48": "icons/icon_48.png"
+    },
+    "default_title": "__MSG_extensionName__",
+    "default_popup": "ui/popup/popup.html"
+  },
   "background": {
     "service_worker": "background.ts",
     "type": "module"
   },
-  "description": "__MSG_extensionDescription__",
-  "homepage_url": "https://github.com/median-dxz/Cookie-AutoDelete-MV3",
-  "short_name": "CAD NE",
-  "default_locale": "en",
-  "action": {
-    "default_icon": {
-      "48": "icons/icon_48.png"
-    },
-    "default_title": "Cookie AutoDelete Next Edition",
-    "default_popup": "ui/popup/popup.html"
+  "options_ui": {
+    "page": "ui/settings/settings.html",
+    "open_in_tab": true
   },
-  "icons": {
-    "48": "icons/icon_48.png",
-    "128": "icons/icon_128.png"
-  },
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "CookieAutoDelete@kennydo.com",
-      "strict_min_version": "127.0"
-    }
-  },
-  "minimum_chrome_version": "119",
-  "options_page": "ui/settings/settings.html",
-  "host_permissions": ["<all_urls>"],
   "permissions": [
     "alarms",
     "browsingData",
@@ -38,7 +40,19 @@
     "tabs",
     "scripting"
   ],
-  "manifest_version": 3,
-  "name": "__MSG_extensionName__",
-  "version": "4.999.999"
+  "host_permissions": ["<all_urls>"],
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAlxjGqgvyR7ku7GRNg59bFHXvVjPRltnS9sQDxIcxoqnZvJn5l9hPeYYO7Pruy9RLOQrtTMXjKyIoNFe534pbbMyOo9e1RkSIsibIB8RiVtrnJsKEkUHlbRChoR1bQlubp+rzzYJY4U6KhcysvPSWEZ3Ff1EHxqFK9XcaEyaEGN0rtsYXMG3FXlxpZoqjDM68aFG65tB1X9HAZlYyexONsmyvaO18Gjkq+Q0wzIJBk69zPDXL+r9ttIg8uDRgLDQYKaodl9pjoo8MzDmyvzV5rEefzEmA2tcp26MnWSeRTPhWi58jQA8GjQEh6twOCKGhP4dFftFK+1UWD+ZPyfBMpwIDAQAB",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "CookieAutoDelete@kennydo.com",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  }
 }

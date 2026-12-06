@@ -17,12 +17,14 @@ import { Provider } from 'react-redux';
 import { Store, applyMiddleware } from 'webext-redux';
 import type { State } from '../../redux/Store';
 import fontAwesomeImports from '../font-awesome-imports';
+import { applyTheme, initTheme } from '../theme';
 import App from './App';
+import { SettingID } from '../../typings/Enums';
 
 import 'bootstrap';
 import './scss/settings.scss';
-import './scss/side-menu.scss';
 
+initTheme();
 fontAwesomeImports();
 
 let store: Store<State>;
@@ -39,6 +41,9 @@ configureStore({
 
 async function initApp() {
   await store.ready();
+  const themeOf = () => store.getState().settings[SettingID.UI_THEME]?.value;
+  applyTheme(themeOf());
+  store.subscribe(() => applyTheme(themeOf()));
 
   const mountNode = document.createElement('div');
   document.body.appendChild(mountNode);

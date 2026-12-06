@@ -1,7 +1,7 @@
 {
-  "name": "cookie-autodelete",
-  "version": "4.0.0",
-  "description": "Firefox and Chrome browser extension that manages Cookies and other site data",
+  "name": "site-data-autodelete",
+  "version": "4.4.0",
+  "description": "Deletes cookies and other site data of closed tabs, except for sites you keep.",
   "keywords": [
     "cookie",
     "browser cookies",

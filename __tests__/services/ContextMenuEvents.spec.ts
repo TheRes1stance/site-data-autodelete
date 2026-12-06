@@ -18,7 +18,7 @@ import * as CleanupService from '../../src/services/CleanupService';
 import ContextMenuEvents from '../../src/services/ContextMenuEvents';
 import * as Lib from '../../src/services/Libs';
 import StoreUser from '../../src/services/StoreUser';
-import { SettingID, ListType } from '../../src/typings/Enums';
+import { BrowserName, SettingID, ListType } from '../../src/typings/Enums';
 
 import type * as browser from 'webextension-polyfill';
 import { configureWrapStore, State } from '../../src/redux/Store';
@@ -138,14 +138,22 @@ describe('ContextMenuEvents', () => {
       ContextMenuEvents.menuInit();
       expect(global.browser.contextMenus.create).not.toHaveBeenCalled();
     });
-    it('should create its menus when contextMenus setting is enabled', () => {
-      TestStore.changeSetting(SettingID.CONTEXT_MENUS, true);
-      ContextMenuEvents.menuInit();
-      expect(global.browser.contextMenus.create).toHaveBeenCalledTimes(35);
-      expect(
-        global.browser.contextMenus.onClicked.addListener,
-      ).not.toHaveBeenCalled();
-    });
+    // 30 fixed menu items plus one per site data type the browser supports.
+    it.each([
+      [BrowserName.Firefox, 34],
+      [BrowserName.Chrome, 36],
+    ])(
+      'should create its menus when contextMenus setting is enabled (%s)',
+      (browserName, count) => {
+        TestStore.addCache({ key: 'browserDetect', value: browserName });
+        TestStore.changeSetting(SettingID.CONTEXT_MENUS, true);
+        ContextMenuEvents.menuInit();
+        expect(global.browser.contextMenus.create).toHaveBeenCalledTimes(count);
+        expect(
+          global.browser.contextMenus.onClicked.addListener,
+        ).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe('menuClear', () => {

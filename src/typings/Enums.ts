@@ -18,9 +18,16 @@ export const enum FilterOptions {
 }
 
 export const enum SiteDataType {
+  /** HTTP cache. */
   CACHE = 'Cache',
+  /** Cache API (CacheStorage), used by service workers and PWAs. Chromium only. */
+  CACHESTORAGE = 'CacheStorage',
+  /** Sandboxed file systems, including the Origin Private File System. Chromium only. */
+  FILESYSTEMS = 'FileSystems',
   INDEXEDDB = 'IndexedDB',
+  /** localStorage (Firefox and Chromium also purge sessionStorage with it). */
   LOCALSTORAGE = 'LocalStorage',
+  /** Deprecated: plugin support was removed from both browsers. Kept for old settings and expressions. */
   PLUGINDATA = 'PluginData',
   SERVICEWORKERS = 'ServiceWorkers',
 }
@@ -33,6 +40,8 @@ export const enum SettingID {
   CLEAN_EXPIRED = 'cleanExpiredCookies',
   CLEAN_OPEN_TABS_STARTUP = 'cleanCookiesFromOpenTabsOnStartup',
   CLEANUP_CACHE = 'cacheCleanup',
+  CLEANUP_CACHESTORAGE = 'cacheStorageCleanup',
+  CLEANUP_FILESYSTEMS = 'fileSystemsCleanup',
   CLEANUP_INDEXEDDB = 'indexedDBCleanup',
   CLEANUP_LOCALSTORAGE = 'localStorageCleanup',
   CLEANUP_LOCALSTORAGE_OLD = 'localstorageCleanup',
@@ -43,7 +52,6 @@ export const enum SettingID {
   CONTEXTUAL_IDENTITIES_AUTOREMOVE = 'contextualIdentitiesAutoRemove',
   DEBUG_MODE = 'debugMode',
   ENABLE_GREYLIST = 'enableGreyListCleanup',
-  ENABLE_NEW_POPUP = 'enableNewVersionPopup',
   KEEP_DEFAULT_ICON = 'keepDefaultIcon',
   NOTIFY_AUTO = 'showNotificationAfterCleanup',
   NOTIFY_MANUAL = 'manualNotifications',
@@ -54,6 +62,7 @@ export const enum SettingID {
   SITEDATA_EMPTY_ON_ENABLE = 'siteDataEmptyOnEnable',
   SIZE_POPUP = 'sizePopup',
   SIZE_SETTING = 'sizeSetting',
+  UI_THEME = 'uiTheme',
   STAT_LOGGING = 'statLogging',
 }
 

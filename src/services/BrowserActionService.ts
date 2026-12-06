@@ -89,6 +89,13 @@ const setBadgeColor = async (tab: browser.Tabs.Tab, color = 'default') => {
   });
 };
 
+/** Toolbar icon files for a state suffix ('' for the normal icon). */
+const iconPaths = (suffix = ''): Record<number, string> => ({
+  16: `icons/icon_16${suffix}.png`,
+  32: `icons/icon_32${suffix}.png`,
+  48: `icons/icon_48${suffix}.png`,
+});
+
 // Set Background icon color and badgeBackgroundColor accordingly.
 const setIconColor = async (
   tab: browser.Tabs.Tab,
@@ -96,11 +103,7 @@ const setIconColor = async (
   color = 'default',
 ) => {
   await browser.action?.setIcon({
-    path: {
-      48: `icons/icon_48${
-        keepDefault || color === 'default' ? '' : `_${color}`
-      }.png`,
-    },
+    path: iconPaths(keepDefault || color === 'default' ? '' : `_${color}`),
     tabId: tab.id,
   });
 
@@ -113,9 +116,7 @@ export const setGlobalIcon = async (enabled: boolean) => {
   if (browser.action.setIcon) {
     // Set Global Icon
     await browser.action.setIcon({
-      path: {
-        48: `icons/icon_48${enabled ? '' : '_greyscale'}.png`,
-      },
+      path: iconPaths(enabled ? '' : '_greyscale'),
     });
 
     const tabAwait = await browser.tabs.query({
@@ -124,9 +125,7 @@ export const setGlobalIcon = async (enabled: boolean) => {
     for (const tab of tabAwait) {
       if (tab.id !== browser.tabs.TAB_ID_NONE) {
         await browser.action.setIcon({
-          path: {
-            48: `icons/icon_48${enabled ? '' : '_greyscale'}.png`,
-          },
+          path: iconPaths(enabled ? '' : '_greyscale'),
           tabId: tab.id,
         });
       }

@@ -1,8 +1,8 @@
-# Privacy Policy for Cookie AutoDelete Next Edition
+# Privacy Policy for Site Data AutoDelete
 
 Last updated: September 24, 2026
 
-Cookie AutoDelete Next Edition is a browser extension that deletes cookies and user-selected site data according to rules configured by the user. This policy explains what information the extension handles, why it is needed, where it is stored, and how users can remove it.
+Site Data AutoDelete is a browser extension that deletes cookies and user-selected site data according to rules configured by the user. This policy explains what information the extension handles, why it is needed, where it is stored, and how users can remove it.
 
 ## Data handled by the extension
 
